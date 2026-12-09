@@ -4,9 +4,11 @@ DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公�
 
 ## 使用
 
-在 DSH Web 或桌面版选择一个工作区。在新会话首页或现有会话的输入框键入 `/github-pr-report liu-657667` 并发送，不需要选 Skill，也不需要先和模型聊一句。0.1.3 以统计卡片、可点击的 PR 列表及状态标签显示报告，仍可复制 Markdown。
+侧边栏点「GitHub PR 看板」，填写用户名并点击「刷新」；打开看板或输入时不会向 GitHub 发请求。旧的斜杠指令仍可用。
 
-- **Web**：用 DSH CLI 执行 `dsh plugin --profile web add /绝对路径/dsh-github-pr-report-0.1.3.tgz`，在该 profile 启动 Web。
+在 DSH Web 或桌面版选择一个工作区。在新会话首页或现有会话的输入框键入 `/github-pr-report liu-657667` 并发送，不需要选 Skill，也不需要先和模型聊一句。0.2.0 以统计卡片、可点击的 PR 列表及状态标签显示报告，仍可复制 Markdown。
+
+- **Web**：用 DSH CLI 执行 `dsh plugin --profile web add /绝对路径/dsh-github-pr-report-0.2.0.tgz`，在该 profile 启动 Web。
 - **官方桌面版**：用「插件 → 已安装 → 添加插件」输入本地 `.tgz` 的绝对路径，安装后立即启用。如果已有旧版，先卸载这个插件再从新包安装；不需要更改其他插件或市场。
 - **独立测试**：在源代码目录运行 `node lib/cli.js liu-657667 > report.md`。Node.js 22+，建议 Node 24。用 `npm test` 运行内置验证，无需下载插件依赖。生成安装包：`npm pack`。
 
