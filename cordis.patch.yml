@@ -1,0 +1,3 @@
+- insert:
+    - id: github-pr-report
+      name: dsh-github-pr-report
