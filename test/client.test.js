@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 test('shipped DSH client opens the shell overlay only for its own command', () => {
   let runtime;
   let resultRender;
+  const slots = [];
   let executed;
   let opened = 0;
   const fakeReact = {
@@ -27,10 +28,11 @@ test('shipped DSH client opens the shell overlay only for its own command', () =
   runtime.apply({
     on(name, handler) { assert.equal(name, 'command/executed'); executed = handler; },
     slots: {
-      inject(name, next) { assert.equal(name, 'shell.overlay'); next(); },
-      register(opts, render) { assert.equal(opts.name, 'shell.overlay'); resultRender = render; },
+      inject(name, next) { assert.ok(['main', 'sidebar.panellist', 'shell.overlay'].includes(name)); next(); },
+      register(opts, render) { slots.push(opts); if (opts.name === 'shell.overlay') resultRender = render; },
     },
   });
+  assert.equal(slots.find(slot => slot.name === 'main').key, slots.find(slot => slot.name === 'sidebar.panellist').id);
   function render() {
     const tree = resultRender();
     for (const effect of effects.splice(0)) effect();
