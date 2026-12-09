@@ -1,14 +1,18 @@
 # DSH GitHub PR 报告
 
+**简体中文** · [English](README.en.md)
+
 DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公开仓库创建的 PR（包括上游仓库，不必逐个配置），把开放 PR 的阻塞和最近结案整理为 Markdown。可从 DSH 的对话输入框发起原生斜杠命令，不把报告交给模型生成，也不需要模型 Key。
 
 ## 实机界面
 
 ![macOS 版 DeepSeek Harness 的 GitHub PR 看板：左侧入口、用户名输入与公开 PR 统计](docs/dsh-sidebar-macos.webp)
 
-Mac 实拍，已裁去会话与工作区区域。图中是 v0.2.1 侧边栏预览，统计为截图时的公开数据；公开发行 v0.1.3 仍使用斜杠指令。
+Mac 实拍，已裁去会话与工作区区域。图中是 v0.2.1 的侧边栏，统计为截图时的公开数据。
 
 ## 使用
+
+从 [v0.2.1 Release](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.2.1) 下载 `.tgz` 安装包。
 
 侧边栏点「GitHub PR 看板」，填写用户名并点击「刷新」；打开看板或输入时不会向 GitHub 发请求。旧的斜杠指令仍可用。
 
