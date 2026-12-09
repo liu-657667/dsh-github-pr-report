@@ -79,11 +79,16 @@ window.__ModuleLoader__.load({
 @media(max-width:540px){.prr-head{padding:13px 13px 0}.prr-main{padding:0 13px 14px}.prr-headrow{gap:6px}.prr-intro{gap:8px;padding:15px 0 12px}.prr-orbit{width:55px;height:auto}.prr-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.prr-stat{padding:8px 12px}.prr-stat:nth-child(3){border-left:0}.prr-stat:nth-child(n+3){border-top:1px solid var(--prr-edge)}.prr-dialog{max-height:92vh}}
 .prr-page{width:100%;height:100%;max-height:none;overflow:auto;border:0;border-radius:0;box-shadow:none}
 .prr-page .prr-head,.prr-page .prr-main,.prr-page .prr-form{max-width:66rem;margin-inline:auto}
-.prr-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:0 27px 14px}
-.prr-form label{display:grid;gap:4px;color:var(--prr-muted);font-size:12px;flex:0 1 18rem}
-.prr-form input{border:1px solid var(--prr-edge);background:var(--prr-panel);color:var(--prr-text);padding:8px 10px;border-radius:3px;font:14px var(--prr-mono);max-width:100%}
+.prr-form{padding:0 27px 14px}
+.prr-lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;max-width:41rem;padding:15px 17px 16px;border:1px solid var(--prr-edge);border-inline-start:3px solid var(--prr-accent);border-radius:4px;background:var(--prr-soft)}
+.prr-form label{display:grid;gap:7px;min-width:0;color:var(--prr-text);font-size:16px;font-weight:750;line-height:1.35}
+.prr-form input{width:100%;min-width:0;min-height:46px;border:1px solid var(--prr-muted);background:var(--prr-panel);color:var(--prr-text);padding:10px 12px;border-radius:4px;font:16px/1.3 var(--prr-mono)}
+.prr-form input::placeholder{color:var(--prr-muted);opacity:1}
+.prr-form input:focus-visible{outline:2px solid var(--prr-accent);outline-offset:2px}
+.prr-form .prr-button{min-height:46px;padding:9px 16px;font-size:14px}
+.prr-form .prr-minor{display:block;margin-top:6px}
 .prr-form .prr-button:disabled{opacity:.65;cursor:default}
-@media(max-width:540px){.prr-form{padding-inline:13px}.prr-page{max-height:none}}
+@media(max-width:540px){.prr-form{padding-inline:13px}.prr-lookup{gap:9px;padding:12px}.prr-form .prr-button{padding-inline:10px}.prr-page{max-height:none}}
 `;
     function tone(label) {
       if (/合并冲突|要求修改|失败/.test(label)) return 'bad';
@@ -200,10 +205,10 @@ window.__ModuleLoader__.load({
               h('p', { className: 'prr-byline' }, '公开数据 · 只读 · 不调用模型')),
             h(OrbitMark))),
         h('form', { className: 'prr-form', onSubmit: scan },
-          h('label', null, 'GitHub 用户名', h('input', {
+          h('div', { className: 'prr-lookup' }, h('label', null, 'GitHub 用户名', h('input', {
             value: login, onChange: (e) => setLogin(e.target.value), autoComplete: 'off', spellCheck: false, maxLength: 39, placeholder: '例如 octocat',
           })),
-          h('button', { className: 'prr-button primary', type: 'submit', disabled: busy || !login.trim() }, busy ? '扫描中…' : '刷新'),
+          h('button', { className: 'prr-button primary', type: 'submit', disabled: busy || !login.trim() }, busy ? '扫描中…' : '刷新')),
           busy && h('span', { role: 'status', className: 'prr-minor' }, '正在读取 GitHub，旧报告不会马上消失。')),
         current ? ReportBody(current, copied) : !busy && h('p', { className: 'prr-main prr-minor' }, '输入用户名后点刷新。打开看板或输入文字不会发出请求。'));
     }
