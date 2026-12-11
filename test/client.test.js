@@ -66,3 +66,71 @@ test('shipped DSH client opens the shell overlay only for its own command', () =
   assert.equal(parsed.groups[1].items.length, 1);
   assert.ok(parsed.groups[1].items[0].partial);
 });
+
+test('inbox panel is compact after remembering an account and shows cached action items without fetching', () => {
+  const report = [
+    '# GitHub PR 报告：@demo',
+    '生成时间（UTC）：2026-12-09T09:00:00.000Z',
+    '公开 PR 搜索：开放 **2**，已合并 **0**，关闭未合并 **0**；已发现 2 条。',
+    '## 需要处理',
+    '- [safe/repo#1](https://github.com/safe/repo/pull/1) Fix cache：合并冲突；主 CI 等待审批',
+    '## 等待、通过或待核实',
+    '- [safe/else#2](https://github.com/safe/else/pull/2) Fix docs',
+  ].join('\n');
+  const stored = { login: 'demo', accounts: { '@demo': { seen: {}, unread: {}, report } } };
+  let cursor = 0;
+  let panel;
+  let writes = 0;
+  const state = [];
+  const fakeReact = {
+    createElement(tag, props, ...children) { return { tag, props, children }; },
+    useEffect() {},
+    useRef() { return { current: null }; },
+    useState(initial) {
+      const index = cursor++;
+      if (!(index in state)) state[index] = typeof initial === 'function' ? initial() : initial;
+      return [state[index], next => { state[index] = next; }];
+    },
+  };
+  const context = {
+    window: { __ModuleLoader__: { load({ factory }) {
+      factory(() => fakeReact).apply({
+        on() {},
+        slots: { inject(_name, cb) { cb(); }, register(opts, render) { if (opts.name === 'main') panel = render; } },
+      });
+    } } },
+    localStorage: { getItem() { return JSON.stringify(stored); }, setItem() { writes++; } },
+    fetch() { assert.fail('Opening, switching views, typing or cancelling must not fetch.'); },
+  };
+  runInNewContext(readFileSync(new URL('../client/client.js', import.meta.url), 'utf8'), context);
+  const walk = node => [node, ...(node?.children ?? []).flatMap(walk)];
+  const name = node => node?.children?.[0];
+  const draw = () => { cursor = 0; return walk(panel()); };
+  const button = (tree, label) => tree.find(node => node?.tag === 'button' && name(node) === label);
+  let view = draw();
+  assert.ok(button(view, '切换账号'));
+  assert.equal(button(view, '从 gh 识别'), undefined);
+  assert.equal(name(button(view, '待处理').children[1]), 1);
+  assert.equal(name(button(view, '等待 / 待核实').children[1]), 1);
+  assert.ok(view.some(node => node?.props?.href === 'https://github.com/safe/repo/pull/1'));
+  assert.ok(!view.some(node => node?.props?.href === 'https://github.com/safe/else/pull/2'));
+  assert.ok(view.some(node => String(name(node)).includes('上次刷新：')));
+  button(view, '等待 / 待核实').props.onClick();
+  view = draw();
+  assert.equal(button(view, '等待 / 待核实').props['aria-pressed'], true);
+  assert.ok(view.some(node => node?.props?.href === 'https://github.com/safe/else/pull/2'));
+
+  button(view, '切换账号').props.onClick();
+  view = draw();
+  assert.ok(button(view, '从 gh 识别'));
+  const field = view.find(n => n?.tag === 'input');
+  assert.equal(field.props.value, 'demo');
+  field.props.onChange({ target: { value: 'another' } });
+  view = draw();
+  assert.ok(!view.some(node => node?.props?.href));
+  button(view, '取消').props.onClick();
+  view = draw();
+  assert.ok(view.some(node => name(node) === '@demo'));
+  assert.ok(view.some(node => node?.props?.href === 'https://github.com/safe/repo/pull/1'));
+  assert.equal(writes, 0);
+});

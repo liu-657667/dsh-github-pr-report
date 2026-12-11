@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { discover, report, github } from '../lib/report.js';
+import { discover, report, scanReport, github } from '../lib/report.js';
 import { apply } from '../lib/index.js';
 const head = 'a'.repeat(40), old = 'b'.repeat(40);
 const oct = 'https://api.github.com/repos/octo/demo';
@@ -81,4 +81,18 @@ test('native DSH command registration and usage',async()=>{
   const result=await cmd.handler({rawInput:'   '});
   assert.equal(result.kind,'error');
   assert.match(result.text,/用法/);
+});
+
+test('structured scan observations distinguish authoritative CI and human reviews from incomplete details', async () => {
+  const review = { id: 60, state: 'COMMENTED', submitted_at: '2026-12-10T02:00:00Z', user: { login: 'reviewer', type: 'User' } };
+  const botSubmission = { ...review, id: 61, submitted_at: '2026-12-10T03:00:00Z', user: { login: 'status-bot', type: 'Bot' } };
+  const exact = await scanReport('octocat', { get: fixture({ reviews: [review, botSubmission] }) });
+  assert.deepEqual(exact.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', ci: 'approval', conflict: false, review: '60:COMMENTED' }]);
+  assert.equal(exact.incomplete, false);
+  const partial = await scanReport('octocat', { get: fixture({ errors: ['/jobs?', '/reviews?'] }) });
+  assert.deepEqual(partial.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', conflict: false }]);
+  assert.equal(partial.searchIncomplete, false);
+  assert.equal(partial.incomplete, true);
+  const closed = await scanReport('octocat', { get: fixture({ items: [row(1, { state: 'closed', pull_request: { merged_at: '2026-12-09' } })] }) });
+  assert.equal(closed.observations[0].state, 'merged');
 });

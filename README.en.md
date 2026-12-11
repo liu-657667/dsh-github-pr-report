@@ -12,13 +12,13 @@ DSH Desktop on macOS running v0.2.1. The session and workspace areas were croppe
 
 ## Install
 
-Download the `.tgz` from the [v0.2.1 GitHub Release](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.2.1). Use the absolute path to the downloaded package.
+Download a release `.tgz` from [GitHub Releases](https://github.com/liu-657667/dsh-github-pr-report/releases), or use a test package you were given. Use the absolute path to the downloaded package.
 
 - **DSH Desktop:** Go to **Plugins → Installed → Add Plugin** (「插件 → 已安装 → 添加插件」), enter the package path, and enable the plugin. If an older version is already installed, uninstall only this plugin before adding the new package.
 - **DSH Web:** Run the following command, then launch DSH Web with the same profile.
 
   ```sh
-  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.2.1.tgz
+  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.3.1.tgz
   ```
 
 ## Use the dashboard
@@ -41,9 +41,17 @@ npm pack
 
 These commands export the Markdown report, run the built-in tests, and create a local install package, respectively. The tests do not require installing plugin dependencies.
 
+## PR inbox
+
+- A successful refresh remembers the username on this DSH client. Alternatively, select **从 gh 识别** (Use gh account) to fill the username from GitHub CLI on the machine **running the DSH host**. This does not run a scan. A remote Web host cannot use the visitor's local gh login.
+- The first refresh establishes a baseline. Later refreshes surface changes to human reviews, primary CI, merge conflicts, and PR closure or merge. Mark changes as read individually or all at once. Each account has separate history.
+- The header shows the active account and the view tabs show their counts. Use **切换账号** (Switch account) to type a username or identify it using gh. When nothing is unread, the inbox shows actionable PRs from the latest scan.
+- Unread history and the most recent small public report are stored per account on this client only. Cached reports show their scan time. Clearing site data removes them. Opening the panel, typing, and switching tabs do not send requests. Partial results never imply that an unknown check passed or that a missing PR closed.
+- gh is used only to identify the username. PR scans are still anonymous and public-only; there are no GitHub writes, model calls, or scheduled refreshes.
+
 ## How the report works
 
-- **Scope:** The plugin uses the public GitHub API without authentication. It does not read private repositories or reuse your local GitHub login. It does not modify GitHub, request reviews, or run scheduled scans.
+- **Scope:** The plugin uses the public GitHub API without authentication. It does not read private repositories or reuse your local GitHub login for scans. It does not modify GitHub, request reviews, or run scheduled scans.
 - **Search:** PRs are matched by author, not repository owner. One scan can discover up to 1,000 search results and fetch details for up to 50 open PRs. Truncated or incomplete results are flagged rather than treated as passing.
 - **CI:** For the current PR head, the report prefers a workflow named CI and falls back to names starting with Test, Build, Check, or Verify. No matching workflow does not mean there are no checks. A workflow requiring action with zero jobs is marked as not started, not as a failed job.
 - **Reviews:** For OpenClaw's ClawSweeper, the report compares the reviewed commit SHA with the current PR head to flag stale reviews. Other bots' review formats are not supported.

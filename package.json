@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-pr-report",
-  "version": "0.2.1",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Read-only GitHub pull request reports for DeepSeek Harness.",
@@ -12,6 +12,8 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
+    "docs/dsh-sidebar-macos.webp",
     "client"
   ],
   "bin": {

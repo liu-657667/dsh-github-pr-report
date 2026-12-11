@@ -78,17 +78,32 @@ window.__ModuleLoader__.load({
 .prr-links{font-size:12px;margin-top:5px}.prr-raw{margin:15px 0 0;color:var(--prr-muted)}.prr-raw summary{cursor:pointer}.prr-raw textarea{width:100%;min-height:12em;margin-top:8px;background:var(--prr-panel);color:var(--prr-text);border:1px solid var(--prr-edge);border-radius:3px;padding:9px}
 @media(max-width:540px){.prr-head{padding:13px 13px 0}.prr-main{padding:0 13px 14px}.prr-headrow{gap:6px}.prr-intro{gap:8px;padding:15px 0 12px}.prr-orbit{width:55px;height:auto}.prr-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.prr-stat{padding:8px 12px}.prr-stat:nth-child(3){border-left:0}.prr-stat:nth-child(n+3){border-top:1px solid var(--prr-edge)}.prr-dialog{max-height:92vh}}
 .prr-page{width:100%;height:100%;max-height:none;overflow:auto;border:0;border-radius:0;box-shadow:none}
-.prr-page .prr-head,.prr-page .prr-main,.prr-page .prr-form{max-width:66rem;margin-inline:auto}
-.prr-form{padding:0 27px 14px}
-.prr-lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;max-width:41rem;padding:15px 17px 16px;border:1px solid var(--prr-edge);border-inline-start:3px solid var(--prr-accent);border-radius:4px;background:var(--prr-soft)}
-.prr-form label{display:grid;gap:7px;min-width:0;color:var(--prr-text);font-size:16px;font-weight:750;line-height:1.35}
-.prr-form input{width:100%;min-width:0;min-height:46px;border:1px solid var(--prr-muted);background:var(--prr-panel);color:var(--prr-text);padding:10px 12px;border-radius:4px;font:16px/1.3 var(--prr-mono)}
+.prr-frame{--prr-inset:clamp(12px,3.5%,30px);width:min(100%,70rem);margin-inline:auto;padding:21px var(--prr-inset) 24px}
+.prr-page .prr-main{padding:0}
+.prr-compact-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.prr-page .prr-title{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.035em}
+.prr-page .prr-byline{margin:4px 0 0}
+.prr-account,.prr-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.prr-account-name{font:700 13px/1.35 var(--prr-mono);overflow-wrap:anywhere;color:var(--prr-text)}
+.prr-account .prr-button,.prr-form .prr-button{min-height:34px}
+.prr-form label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;color:var(--prr-text);font-size:12px;font-weight:750}
+.prr-form input{min-width:0;width:clamp(7rem,26vw,13rem);max-width:100%;min-height:34px;border:1px solid var(--prr-muted);background:var(--prr-panel);color:var(--prr-text);padding:5px 8px;border-radius:4px;font:13px/1.3 var(--prr-mono)}
 .prr-form input::placeholder{color:var(--prr-muted);opacity:1}
 .prr-form input:focus-visible{outline:2px solid var(--prr-accent);outline-offset:2px}
-.prr-form .prr-button{min-height:46px;padding:9px 16px;font-size:14px}
-.prr-form .prr-minor{display:block;margin-top:6px}
-.prr-form .prr-button:disabled{opacity:.65;cursor:default}
-@media(max-width:540px){.prr-form{padding-inline:13px}.prr-lookup{gap:9px;padding:12px}.prr-form .prr-button{padding-inline:10px}.prr-page{max-height:none}}
+.prr-page .prr-button:disabled{opacity:.65;cursor:default}
+.prr-toolbar-status{margin:0 0 12px;overflow-wrap:anywhere}
+.prr-inbox-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;padding:0 0 4px;border-bottom:1px solid var(--prr-edge)}
+.prr-inbox-tabs .prr-button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 8px;border-color:transparent;border-radius:4px}
+.prr-inbox-tabs .prr-button[aria-pressed=true]{background:var(--prr-panel);border-color:var(--prr-edge);box-shadow:inset 0 -2px var(--prr-accent)}
+.prr-tabcount{font:650 11px/1.2 var(--prr-mono);font-variant-numeric:tabular-nums;padding:2px 5px;border-radius:4px;background:var(--prr-soft);color:var(--prr-muted)}
+.prr-tabcount[data-positive=true]{background:var(--prr-bad-bg);color:var(--prr-bad)}
+.prr-inbox-head{padding:0 0 8px;margin:0 0 8px}
+.prr-inbox-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.prr-inbox-item p{margin:4px 0;overflow-wrap:anywhere}.prr-inbox-chips{display:flex;flex-wrap:wrap;gap:5px}
+.prr-empty{margin:10px 0 14px;padding:11px 13px;background:var(--prr-panel);border-inline-start:2px solid var(--prr-edge);overflow-wrap:anywhere}
+.prr-page .prr-group{margin-top:12px}
+.prr-report-tools{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:0 0 8px}
+@media(max-width:540px){.prr-frame{padding-top:15px}.prr-compact-head{gap:8px}.prr-form label{width:100%}.prr-form input{flex:1}.prr-inbox-tabs{gap:2px}.prr-inbox-tabs .prr-button{padding-inline:6px}}
 `;
     function tone(label) {
       if (/合并冲突|要求修改|失败/.test(label)) return 'bad';
@@ -121,30 +136,108 @@ window.__ModuleLoader__.load({
         item.links.length > 0 && h('div', { className: 'prr-links' }, ...item.links.map(([label, href]) => anchor(label, href, { key: href }))),
         item.notes.length > 0 && h('p', { className: 'prr-note' }, item.notes.join('；')));
     }
-    function ReportBody(current, copied) {
-      const data = current.kind === 'success' ? parseReport(current.text) : null;
+    const waitingGroups = ['等待、通过或待核实', '开放 PR（未检查详情）'];
+    function ReportBody(current, copied, view = 'all', parsed, compact = false) {
+      const data = parsed ?? (current.kind === 'success' ? parseReport(current.text) : null);
       const summary = data?.login ? [
         ['公开 PR', data.stats[3]], ['开放', data.stats[0]], ['已合并', data.stats[1]], ['关闭未合并', data.stats[2]],
       ] : [];
       return h('main', { className: 'prr-main' },
             h('div', { role: 'status', className: 'prr-minor' }, copied),
-            summary.length > 0 && h('div', { className: 'prr-counts', 'aria-label': 'PR 统计' },
+            summary.length > 0 && view === 'all' && h('div', { className: 'prr-counts', 'aria-label': 'PR 统计' },
               ...summary.map(([label, n]) => h('div', { key: label, className: 'prr-stat' },
                 h('strong', { className: 'prr-num' }, n ?? '—'), h('span', { className: 'prr-label' }, label)))),
             ...((data?.warnings ?? []).map((warning, i) => h('div', { className: 'prr-warning', key: i }, '⚠ ', warning))),
             current.kind === 'error' && h('p', { className: 'prr-warning', role: 'alert' }, current.text),
-            ...(data?.groups ?? []).map((group, i) => h('section', { key: i, className: 'prr-group' },
+            ...(data?.groups ?? []).filter(group => view === 'all' || (view === 'attention' ? group.title === '需要处理' : waitingGroups.includes(group.title))).map((group, i) => h('section', { key: i, className: 'prr-group' },
               h('h3', { className: 'prr-section-title' },
                 h('span', null, h('span', { className: 'prr-section-id', 'aria-hidden': true }, String(i + 1).padStart(2, '0')), group.title),
                 h('span', { className: 'prr-bubble' }, group.items.length + ' 条')),
               group.items.length ? h('ul', { className: 'prr-block', style: { listStyle: 'none', margin: 0, padding: 0 } }, ...group.items.map(item => renderItem(item, group.title === '需要处理')))
                 : h('div', { className: 'prr-block prr-item prr-minor' }, group.note === '无' ? '暂无记录' : group.note))),
-            h('details', { className: 'prr-raw', open: data && !data.login ? true : undefined },
+            (!compact || view === 'all') && h('details', { className: 'prr-raw', open: data && !data.login ? true : undefined },
               h('summary', null, '查看 Markdown 原文'),
               h('textarea', { 'aria-label': '报告正文', readOnly: true, value: current.text })));
     }
     const panelId = 'github-pr-report-dashboard';
     const namePattern = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
+    const inboxKey = 'dsh-github-pr-report:inbox:v1';
+    const prKey = /^([a-z\d_.-]+\/[a-z\d_.-]+)#([1-9]\d*)$/i;
+    const lookupKey = login => '@' + login.toLowerCase();
+    const ciLabels = {
+      failed: 'CI 作业失败', passed: '主 CI 通过', approval: '主 CI 等待审批', running: '主 CI 已排队或在运行',
+    };
+    const stateLabels = { merged: '已合并', closed: '已关闭（未合并）', open: '重新开放' };
+    function loadInbox() {
+      try {
+        const value = JSON.parse(localStorage.getItem(inboxKey));
+        if (value && value.accounts && typeof value.accounts === 'object') return value;
+      } catch {}
+      return { login: '', accounts: {} };
+    }
+    function saveInbox(value) {
+      try { localStorage.setItem(inboxKey, JSON.stringify(value)); return true; }
+      catch { return false; }
+    }
+    function updateInbox(previous, observations, incomplete = false) {
+      const seen = { ...previous?.seen };
+      const unread = { ...previous?.unread };
+      for (const row of observations.slice(0, 1000).reverse()) {
+        if (!prKey.test(row?.id ?? '') || !Object.hasOwn(stateLabels, row.state)) continue;
+        const old = Object.hasOwn(seen, row.id) ? seen[row.id] : undefined;
+        const next = { ...old, state: row.state };
+        for (const field of ['ci', 'conflict', 'review']) {
+          if (Object.hasOwn(row, field)) next[field] = row[field];
+        }
+        const changes = { ...unread[row.id]?.changes };
+        if (old && old.state !== next.state) {
+          changes.state = stateLabels[next.state];
+          if (next.state !== 'open') {
+            delete changes.ci;
+            delete changes.conflict;
+            delete changes.review;
+          }
+        } else if (!old && previous && !incomplete && next.state === 'open') {
+          changes.state = '新发现的开放 PR';
+        }
+        if (old && next.state === 'open') {
+          // Missing or incomplete findings do not overwrite the last known value.
+          if (old.ci && next.ci !== old.ci && Object.hasOwn(ciLabels, next.ci)) changes.ci = ciLabels[next.ci];
+          if (typeof old.conflict === 'boolean' && old.conflict !== next.conflict) {
+            changes.conflict = next.conflict ? '出现合并冲突' : '合并冲突已解除';
+          }
+          if (old.review !== undefined && next.review && old.review !== next.review) {
+            changes.review = String(next.review).endsWith(':CHANGES_REQUESTED') ? '人工评审要求修改' : '人工评审有更新';
+          }
+        }
+        if (Object.keys(changes).length && JSON.stringify(changes) !== JSON.stringify(unread[row.id]?.changes)) {
+          delete unread[row.id];
+          unread[row.id] = { title: String(row.title ?? '').slice(0, 180), changes };
+        }
+        delete seen[row.id];
+        seen[row.id] = next;
+      }
+      return {
+        seen: Object.fromEntries(Object.entries(seen).slice(-1050)),
+        unread: Object.fromEntries(Object.entries(unread).slice(-100)),
+      };
+    }
+    function InboxItems({ unread, onRead, onReadAll }) {
+      const entries = Object.entries(unread ?? {}).reverse().filter(([id]) => prKey.test(id));
+      return h('section', { className: 'prr-main', 'aria-label': 'PR 变化' },
+        h('div', { className: 'prr-headrow prr-inbox-head' },
+          h('strong', null, entries.length ? entries.length + ' 条 PR 有未读变化' : '没有未读变化'),
+          entries.length > 0 && h('button', { type: 'button', className: 'prr-button', onClick: onReadAll }, '全部标为已读')),
+        ...entries.map(([id, item]) => {
+          const [, repo, number] = prKey.exec(id);
+          return h('article', { key: id, className: 'prr-item prr-block prr-inbox-item' },
+            h('div', null, anchor(id, 'https://github.com/' + repo + '/pull/' + number),
+              h('p', null, item.title),
+              h('div', { className: 'prr-inbox-chips' }, ...Object.values(item.changes).map(chip))),
+            h('button', { type: 'button', className: 'prr-button', onClick: () => onRead(id), 'aria-label': '标为已读 ' + id }, '标为已读'));
+        }));
+    }
+
     function SidebarMark({ size = 16 } = {}) {
       return h('svg', { width: size, height: size, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, 'aria-hidden': true },
         h('circle', { cx: 5.5, cy: 4.5, r: 1.75 }), h('circle', { cx: 5.5, cy: 15.5, r: 1.75 }),
@@ -152,41 +245,105 @@ window.__ModuleLoader__.load({
         h('path', { d: 'M5.5 6.3v7.4M14.5 13.75V8a3.5 3.5 0 0 0-3.5-3.5h-1m2-2-2 2 2 2', strokeLinecap: 'round', strokeLinejoin: 'round' }));
     }
     function ReportPanel() {
-      const [login, setLogin] = useState('');
+      const [saved, setSaved] = useState(loadInbox);
+      const [login, setLogin] = useState(() => namePattern.test(saved.login ?? '') ? saved.login : '');
+      const [editing, setEditing] = useState(() => !namePattern.test(saved.login ?? ''));
       const [current, setCurrent] = useState(null);
-      const [busy, setBusy] = useState(false);
+      const [busy, setBusy] = useState('');
+      const [notice, setNotice] = useState('');
+      const [tab, setTab] = useState('inbox');
       const [copied, setCopied] = useState('');
       const ref = useRef(null);
       const active = useRef(null);
+      const editField = useRef(null);
+      const editButton = useRef(null);
+      const focusAfter = useRef(null);
+      const value = login.trim();
+      const account = saved.accounts?.[lookupKey(value)];
+      const unread = account?.unread ?? {};
+      const unreadCount = Object.keys(unread).length;
+      const fresh = current?.login?.toLowerCase() === value.toLowerCase() ? current : null;
+      const report = fresh || (typeof account?.report === 'string' && account.report.length <= 64_000
+        ? { kind: 'success', text: account.report, login: value } : null);
+      const data = report ? parseReport(report.text) : null;
+      const needsAction = data ? data.groups.find(group => group.title === '需要处理')?.items.length ?? 0 : null;
+      const waiting = data ? data.groups.filter(group => waitingGroups.includes(group.title))
+        .reduce((total, group) => total + group.items.length, 0) : null;
+      const showActionPreview = tab === 'inbox' && !unreadCount && needsAction > 0;
       useEffect(() => () => { active.current?.abort(); active.current = null; }, []);
-      async function scan(event) {
-        event.preventDefault();
+      useEffect(() => {
+        if (focusAfter.current === 'field' && editing) editField.current?.focus();
+        if (focusAfter.current === 'button' && !editing) editButton.current?.focus();
+        focusAfter.current = null;
+      }, [editing]);
+      function finishEditing() {
+        if (editing) focusAfter.current = 'button';
+        setEditing(false);
+      }
+      function persist(accountLogin, inbox) {
+        const key = lookupKey(accountLogin);
+        const accounts = { ...saved.accounts };
+        if (inbox) {
+          delete accounts[key];
+          accounts[key] = inbox;
+        }
+        const next = { login: accountLogin, accounts: Object.fromEntries(Object.entries(accounts).slice(-6)) };
+        setSaved(next);
+        return saveInbox(next);
+      }
+      function markRead(id) {
+        if (!account || !namePattern.test(value)) return;
+        const items = id ? { ...unread } : {};
+        if (id) delete items[id];
+        if (!persist(value, { ...account, unread: items })) setNotice('浏览器无法保存记录，本次页面内仍可使用。');
+      }
+      async function request(action) {
         if (active.current) return;
-        const value = login.trim();
-        if (!namePattern.test(value)) { setCurrent({ kind: 'error', text: '请输入有效的 GitHub 用户名。' }); return; }
+        if (action === 'scan' && !namePattern.test(value)) { setNotice('请输入有效的 GitHub 用户名。'); return; }
         const controller = new AbortController();
         active.current = controller;
-        setBusy(true);
+        setBusy(action);
+        setNotice('');
         setCopied('');
         try {
-          const outcome = await fetch(new URL('./api/dsh-github-pr-report/scan', document.baseURI), {
+          const outcome = await fetch(new URL('./api/dsh-github-pr-report/' + action, document.baseURI), {
             method: 'POST', credentials: 'same-origin', redirect: 'error',
             headers: { 'content-type': 'application/json', 'x-dsh-pr-report': '1' },
-            body: JSON.stringify({ login: value }), signal: controller.signal,
+            body: JSON.stringify(action === 'scan' ? { login: value } : {}), signal: controller.signal,
           });
           const data = await outcome.json().catch(() => ({}));
-          if (!outcome.ok || typeof data.report !== 'string') {
-            throw Error(data.error || '无法连接扫描服务，请确认插件已启用。');
+          if (controller.signal.aborted) return;
+          if (!outcome.ok) throw Error(data.error || '无法连接服务，请确认插件已启用。');
+          if (action === 'account') {
+            if (!namePattern.test(data.login ?? '')) throw Error('gh 未返回有效的 GitHub 用户名。');
+            setLogin(data.login);
+            finishEditing();
+            setTab('inbox');
+            setNotice(persist(data.login) ? '已识别 @' + data.login + '。点击刷新读取公开 PR。' : '已识别账号，但浏览器无法保存。');
+            return;
           }
-          if (!controller.signal.aborted) setCurrent({ kind: 'success', text: data.report });
+          if (typeof data.report !== 'string') throw Error('插件未返回有效报告。');
+          setCurrent({ kind: 'success', text: data.report, login: value });
+          finishEditing();
+          if (!Array.isArray(data.observations)) {
+            persist(value, { ...account, report: data.report.length <= 64_000 ? data.report : undefined });
+            setTab('all');
+            setNotice('这次只返回了旧版报告，未更新收件箱。');
+            return;
+          }
+          const previous = account?.seen ? account : null;
+          const next = updateInbox(previous, data.observations, data.searchIncomplete === true);
+          if (!persist(value, { ...next, report: data.report.length <= 64_000 ? data.report : undefined })) setNotice('浏览器无法保存记录，本次页面内仍可使用。');
+          else if (data.incomplete) setNotice('部分结果待核实；未读记录和上次已知状态会保留。');
+          else if (!previous) setNotice('首次刷新已建立对照。下次刷新才会显示变化。');
         } catch (error) {
-          if (!controller.signal.aborted) setCurrent({ kind: 'error', text: error.message });
+          if (!controller.signal.aborted) setNotice(error.message);
         } finally {
-          if (active.current === controller) { active.current = null; setBusy(false); }
+          if (active.current === controller) { active.current = null; setBusy(''); }
         }
       }
       async function copyReport() {
-        try { await navigator.clipboard.writeText(current.text); setCopied('已复制'); }
+        try { await navigator.clipboard.writeText(report.text); setCopied('已复制'); }
         catch {
           const details = ref.current?.querySelector('details');
           if (details) details.open = true;
@@ -194,23 +351,48 @@ window.__ModuleLoader__.load({
           field?.focus(); field?.select(); setCopied('已选中，请手动复制');
         }
       }
+      const status = busy === 'scan' ? '正在读取 GitHub，保留上次结果。' : notice;
+      const scannedAt = data?.time ? new Date(data.time).toLocaleString('zh-CN') : '';
       return h('div', { ref, className: 'prr-page' },
         h('style', null, css),
-        h('header', { className: 'prr-head' },
-          h('div', { className: 'prr-headrow' },
-            h('span', { className: 'prr-kicker' }, 'GITHUB / PR DIGEST'),
-            current?.kind === 'success' && h('button', { className: 'prr-button', type: 'button', onClick: copyReport }, '复制 Markdown')),
-          h('div', { className: 'prr-intro' },
-            h('div', null, h('h1', { className: 'prr-title' }, 'GitHub PR 看板'),
+        h('div', { className: 'prr-frame' },
+          h('header', { className: 'prr-compact-head' },
+            h('div', null, h('h1', { className: 'prr-title' }, 'GitHub PR 收件箱'),
               h('p', { className: 'prr-byline' }, '公开数据 · 只读 · 不调用模型')),
-            h(OrbitMark))),
-        h('form', { className: 'prr-form', onSubmit: scan },
-          h('div', { className: 'prr-lookup' }, h('label', null, 'GitHub 用户名', h('input', {
-            value: login, onChange: (e) => setLogin(e.target.value), autoComplete: 'off', spellCheck: false, maxLength: 39, placeholder: '例如 octocat',
-          })),
-          h('button', { className: 'prr-button primary', type: 'submit', disabled: busy || !login.trim() }, busy ? '扫描中…' : '刷新')),
-          busy && h('span', { role: 'status', className: 'prr-minor' }, '正在读取 GitHub，旧报告不会马上消失。')),
-        current ? ReportBody(current, copied) : !busy && h('p', { className: 'prr-main prr-minor' }, '输入用户名后点刷新。打开看板或输入文字不会发出请求。'));
+            editing
+              ? h('form', { className: 'prr-form', onSubmit: event => { event.preventDefault(); void request('scan'); } },
+                h('label', null, 'GitHub 用户名', h('input', {
+                  ref: editField, value: login, disabled: !!busy, autoComplete: 'off', spellCheck: false, maxLength: 39,
+                  placeholder: '例如 octocat',
+                  onChange: (event) => { setLogin(event.target.value); setNotice(''); setTab('inbox'); },
+                })),
+                h('button', { className: 'prr-button primary', type: 'submit', disabled: !!busy || !value }, busy === 'scan' ? '扫描中…' : '刷新'),
+                h('button', { className: 'prr-button', type: 'button', disabled: !!busy, onClick: () => request('account') }, busy === 'account' ? '识别中…' : '从 gh 识别'),
+                namePattern.test(saved.login ?? '') && h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
+                  onClick: () => { setLogin(saved.login); setNotice(''); finishEditing(); } }, '取消'))
+              : h('div', { className: 'prr-account', 'aria-label': '当前 GitHub 账号' },
+                h('span', { className: 'prr-account-name' }, '@' + value),
+                h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
+                  ref: editButton, onClick: () => { focusAfter.current = 'field'; setEditing(true); } }, '切换账号'),
+                h('button', { className: 'prr-button primary', type: 'button', disabled: !!busy,
+                  onClick: () => request('scan') }, busy === 'scan' ? '扫描中…' : '刷新'))),
+          h('p', { role: 'status', className: 'prr-minor prr-toolbar-status', hidden: !status && !scannedAt },
+            [status, scannedAt && '上次刷新：' + scannedAt].filter(Boolean).join(' · ')),
+          h('nav', { className: 'prr-inbox-tabs', 'aria-label': '报告视图' },
+            ...[['inbox', '未读', unreadCount], ['attention', '待处理', needsAction], ['waiting', '等待 / 待核实', waiting], ['all', '完整报告', null]]
+              .map(([id, label, count]) => h('button', { key: id, type: 'button', className: 'prr-button',
+                'aria-pressed': tab === id, onClick: () => setTab(id) }, label,
+              id !== 'all' && h('span', { className: 'prr-tabcount', 'data-positive': id !== 'waiting' && count > 0 }, count ?? '—')))),
+          tab === 'inbox' && unreadCount > 0 && InboxItems({ unread, onRead: markRead, onReadAll: () => markRead() }),
+          tab === 'inbox' && unreadCount === 0 && h('p', { className: 'prr-minor prr-empty' }, showActionPreview
+            ? '没有未读变化。下面是上次扫描发现的待处理项。'
+            : report ? '没有未读变化，可以切到「等待 / 待核实」或「完整报告」查看进度。' : '还没有扫描记录。选择账号并点击「刷新」开始。'),
+          tab === 'all' && report && h('div', { className: 'prr-report-tools' },
+            h('button', { className: 'prr-button', type: 'button', onClick: copyReport }, '复制 Markdown')),
+          report && (tab !== 'inbox' || showActionPreview)
+            ? ReportBody(report, copied, showActionPreview ? 'attention' : tab, data, true)
+            : tab !== 'inbox' && h('p', { className: 'prr-minor prr-empty' }, '点刷新获取当前账号的报告。')));
+
     }
 
     function apply(ctx) {
@@ -266,6 +448,6 @@ window.__ModuleLoader__.load({
         }
       });
     }
-    return { name, inject: ['slots'], apply, parseReport };
+    return { name, inject: ['slots'], apply, parseReport, updateInbox };
   },
 });
