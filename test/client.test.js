@@ -65,6 +65,30 @@ test('shipped DSH client opens the shell overlay only for its own command', () =
   assert.ok(parsed.groups[0].items[0].tags.includes('合并冲突'));
   assert.equal(parsed.groups[1].items.length, 1);
   assert.ok(parsed.groups[1].items[0].partial);
+  const incomplete = '条开放 PR 的详情未完整核实，不代表没有阻塞。';
+  const limited = '触发 GitHub API 限额，预计 2026-12-16T02:34:01.000Z（UTC）恢复';
+  const otherLimit = '触发 GitHub API 限额，请稍后重试';
+  const cached = `# GitHub PR 报告：@demo
+⚠️ 3 ${incomplete}
+⚠️ 搜索结果不完整
+⚠️ 3 ${incomplete}
+⚠️ 5 ${incomplete}
+⚠️ 搜索结果不完整
+## 等待、通过或待核实
+- [safe/other#2](https://github.com/safe/other/pull/2) unavailable：详情未核实；合并状态待计算；未完整核实：评论：${limited}、人工评审：${limited}、CI 作业：${otherLimit}、CI：GitHub API 返回 HTTP 500`;
+  const compact = runtime.parseReport(cached);
+  assert.deepEqual([...compact.warnings], ['5 ' + incomplete, '搜索结果不完整']);
+  assert.deepEqual([...compact.groups[0].items[0].notes], ['合并状态待计算',
+    '未完整核实：CI：GitHub API 返回 HTTP 500；评论、人工评审：' + limited + '；CI 作业：' + otherLimit]);
+  assert.equal(compact.groups[0].items[0].partial, true);
+  executed('blank', 'github-pr-report', { kind: 'success', text: cached });
+  const compactDialog = walk(render());
+  assert.equal(compactDialog.filter(node => node?.props?.className === 'prr-warning').length, 2);
+  const main = compactDialog.find(node => node?.tag === 'main');
+  const keys = main.children.map(node => node?.props?.key).filter(key => key !== undefined);
+  assert.equal(new Set(keys).size, keys.length, 'warning and PR section sibling keys must be unique');
+  assert.equal(compactDialog.find(node => node?.tag === 'textarea').props.value, cached);
+
 });
 
 test('inbox panel is compact after remembering an account and shows cached action items without fetching', () => {

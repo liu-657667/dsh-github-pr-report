@@ -18,7 +18,7 @@ Download a release `.tgz` from [GitHub Releases](https://github.com/liu-657667/d
 - **DSH Web:** Run the following command, then launch DSH Web with the same profile.
 
   ```sh
-  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.3.1.tgz
+  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.3.2.tgz
   ```
 
 ## Use the dashboard

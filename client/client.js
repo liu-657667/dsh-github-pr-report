@@ -8,8 +8,26 @@ window.__ModuleLoader__.load({
     const entities = s => s.replace(/&#(\d{1,7});/g, (whole, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : whole);
     const statusPrefix = /：(?!\s)(?=Draft；|合并冲突[、；]|人工要求修改[、；]|机器人评审过期[、；]|检查失败作业[、；]|\[?(?:主 CI|CI |无主 CI 记录|详情未核实|工作流报失败))/;
     const mdLink = /\[([^\]\n]+)\]\((https:\/\/github\.com\/[^\s)]+)\)/g;
+    const partialWarning = /^\d+ 条开放 PR 的详情未完整核实，不代表没有阻塞。$/;
+    const rateLimit = /^(?:(CI(?: 作业)?|评论|人工评审)：)?(触发 GitHub API 限额(?:，(?:请稍后重试|预计 .+?（UTC）恢复))?)$/;
+    function compactMissing(field) {
+      const prefix = '未完整核实：';
+      if (!field.startsWith(prefix)) return field;
+      const groups = new Map();
+      const notes = new Set();
+      for (const detail of field.slice(prefix.length).split('、')) {
+        const match = rateLimit.exec(detail);
+        if (!match) { notes.add(detail); continue; }
+        const [, area, reason] = match;
+        if (!groups.has(reason)) groups.set(reason, new Set());
+        if (area) groups.get(reason).add(area);
+      }
+      return prefix + [...notes, ...Array.from(groups, ([reason, areas]) =>
+        areas.size ? [...areas].join('、') + '：' + reason : reason)].join('；');
+    }
     function parseReport(raw) {
       const result = { login: '', stats: [], time: '', warnings: [], groups: [] };
+      const warnings = new Map();
       let group;
       for (const line of raw.split('\n')) {
         const title = /^# GitHub PR 报告：@([a-z\d-]+)$/i.exec(line);
@@ -21,7 +39,11 @@ window.__ModuleLoader__.load({
           if (Number.isFinite(Date.parse(value))) result.time = value;
           continue;
         }
-        if (line.startsWith('⚠️ ')) { result.warnings.push(line.slice(3)); continue; }
+        if (line.startsWith('⚠️ ')) {
+          const warning = line.slice(3);
+          warnings.set(partialWarning.test(warning) ? 'partial-details' : warning, warning);
+          continue;
+        }
         if (line.startsWith('## ')) { group = { title: line.slice(3), items: [], note: '' }; result.groups.push(group); continue; }
         if (!group || !line.trim()) continue;
         const item = /^- (?:(\d{4}-\d\d-\d\d|日期未知) )?\[([^\]]+)\]\(([^)]+)\)\s*(.*)$/.exec(line);
@@ -33,9 +55,10 @@ window.__ModuleLoader__.load({
         const fields = entities(summary.replace(mdLink, '$1')).split('；').filter(Boolean);
         const tags = fields.filter(f => !/^(未完整核实：|合并状态待计算|ClawSweeper 评审)/.test(f)).flatMap(f => f.split('、'));
         const partial = fields.some(f => /^(未完整核实：|合并状态待计算|详情未核实|CI 未核实)/.test(f));
-        const notes = fields.filter(f => /^(未完整核实：|合并状态待计算)/.test(f));
+        const notes = fields.filter(f => /^(未完整核实：|合并状态待计算)/.test(f)).map(compactMissing);
         group.items.push({ date, label, url, title: entities(split < 0 ? rest : rest.slice(0, split)), tags, partial, notes, links });
       }
+      result.warnings = [...warnings.values()];
       return result;
     }
     const css = `
@@ -147,9 +170,9 @@ window.__ModuleLoader__.load({
             summary.length > 0 && view === 'all' && h('div', { className: 'prr-counts', 'aria-label': 'PR 统计' },
               ...summary.map(([label, n]) => h('div', { key: label, className: 'prr-stat' },
                 h('strong', { className: 'prr-num' }, n ?? '—'), h('span', { className: 'prr-label' }, label)))),
-            ...((data?.warnings ?? []).map((warning, i) => h('div', { className: 'prr-warning', key: i }, '⚠ ', warning))),
+            ...((data?.warnings ?? []).map(warning => h('div', { className: 'prr-warning', key: 'warning:' + (partialWarning.test(warning) ? 'partial-details' : warning) }, '⚠ ', warning))),
             current.kind === 'error' && h('p', { className: 'prr-warning', role: 'alert' }, current.text),
-            ...(data?.groups ?? []).filter(group => view === 'all' || (view === 'attention' ? group.title === '需要处理' : waitingGroups.includes(group.title))).map((group, i) => h('section', { key: i, className: 'prr-group' },
+            ...(data?.groups ?? []).filter(group => view === 'all' || (view === 'attention' ? group.title === '需要处理' : waitingGroups.includes(group.title))).map((group, i) => h('section', { key: 'section:' + group.title, className: 'prr-group' },
               h('h3', { className: 'prr-section-title' },
                 h('span', null, h('span', { className: 'prr-section-id', 'aria-hidden': true }, String(i + 1).padStart(2, '0')), group.title),
                 h('span', { className: 'prr-bubble' }, group.items.length + ' 条')),

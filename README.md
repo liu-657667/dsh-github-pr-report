@@ -18,7 +18,7 @@ Mac 实拍，已裁去会话与工作区区域。图中是 v0.2.1 的侧边栏�
 
 在 DSH Web 或桌面版选择一个工作区。在新会话首页或现有会话的输入框键入 `/github-pr-report liu-657667` 并发送，不需要选 Skill，也不需要先和模型聊一句。0.2.1 以统计卡片、可点击的 PR 列表及状态标签显示报告，仍可复制 Markdown。
 
-- **Web**：用 DSH CLI 执行 `dsh plugin --profile web add /绝对路径/dsh-github-pr-report-0.3.1.tgz`，在该 profile 启动 Web。
+- **Web**：用 DSH CLI 执行 `dsh plugin --profile web add /绝对路径/dsh-github-pr-report-0.3.2.tgz`，在该 profile 启动 Web。
 - **官方桌面版**：用「插件 → 已安装 → 添加插件」输入本地 `.tgz` 的绝对路径，安装后立即启用。如果已有旧版，先卸载这个插件再从新包安装；不需要更改其他插件或市场。
 - **独立测试**：在源代码目录运行 `node lib/cli.js liu-657667 > report.md`。Node.js 22+，建议 Node 24。用 `npm test` 运行内置验证，无需下载插件依赖。生成安装包：`npm pack`。
 
