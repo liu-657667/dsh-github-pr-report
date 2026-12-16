@@ -8,7 +8,7 @@ A read-only GitHub pull request dashboard for DeepSeek Harness (DSH). Enter a Gi
 
 ![GitHub PR inbox v0.3.2 showing public PR counts, action items, and one verification notice](docs/dsh-inbox-v032.webp)
 
-DSH Desktop on macOS running v0.2.1. The session and workspace areas were cropped out. Counts reflect public data at the time of capture.
+The v0.3.2 inbox uses public GitHub data and shows only one copy of the same verification notice.
 
 ## Install
 
