@@ -6,7 +6,7 @@ DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公�
 
 ## 实机界面
 
-![macOS 版 DeepSeek Harness 的 GitHub PR 看板：左侧入口、用户名输入与公开 PR 统计](docs/dsh-sidebar-macos.webp)
+![GitHub PR 收件箱 v0.3.2：公开 PR 统计、需要处理的事项和单条待核实提示](docs/dsh-inbox-v032.webp)
 
 Mac 实拍，已裁去会话与工作区区域。图中是 v0.2.1 的侧边栏，统计为截图时的公开数据。
 
