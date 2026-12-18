@@ -6,9 +6,9 @@ A read-only GitHub pull request dashboard for DeepSeek Harness (DSH). Enter a Gi
 
 ## Screenshot
 
-![Chisu: GitHub PR inbox in v0.3.3-beta.1 with ink-on-paper styling, public PRs, and a verification notice](docs/dsh-inbox-v033-beta1.webp)
+![Chisu: GitHub PR inbox with ink-on-paper styling, public PRs, and a verification notice](docs/dsh-inbox-v033-beta1.webp)
 
-Captured in DeepSeek Harness on macOS with v0.3.3-beta.1. The stable release uses the same interface. The screenshot shows a snapshot of public GitHub PRs.
+Captured in DeepSeek Harness on macOS using a snapshot of public GitHub PRs. The v0.3.3 stable release uses the same interface.
 
 **v0.3.3 is the stable ink-wash release.** The sidebar uses a rice-paper texture and an ink landscape. Account recognition, PR status checks, cache, and unread behavior are unchanged. [Download the stable package →](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.3.3)
 
