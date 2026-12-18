@@ -6,9 +6,9 @@ DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公�
 
 ## 实机界面
 
-![尺素 · GitHub PR 收件箱 v0.3.3-beta.1：宣纸水墨界面、公开 PR 列表和待核实提示](docs/dsh-inbox-v033-beta1.webp)
+![尺素 · GitHub PR 收件箱：宣纸水墨界面、公开 PR 列表和待核实提示](docs/dsh-inbox-v033-beta1.webp)
 
-macOS DeepSeek Harness 实拍：摄于 v0.3.3-beta.1；正式版沿用同一界面。截图为 GitHub 公开 PR 数据快照。
+水墨界面在 macOS DeepSeek Harness 中实拍，展示 GitHub 公开 PR 数据快照。v0.3.3 正式版采用同一套界面。
 
 **v0.3.3 水墨正式版**：侧栏改为宣纸、淡墨与山水，保留原有账号识别、PR 状态、缓存和未读逻辑。[下载正式安装包 →](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.3.3)
 
