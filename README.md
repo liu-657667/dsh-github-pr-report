@@ -6,9 +6,9 @@ DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公�
 
 ## 实机界面
 
-![GitHub PR 收件箱 v0.3.2：公开 PR 统计、需要处理的事项和单条待核实提示](docs/dsh-inbox-v032.webp)
+![尺素 · GitHub PR 收件箱 v0.3.3-beta.1：宣纸水墨界面、公开 PR 列表和待核实提示](docs/dsh-inbox-v033-beta1.webp)
 
-v0.3.2 稳定版实测截图：使用 GitHub 公开数据，同类待核实提示只显示一条。
+macOS DeepSeek Harness 实拍：**v0.3.3-beta.1 水墨预览**，展示 GitHub 公开 PR 数据快照。
 
 当前 `main` 是 **v0.3.3-beta.1 水墨预览**：侧栏改为宣纸、淡墨与山水，保留原有账号识别、PR 状态、缓存和未读逻辑。想试预览可从源码运行 `npm pack`；正式安装包仍请使用 GitHub Releases 中的 v0.3.2。
 
