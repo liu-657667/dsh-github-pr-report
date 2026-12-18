@@ -1,6 +1,6 @@
-# DSH GitHub PR 报告
+# 尺素 · DSH GitHub PR 看板
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [水墨项目主页](https://liu-657667.github.io/dsh-github-pr-report/)
 
 DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公开仓库创建的 PR（包括上游仓库，不必逐个配置），把开放 PR 的阻塞和最近结案整理为 Markdown。可从 DSH 的对话输入框发起原生斜杠命令，不把报告交给模型生成，也不需要模型 Key。
 

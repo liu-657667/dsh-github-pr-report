@@ -1,6 +1,6 @@
-# DSH GitHub PR Report
+# Chisu · DSH GitHub PR Report
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Ink-wash project page](https://liu-657667.github.io/dsh-github-pr-report/)
 
 A read-only GitHub pull request dashboard for DeepSeek Harness (DSH). Enter a GitHub username to find the PRs that account opened across public repositories, including upstream projects. See what's blocking open PRs and what was recently merged or closed. No model session, model API key, or GitHub token is required.
 
