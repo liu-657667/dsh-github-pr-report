@@ -230,7 +230,20 @@ window.__ModuleLoader__.load({
     function chip(label) {
       return h('span', { key: label, className: 'prr-chip', 'data-tone': tone(label) }, label);
     }
-    function renderItem(item, attention) {
+    function freshnessLine(entry, checkedAt, stale) {
+      if (!entry || entry.state !== 'open') return null;
+      const labels = { ci: 'CI', conflict: '合并状态', review: '评审' };
+      return h('p', { className: 'prr-note', 'aria-label': '分项核验时间' },
+        ...Object.entries(labels).map(([field, label], i) => {
+          const stamp = entry.verifiedAt?.[field];
+          const valid = typeof stamp === 'string' && Number.isFinite(Date.parse(stamp));
+          const current = valid && !stale && stamp === checkedAt;
+          return h('span', { key: field }, (i ? '；' : '') + label + '：' +
+            (current ? '已核实 ' : '本次未核实' + (valid ? ' · 上次确认 ' : '')) +
+            (valid ? new Date(stamp).toLocaleString('zh-CN', { hour12: false }) : ''));
+        }));
+    }
+    function renderItem(item, attention, account) {
       const tags = [...new Set(item.tags.filter(tag => tag !== '详情未核实'))];
       if (item.partial) tags.push('待核实');
       return h('li', { key: item.url, className: 'prr-item', 'data-state': attention ? 'attention' : undefined },
@@ -239,10 +252,11 @@ window.__ModuleLoader__.load({
         item.title && h('p', { className: 'prr-itemtitle' }, item.title),
         tags.length > 0 && h('div', { className: 'prr-tags' }, ...tags.map(chip)),
         item.links.length > 0 && h('div', { className: 'prr-links' }, ...item.links.map(([label, href]) => anchor(label, href, { key: href }))),
-        item.notes.length > 0 && h('p', { className: 'prr-note' }, item.notes.join('；')));
+        item.notes.length > 0 && h('p', { className: 'prr-note' }, item.notes.join('；')),
+        account && freshnessLine(account.seen?.[item.label.toLowerCase()], account.checkedAt, account.stale));
     }
     const waitingGroups = ['等待、通过或待核实', '开放 PR（未检查详情）'];
-    function ReportBody(current, copied, view = 'all', parsed, compact = false) {
+    function ReportBody(current, copied, view = 'all', parsed, compact = false, account) {
       const data = parsed ?? (current.kind === 'success' ? parseReport(current.text) : null);
       const summary = data?.login ? [
         ['公开 PR', data.stats[3]], ['开放', data.stats[0]], ['已合并', data.stats[1]], ['关闭未合并', data.stats[2]],
@@ -258,7 +272,7 @@ window.__ModuleLoader__.load({
               h('h3', { className: 'prr-section-title' },
                 h('span', null, h('span', { className: 'prr-section-id', 'aria-hidden': true }, String(i + 1).padStart(2, '0')), group.title),
                 h('span', { className: 'prr-bubble' }, group.items.length + ' 条')),
-              group.items.length ? h('ul', { className: 'prr-block', style: { listStyle: 'none', margin: 0, padding: 0 } }, ...group.items.map(item => renderItem(item, group.title === '需要处理')))
+              group.items.length ? h('ul', { className: 'prr-block', style: { listStyle: 'none', margin: 0, padding: 0 } }, ...group.items.map(item => renderItem(item, group.title === '需要处理', account)))
                 : h('div', { className: 'prr-block prr-item prr-minor' }, group.note === '无' ? '暂无记录' : group.note))),
             (!compact || view === 'all') && h('details', { className: 'prr-raw', open: data && !data.login ? true : undefined },
               h('summary', null, '查看 Markdown 原文'),
@@ -284,7 +298,7 @@ window.__ModuleLoader__.load({
       try { localStorage.setItem(inboxKey, JSON.stringify(value)); return true; }
       catch { return false; }
     }
-    function updateInbox(previous, observations, incomplete = false) {
+    function updateInbox(previous, observations, incomplete = false, checkedAt) {
       const seen = { ...previous?.seen };
       const unread = { ...previous?.unread };
       for (const row of observations.slice(0, 1000).reverse()) {
@@ -293,6 +307,12 @@ window.__ModuleLoader__.load({
         const next = { ...old, state: row.state };
         for (const field of ['ci', 'conflict', 'review']) {
           if (Object.hasOwn(row, field)) next[field] = row[field];
+        }
+        if (checkedAt) {
+          next.verifiedAt = { ...old?.verifiedAt };
+          for (const field of ['ci', 'conflict', 'review']) {
+            if (row.verified?.[field] === true) next.verifiedAt[field] = checkedAt;
+          }
         }
         const changes = { ...unread[row.id]?.changes };
         if (old && old.state !== next.state) {
@@ -327,19 +347,20 @@ window.__ModuleLoader__.load({
         unread: Object.fromEntries(Object.entries(unread).slice(-100)),
       };
     }
-    function InboxItems({ unread, onRead, onReadAll }) {
+    function InboxItems({ unread, onRead, onReadAll, account, busy }) {
       const entries = Object.entries(unread ?? {}).reverse().filter(([id]) => prKey.test(id));
       return h('section', { className: 'prr-main', 'aria-label': 'PR 变化' },
         h('div', { className: 'prr-headrow prr-inbox-head' },
           h('strong', null, entries.length ? entries.length + ' 条 PR 有未读变化' : '没有未读变化'),
-          entries.length > 0 && h('button', { type: 'button', className: 'prr-button', onClick: onReadAll }, '全部标为已读')),
+          entries.length > 0 && h('button', { type: 'button', className: 'prr-button', onClick: onReadAll, disabled: !!busy }, '全部标为已读')),
         ...entries.map(([id, item]) => {
           const [, repo, number] = prKey.exec(id);
           return h('article', { key: id, className: 'prr-item prr-block prr-inbox-item' },
             h('div', null, anchor(id, 'https://github.com/' + repo + '/pull/' + number),
               h('p', null, item.title),
-              h('div', { className: 'prr-inbox-chips' }, ...Object.values(item.changes).map(chip))),
-            h('button', { type: 'button', className: 'prr-button', onClick: () => onRead(id), 'aria-label': '标为已读 ' + id }, '标为已读'));
+              h('div', { className: 'prr-inbox-chips' }, ...Object.values(item.changes).map(chip)),
+              freshnessLine(account?.seen?.[id], account?.checkedAt, account?.stale)),
+            h('button', { type: 'button', className: 'prr-button', onClick: () => onRead(id), disabled: !!busy, 'aria-label': '标为已读 ' + id }, '标为已读'));
         }));
     }
 
@@ -358,6 +379,7 @@ window.__ModuleLoader__.load({
       const [notice, setNotice] = useState('');
       const [tab, setTab] = useState('inbox');
       const [copied, setCopied] = useState('');
+      const [tick, setTick] = useState(() => Date.now());
       const ref = useRef(null);
       const active = useRef(null);
       const editField = useRef(null);
@@ -367,6 +389,13 @@ window.__ModuleLoader__.load({
       const account = saved.accounts?.[lookupKey(value)];
       const unread = account?.unread ?? {};
       const unreadCount = Object.keys(unread).length;
+      const retryAt = Number.isFinite(saved.retryAt) && saved.retryAt <= 8.64e15 ? saved.retryAt : 0;
+      const cooling = retryAt > tick;
+      useEffect(() => {
+        if (retryAt <= Date.now()) { setTick(Date.now()); return; }
+        const timer = setTimeout(() => setTick(Date.now()), Math.min(retryAt - Date.now() + 5, 2147483647));
+        return () => clearTimeout(timer);
+      }, [retryAt, cooling]);
       const fresh = current?.login?.toLowerCase() === value.toLowerCase() ? current : null;
       const report = fresh || (typeof account?.report === 'string' && account.report.length <= 64_000
         ? { kind: 'success', text: account.report, login: value } : null);
@@ -385,31 +414,32 @@ window.__ModuleLoader__.load({
         if (editing) focusAfter.current = 'button';
         setEditing(false);
       }
-      function persist(accountLogin, inbox) {
+      function persist(accountLogin, inbox, nextRetryAt = saved.retryAt) {
         const key = lookupKey(accountLogin);
         const accounts = { ...saved.accounts };
         if (inbox) {
           delete accounts[key];
           accounts[key] = inbox;
         }
-        const next = { login: accountLogin, accounts: Object.fromEntries(Object.entries(accounts).slice(-6)) };
+        const next = { login: accountLogin, retryAt: nextRetryAt, accounts: Object.fromEntries(Object.entries(accounts).slice(-6)) };
         setSaved(next);
         return saveInbox(next);
       }
       function markRead(id) {
-        if (!account || !namePattern.test(value)) return;
+        if (busy || !account || !namePattern.test(value)) return;
         const items = id ? { ...unread } : {};
         if (id) delete items[id];
         if (!persist(value, { ...account, unread: items })) setNotice('浏览器无法保存记录，本次页面内仍可使用。');
       }
       async function request(action) {
-        if (active.current) return;
+        if (active.current || (action === 'scan' && retryAt > Date.now())) return;
         if (action === 'scan' && !namePattern.test(value)) { setNotice('请输入有效的 GitHub 用户名。'); return; }
         const controller = new AbortController();
         active.current = controller;
         setBusy(action);
         setNotice('');
         setCopied('');
+        let failureSaved = false;
         try {
           const outcome = await fetch(new URL('./api/dsh-github-pr-report/' + action, document.baseURI), {
             method: 'POST', credentials: 'same-origin', redirect: 'error',
@@ -418,7 +448,13 @@ window.__ModuleLoader__.load({
           });
           const data = await outcome.json().catch(() => ({}));
           if (controller.signal.aborted) return;
-          if (!outcome.ok) throw Error(data.error || '无法连接服务，请确认插件已启用。');
+          if (!outcome.ok) {
+            if (action === 'scan') {
+              const retry = Number.isFinite(data.retryAt) && data.retryAt > Date.now() ? data.retryAt : saved.retryAt;
+              if (account || retry) { persist(value, account ? { ...account, stale: true } : undefined, retry); failureSaved = true; }
+            }
+            throw Error(data.error || '无法连接服务，请确认插件已启用。');
+          }
           if (action === 'account') {
             if (!namePattern.test(data.login ?? '')) throw Error('gh 未返回有效的 GitHub 用户名。');
             setLogin(data.login);
@@ -428,21 +464,29 @@ window.__ModuleLoader__.load({
             return;
           }
           if (typeof data.report !== 'string') throw Error('插件未返回有效报告。');
+          if (data.searchIncomplete === true && Array.isArray(data.observations) && data.observations.length === 0 && account?.report) {
+            persist(value, { ...account, stale: true }, Number.isFinite(data.retryAt) ? data.retryAt : 0);
+            setNotice('搜索未完成，保留上次报告和未读记录。');
+            return;
+          }
           setCurrent({ kind: 'success', text: data.report, login: value });
           finishEditing();
           if (!Array.isArray(data.observations)) {
-            persist(value, { ...account, report: data.report.length <= 64_000 ? data.report : undefined });
+            persist(value, { ...account, stale: true, report: data.report.length <= 64_000 ? data.report : undefined });
             setTab('all');
             setNotice('这次只返回了旧版报告，未更新收件箱。');
             return;
           }
           const previous = account?.seen ? account : null;
-          const next = updateInbox(previous, data.observations, data.searchIncomplete === true);
-          if (!persist(value, { ...next, report: data.report.length <= 64_000 ? data.report : undefined })) setNotice('浏览器无法保存记录，本次页面内仍可使用。');
+          const next = updateInbox(previous, data.observations, data.searchIncomplete === true, data.checkedAt);
+          if (!persist(value, { ...next, checkedAt: data.checkedAt, stale: false, report: data.report.length <= 64_000 ? data.report : undefined }, Number.isFinite(data.retryAt) ? data.retryAt : 0)) setNotice('浏览器无法保存记录，本次页面内仍可使用。');
           else if (data.incomplete) setNotice('部分结果待核实；未读记录和上次已知状态会保留。');
           else if (!previous) setNotice('首次刷新已建立对照。下次刷新才会显示变化。');
         } catch (error) {
-          if (!controller.signal.aborted) setNotice(error.message);
+          if (!controller.signal.aborted) {
+            setNotice(error.message);
+            if (action === 'scan' && account && !failureSaved) persist(value, { ...account, stale: true });
+          }
         } finally {
           if (active.current === controller) { active.current = null; setBusy(''); }
         }
@@ -473,7 +517,7 @@ window.__ModuleLoader__.load({
                   placeholder: '例如 octocat',
                   onChange: (event) => { setLogin(event.target.value); setNotice(''); setTab('inbox'); },
                 })),
-                h('button', { className: 'prr-button primary', type: 'submit', disabled: !!busy || !value }, busy === 'scan' ? '扫描中…' : '刷新'),
+                h('button', { className: 'prr-button primary', type: 'submit', disabled: !!busy || !value || cooling }, busy === 'scan' ? '扫描中…' : '刷新'),
                 h('button', { className: 'prr-button', type: 'button', disabled: !!busy, onClick: () => request('account') }, busy === 'account' ? '识别中…' : '从 gh 识别'),
                 namePattern.test(saved.login ?? '') && h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
                   onClick: () => { setLogin(saved.login); setNotice(''); finishEditing(); } }, '取消'))
@@ -481,10 +525,10 @@ window.__ModuleLoader__.load({
                 h('span', { className: 'prr-account-name' }, '@' + value),
                 h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
                   ref: editButton, onClick: () => { focusAfter.current = 'field'; setEditing(true); } }, '切换账号'),
-                h('button', { className: 'prr-button primary', type: 'button', disabled: !!busy,
+                h('button', { className: 'prr-button primary', type: 'button', disabled: !!busy || cooling,
                   onClick: () => request('scan') }, busy === 'scan' ? '扫描中…' : '刷新'))),
-          h('p', { role: 'status', className: 'prr-minor prr-toolbar-status', hidden: !status && !scannedAt },
-            [status, scannedAt && '上次刷新：' + scannedAt].filter(Boolean).join(' · ')),
+          h('p', { role: 'status', className: 'prr-minor prr-toolbar-status', hidden: !status && !scannedAt && !cooling && !account?.stale },
+            [status, account?.stale && '本次未核实，显示上次缓存', cooling && '限流冷却至 ' + new Date(retryAt).toLocaleString('zh-CN', { hour12: false }), scannedAt && '上次刷新：' + scannedAt].filter(Boolean).join(' · ')),
           h('div', { className: 'prr-ink-board' },
           h('nav', { className: 'prr-inbox-tabs', 'aria-label': '报告视图' },
             ...[['inbox', '未读', unreadCount], ['attention', '待处理', needsAction], ['waiting', '等待 / 待核实', waiting], ['all', '完整报告', null]]
@@ -492,14 +536,14 @@ window.__ModuleLoader__.load({
                 'aria-pressed': tab === id, onClick: () => setTab(id) }, label,
               id !== 'all' && h('span', { className: 'prr-tabcount', 'data-positive': id !== 'waiting' && count > 0 }, count ?? '—')))),
           h('section', { className: 'prr-ink-content', 'aria-label': '收件箱内容' },
-          tab === 'inbox' && unreadCount > 0 && InboxItems({ unread, onRead: markRead, onReadAll: () => markRead() }),
+          tab === 'inbox' && unreadCount > 0 && InboxItems({ unread, onRead: markRead, onReadAll: () => markRead(), account, busy }),
           tab === 'inbox' && unreadCount === 0 && h('p', { className: 'prr-minor prr-empty' }, showActionPreview
             ? '没有未读变化。下面是上次扫描发现的待处理项。'
             : report ? '没有未读变化，可以切到「等待 / 待核实」或「完整报告」查看进度。' : '还没有扫描记录。选择账号并点击「刷新」开始。'),
           tab === 'all' && report && h('div', { className: 'prr-report-tools' },
             h('button', { className: 'prr-button', type: 'button', onClick: copyReport }, '复制 Markdown')),
           report && (tab !== 'inbox' || showActionPreview)
-            ? ReportBody(report, copied, showActionPreview ? 'attention' : tab, data, true)
+            ? ReportBody(report, copied, showActionPreview ? 'attention' : tab, data, true, account)
             : tab !== 'inbox' && h('p', { className: 'prr-minor prr-empty' }, '点刷新获取当前账号的报告。')),
           h(PaperInk, { variant: 'scene' }))));
 

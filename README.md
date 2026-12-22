@@ -12,6 +12,12 @@ DeepSeek Harness 的只读插件。一次发现某个 GitHub 账号在所有公�
 
 **v0.3.3 水墨正式版**：侧栏改为宣纸、淡墨与山水，保留原有账号识别、PR 状态、缓存和未读逻辑。[下载正式安装包 →](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.3.3)
 
+### v0.3.4-beta.1 验证候选
+
+- 部分搜索页或 PR 明细请求失败时保留历史未读和上次确认值；整次失败会明确标注缓存。
+- CI、合并状态和评审分别显示核验时间；未核实的分项不刷新时间。
+- GitHub 返回有效的 Retry-After 或主配额恢复时间时，冷却期内暂缓扫描；未提供时不猜测恢复时间。
+
 ## 使用
 
 从 [GitHub Releases](https://github.com/liu-657667/dsh-github-pr-report/releases) 下载正式安装包，或使用拿到的测试 `.tgz`。

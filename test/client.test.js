@@ -158,3 +158,62 @@ test('inbox panel is compact after remembering an account and shows cached actio
   assert.ok(view.some(node => node?.props?.href === 'https://github.com/safe/repo/pull/1'));
   assert.equal(writes, 0);
 });
+
+test('sidebar refresh keeps unread through partial/error responses and persists a cooldown across reopening', async () => {
+  const id = 'safe/repo#1';
+  const t1 = '2026-12-21T01:00:00Z', t2 = '2026-12-22T01:00:00Z';
+  const raw = '# GitHub PR 报告：@demo\n生成时间（UTC）：' + t1 +
+    '\n## 需要处理\n- [safe/repo#1](https://github.com/safe/repo/pull/1) Fix cache：CI 作业失败';
+  let stored = { login: 'demo', accounts: { '@demo': { report: raw, checkedAt: t1,
+    seen: { [id]: { state: 'open', ci: 'failed', conflict: false, review: null,
+      verifiedAt: { ci: t1, conflict: t1, review: t1 } } },
+    unread: { [id]: { title: 'Fix cache', changes: { ci: 'CI 作业失败' } } } } } };
+  let calls = 0;
+  const retryAt = Date.now() + 60_000;
+  function mount() {
+    let cursor = 0, panel;
+    const state = [];
+    const fakeReact = {
+      createElement(tag, props, ...children) { return { tag, props, children }; },
+      useEffect() {},
+      useRef(initial) { const i = cursor++; return state[i] ??= { current: initial }; },
+      useState(initial) {
+        const i = cursor++;
+        if (!(i in state)) state[i] = typeof initial === 'function' ? initial() : initial;
+        return [state[i], next => { state[i] = next; }];
+      },
+    };
+    runInNewContext(readFileSync(new URL('../client/client.js', import.meta.url), 'utf8'), {
+      window: { __ModuleLoader__: { load({factory}) {
+        factory(()=>fakeReact).apply({on(){}, slots:{inject(_n, cb){cb();},register(o,r){if(o.name==='main') panel=r;}}});
+      } } },
+      localStorage: {getItem(){return JSON.stringify(stored);},setItem(_k,v){stored=JSON.parse(v);}},
+      document: {baseURI:'http://localhost/'}, URL, AbortController,
+      fetch: async () => ++calls === 1
+        ? new Response(JSON.stringify({report:raw.replace(t1,t2),checkedAt:t2,incomplete:true,searchIncomplete:false,
+          observations:[{id,title:'Fix cache',state:'open',conflict:false,verified:{ci:false,conflict:true,review:false}}]}))
+        : new Response(JSON.stringify({error:'触发 GitHub API 限额',retryAt}), {status:429}),
+    });
+    const walk = node => [node,...(node?.children ?? []).flatMap(walk)];
+    const draw = () => {cursor=0;return walk(panel());};
+    const button = (r,name)=>r.find(x=>x?.tag==='button'&&x.children[0]===name);
+    return { draw, button };
+  }
+  let view = mount();
+  await view.button(view.draw(),'刷新').props.onClick();
+  assert.equal(stored.accounts['@demo'].unread[id].changes.ci,'CI 作业失败');
+  let row = view.draw().find(n=>n?.props?.['aria-label']==='分项核验时间');
+  assert.match(JSON.stringify(row), /CI：本次未核实/);
+  assert.match(JSON.stringify(row), /合并状态：已核实/);
+  await view.button(view.draw(),'刷新').props.onClick();
+  assert.equal(stored.retryAt,retryAt);
+  assert.equal(stored.accounts['@demo'].stale,true);
+  assert.equal(stored.accounts['@demo'].unread[id].changes.ci,'CI 作业失败');
+  view = mount();
+  const button = view.button(view.draw(),'刷新');
+  assert.equal(button.props.disabled,true);
+  await button.props.onClick();
+  assert.equal(calls,2);
+  row = view.draw().find(n=>n?.props?.['aria-label']==='分项核验时间');
+  assert.match(JSON.stringify(row), /合并状态：本次未核实/);
+});

@@ -49,3 +49,19 @@ test('never interprets absence as closed and does not treat partially enumerated
   assert.deepEqual(refresh(old, [newRow]).unread[newRow.id].changes, { state: '新发现的开放 PR' });
   assert.equal(refresh(old, [{ ...newRow, id: '__proto__' }]).seen[id].state, 'open');
 });
+
+test('partial refresh retains unread and independent last-verified times, including unlisted rows', () => {
+  const t1 = '2026-12-22T01:00:00Z', t2 = '2026-12-22T02:00:00Z', t3 = '2026-12-22T03:00:00Z';
+  const observed = { ...row, verified: { ci: true, conflict: true, review: true } };
+  const base = runtime.updateInbox(null, [observed], false, t1);
+  const next = runtime.updateInbox(base, [{ ...observed, ci: 'failed' }], false, t2);
+  const partial = runtime.updateInbox(next, [{ id, title: row.title, state: 'open', conflict: false,
+    verified: { ci: false, conflict: true, review: false } }], true, t3);
+  assert.equal(partial.unread[id].changes.ci, 'CI 作业失败');
+  assert.equal(partial.seen[id].verifiedAt.ci, t2);
+  assert.equal(partial.seen[id].verifiedAt.conflict, t3);
+  assert.equal(partial.seen[id].verifiedAt.review, t2);
+  const missing = runtime.updateInbox(partial, [], true, t3);
+  assert.equal(missing.unread[id].changes.ci, 'CI 作业失败');
+  assert.equal(missing.seen[id].verifiedAt.ci, t2);
+});

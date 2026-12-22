@@ -87,12 +87,47 @@ test('structured scan observations distinguish authoritative CI and human review
   const review = { id: 60, state: 'COMMENTED', submitted_at: '2026-12-10T02:00:00Z', user: { login: 'reviewer', type: 'User' } };
   const botSubmission = { ...review, id: 61, submitted_at: '2026-12-10T03:00:00Z', user: { login: 'status-bot', type: 'Bot' } };
   const exact = await scanReport('octocat', { get: fixture({ reviews: [review, botSubmission] }) });
-  assert.deepEqual(exact.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', ci: 'approval', conflict: false, review: '60:COMMENTED' }]);
+  assert.deepEqual(exact.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', ci: 'approval', conflict: false, review: '60:COMMENTED', verified: { ci: true, conflict: true, review: true } }]);
   assert.equal(exact.incomplete, false);
   const partial = await scanReport('octocat', { get: fixture({ errors: ['/jobs?', '/reviews?'] }) });
-  assert.deepEqual(partial.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', conflict: false }]);
+  assert.deepEqual(partial.observations, [{ id: 'octo/demo#1', title: 'Feature **text**', state: 'open', conflict: false, verified: { ci: false, conflict: true, review: false } }]);
   assert.equal(partial.searchIncomplete, false);
   assert.equal(partial.incomplete, true);
   const closed = await scanReport('octocat', { get: fixture({ items: [row(1, { state: 'closed', pull_request: { merged_at: '2026-12-09' } })] }) });
   assert.equal(closed.observations[0].state, 'merged');
+});
+
+test('cooldown blocks more requests across scans and expires at the explicit server deadline', async () => {
+  let time = 100000, calls = 0;
+  const cooldown = { until: 0 };
+  const fetcher = async () => ++calls === 1
+    ? new Response('{}', { status: 429, headers: { 'retry-after': '30' } })
+    : new Response('{}');
+  const opts = { fetcher, cooldown, clock: () => time };
+  await assert.rejects(github(opts)('/test'), e => e.retryAt === 130000);
+  await assert.rejects(github(opts)('/test'), e => e.retryAt === 130000);
+  assert.equal(calls, 1);
+  time = 130001;
+  await github(opts)('/test');
+  assert.equal(calls, 2);
+});
+test('no invented retry deadline; a rate-limited scan stops subsequent requests', async () => {
+  const cooldown = { until: 0 };
+  let calls = 0;
+  const get = github({ cooldown, fetcher: async () => {
+    calls++;
+    return new Response('{}', { status: 429 });
+  } });
+  await assert.rejects(get('/test'), e => e.retryAt === null);
+  await assert.rejects(get('/test'), e => e.retryAt === null);
+  assert.equal(calls, 1);
+  assert.equal(cooldown.until, 0);
+});
+test('later search-page failure retains enumerated rows and marks search incomplete', async () => {
+  const d = await discover(async p => {
+    if (p.endsWith('page=1')) return {total_count:101,items:Array.from({length:100},(_,i)=>row(i+1))};
+    throw Error('rate limited');
+  }, 'octocat');
+  assert.equal(d.rows.length, 100);
+  assert.equal(d.incomplete, true);
 });

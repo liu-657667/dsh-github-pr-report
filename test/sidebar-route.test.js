@@ -32,3 +32,21 @@ test('sidebar prevents concurrent duplicate scans and releases its guard on erro
   assert.equal((await running).status, 502);
   assert.equal((await route.fetch(request('octocat'))).status, 200);
 });
+
+test('sidebar does not invoke the scanner for any account during a shared cooldown', async () => {
+  let time = 1000, calls = 0;
+  const cooldown = { until: 0 };
+  const route = sidebarRoute(async () => {
+    calls++;
+    cooldown.until = 31000;
+    return { report: 'partial', retryAt: 31000, incomplete: true };
+  }, cooldown, () => time);
+  assert.equal((await route.fetch(request('octocat'))).status, 200);
+  const blocked = await route.fetch(request('another'));
+  assert.equal(blocked.status, 429);
+  assert.equal((await blocked.json()).retryAt, 31000);
+  assert.equal(calls, 1);
+  time = 31001;
+  assert.equal((await route.fetch(request('octocat'))).status, 200);
+  assert.equal(calls, 2);
+});
