@@ -4,6 +4,12 @@
 
 **A single sheet for your development day.** A read-only GitHub developer workbench for DeepSeek Harness (DSH). Enter a GitHub username to find the PRs that account opened across public repositories, including upstream projects. See what's blocking open PRs and what was recently merged or closed. No model session, model API key, or GitHub token is required.
 
+## v0.4.0 interface preview
+
+![Silkletter v0.4.0 rendered workbench with example data](docs/silkletter-v040-preview.png)
+
+Actual rendered UI with example data; the release was independently installed and verified in macOS DSH.
+
 ## Earlier macOS screenshot
 
 ![Silkletter: GitHub PR inbox with ink-on-paper styling, public PRs, and a verification notice](docs/dsh-inbox-v033-beta1.webp)

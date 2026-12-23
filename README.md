@@ -4,6 +4,12 @@
 
 **一纸尽览开发日常。** DeepSeek Harness 的只读 GitHub 开发助手。一次发现某个 GitHub 账号在所有公开仓库创建的 PR（包括上游仓库，不必逐个配置），把开放 PR 的阻塞和最近结案整理为 Markdown。可从 DSH 的对话输入框发起原生斜杠命令，不把报告交给模型生成，也不需要模型 Key。
 
+## v0.4.0 界面预览
+
+![Silkletter v0.4.0 工作台渲染界面（示例数据）](docs/silkletter-v040-preview.png)
+
+实际渲染，使用示例数据；正式版已通过 macOS DSH 实机安装验收。
+
 ## 历史实机界面
 
 ![尺素 · GitHub PR 收件箱：宣纸水墨界面、公开 PR 列表和待核实提示](docs/dsh-inbox-v033-beta1.webp)
