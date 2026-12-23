@@ -1,16 +1,16 @@
-# Chisu · DSH GitHub PR Report
+# Silkletter · 尺素
 
 [简体中文](README.md) · **English** · [Ink-wash project page](https://liu-657667.github.io/dsh-github-pr-report/)
 
-A read-only GitHub pull request dashboard for DeepSeek Harness (DSH). Enter a GitHub username to find the PRs that account opened across public repositories, including upstream projects. See what's blocking open PRs and what was recently merged or closed. No model session, model API key, or GitHub token is required.
+**A single sheet for your development day.** A read-only GitHub developer workbench for DeepSeek Harness (DSH). Enter a GitHub username to find the PRs that account opened across public repositories, including upstream projects. See what's blocking open PRs and what was recently merged or closed. No model session, model API key, or GitHub token is required.
 
-## Screenshot
+## Earlier macOS screenshot
 
-![Chisu: GitHub PR inbox with ink-on-paper styling, public PRs, and a verification notice](docs/dsh-inbox-v033-beta1.webp)
+![Silkletter: GitHub PR inbox with ink-on-paper styling, public PRs, and a verification notice](docs/dsh-inbox-v033-beta1.webp)
 
-Captured in DeepSeek Harness on macOS using a snapshot of public GitHub PRs. The v0.3.3 stable release uses the same interface.
+Captured in DeepSeek Harness on macOS using a snapshot of public GitHub PRs. This is the historical v0.3.3 screenshot; v0.4.0 uses the new four-page workbench.
 
-**v0.3.4 is the stable ink-wash release.** The sidebar retains its rice-paper texture and ink landscape, with improved unread retention, independent verification timestamps, and rate-limit cooldown. [Download the stable package →](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.3.4)
+**v0.4.0 stable.** Four-page ink-wash workbench, read-only repository observations, pagination, and cached search. [Download the stable package →](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0)
 
 ### v0.3.4 stable: inbox reliability
 
@@ -26,7 +26,7 @@ Download a release `.tgz` from [GitHub Releases](https://github.com/liu-657667/d
 - **DSH Web:** Run the following command, then launch DSH Web with the same profile.
 
   ```sh
-  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.3.4.tgz
+  dsh plugin --profile web add /absolute/path/dsh-github-pr-report-0.4.0.tgz
   ```
 
 ## Use the dashboard
@@ -72,3 +72,17 @@ Design references: [project author's portfolio](https://liu-657667.github.io/), 
 Implementation references: [DSH native commands](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/interaction/commands/README.md), [DSH Desktop](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md), and [GitHub issue and PR search](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests).
 
 Code license: [MIT](LICENSE).
+
+## v0.4.0 · Four-page workbench
+
+The ink-and-paper workbench, named Silkletter in English and 尺素 in Chinese, adds four navigation entries, cached inbox search and details, and Markdown export without migrating the existing inbox cache. The language switch covers the workbench shell and repository view; original PR report text is still Chinese. Movable type printing represents Copy, and the landscape becomes a subtle background behind the account and language controls. The brief ink reveal uses locally bundled artwork and honors reduced motion; it is not a continuously running fluid simulation.
+
+Repository status is opt-in. On the DSH host, create `~/.config/dsh-github-pr-report/repositories.json` with a JSON array of absolute repository root paths, or set `DSH_GITHUB_PR_REPORT_REPOSITORIES` to the same JSON. Maximum 12 roots. Clicking the local read button inspects the host only and shows the current worktree and the cached `upstream/main` comparison separately. No fetch, pull, push, index writes, full paths or file names are returned; submodule changes are excluded. Public remote fork listing covers at most 100 recent owned repositories, and only the selected fork is compared online. Unknown states are not synchronized states. CI diagnostics (v0.5.0) and weekly reports (v0.6.0) are clearly marked planned entries and do not issue requests.
+
+### Pagination and fixed paper frame
+
+The public fork list supports local pagination (6 by default, 12 or 24 per page), name search, and result counts. Paging and searching use the cached list, not additional API requests. Only the selected fork displays a loading label. The paper navigation and ink landscape stay within the viewport while content scrolls separately; compact screens use the top navigation.
+
+Each module retains its own content scroll position while switching.
+
+Footer landscape: detail from [Waiting for the Ferry](https://www.metmuseum.org/art/collection/search/36007), unidentified artist, Southern Song dynasty, The Metropolitan Museum of Art, accession 13.100.117 (Public Domain). Cropped and luminance-mapped to transparent ink to blend into the paper.

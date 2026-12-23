@@ -157,6 +157,16 @@ test('inbox panel is compact after remembering an account and shows cached actio
   assert.ok(view.some(node => name(node) === '@demo'));
   assert.ok(view.some(node => node?.props?.href === 'https://github.com/safe/repo/pull/1'));
   assert.equal(writes, 0);
+  assert.ok(view.some(node => node?.props?.className === 'prr-title prr-brand' && name(node) === '尺素'));
+  const footer = view.find(node => node?.props?.className === 'prr-work-foot');
+  assert.ok(footer.children.some(node => node?.tag === 'img' && node?.props?.className?.includes('prr-ink-footer')), 'landscape is nested in footer');
+  button(view, 'EN').props.onClick();
+  view = draw();
+  assert.ok(view.some(node => node?.props?.className === 'prr-title prr-brand' && name(node) === 'Silkletter'));
+  assert.ok(button(view, 'Repositories'));
+  button(view, '中').props.onClick();
+  view = draw();
+  assert.ok(view.some(node => node?.props?.className === 'prr-title prr-brand' && name(node) === '尺素'));
 });
 
 test('sidebar refresh keeps unread through partial/error responses and persists a cooldown across reopening', async () => {
@@ -216,4 +226,40 @@ test('sidebar refresh keeps unread through partial/error responses and persists 
   assert.equal(calls,2);
   row = view.draw().find(n=>n?.props?.['aria-label']==='分项核验时间');
   assert.match(JSON.stringify(row), /合并状态：本次未核实/);
+});
+
+test('Fork pagination uses the cached list; clamps pages and filters case-insensitively', () => {
+  let runtime;
+  runInNewContext(readFileSync(new URL('../client/client.js', import.meta.url),'utf8'),{window:{__ModuleLoader__:{load({factory}){runtime=factory(()=>({}));}}}});
+  const rows=Array.from({length:36},(_,i)=>({repo:`demo/project-${i+1}`}));
+  const p=runtime.pageForks(rows,'',1,6);
+  assert.equal(p.total,36);assert.equal(p.pages,6);assert.equal(p.rows.length,6);assert.equal(p.start,1);assert.equal(p.end,6);
+  assert.equal(runtime.pageForks(rows,'',2,6).rows[0].repo,'demo/project-7');
+  assert.equal(runtime.pageForks(rows,'',99,6).page,6);
+  const hit=runtime.pageForks(rows,'PROJECT-24',6,6);assert.equal(hit.page,1);assert.equal(hit.total,1);assert.equal(hit.rows[0].repo,'demo/project-24');
+  const empty=runtime.pageForks(rows,'no-such-fork',9,12);assert.equal(empty.page,1);assert.equal(empty.rows.length,0);assert.equal(empty.start,0);assert.equal(empty.end,0);
+  assert.equal(runtime.pageForks(rows,'',2,12).rows.length,12);
+  assert.equal(runtime.pageForks(rows,'',-5,500).size,6);
+  assert.equal(rows.length,36,'filter/pagination must not mutate the cached fork list');
+});
+
+test('active compare identity is per selected fork; list/local have distinct identities', () => {
+  let runtime;
+  runInNewContext(readFileSync(new URL('../client/client.js', import.meta.url),'utf8'),{window:{__ModuleLoader__:{load({factory}){runtime=factory(()=>({}));}}}});
+  assert.equal(runtime.busyKey('compare','OpenClaw'),'compare:openclaw');
+  assert.notEqual(runtime.busyKey('compare','OpenClaw'),runtime.busyKey('compare','OpenCode'));
+  assert.equal(runtime.busyKey('list'),'list');assert.equal(runtime.busyKey('local'),'local');
+});
+
+ test('movable-type copy artwork is identical in source and bundled client', () => {
+  const client = readFileSync(new URL('../client/client.js', import.meta.url), 'utf8');
+  const embedded = client.match(/"copy":"data:image\/webp;base64,([^"]+)"/)[1];
+  assert.deepEqual(Buffer.from(embedded, 'base64'), readFileSync(new URL('../client/art/copy.webp', import.meta.url)));
+});
+
+test('public-domain footer artwork is embedded exactly and cited', () => {
+  const client = readFileSync(new URL('../client/client.js', import.meta.url), 'utf8');
+  const embedded = client.match(/"footer-ferry":"data:image\/png;base64,([^"]+)"/)[1];
+  assert.deepEqual(Buffer.from(embedded, 'base64'), readFileSync(new URL('../client/art/footer-ferry.png', import.meta.url)));
+  for (const file of ['README.md', 'README.en.md']) assert.match(readFileSync(new URL('../'+file, import.meta.url), 'utf8'), /13\.100\.117/);
 });
