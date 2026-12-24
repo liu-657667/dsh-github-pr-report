@@ -9,10 +9,11 @@ const env={...process.env,SILKLETTER_QA_LAYOUT_DIR:out,SILKLETTER_QA_DESKTOP:joi
   SILKLETTER_QA_NARROW:join(out,'narrow.png'),SILKLETTER_QA_BUTTONS:join(out,'buttons.png')};
 delete env.SILKLETTER_LAYOUT_ONLY_EMPTY;
 delete env.SILKLETTER_LAYOUT_BASELINE;
+delete env.SILKLETTER_INK_BEFORE;
 const client=resolve(process.argv[2]||join(__dirname,'../client/client.js'));
 console.log('Browser evidence',out,'Client',client,'Node',process.version,'React',require('react').version,'Playwright',require('playwright/package.json').version);
 for(const [script,options] of [
-  ['browser-smoke'],['picker-ci'],['ci-copy'],['clipboard-host'],['review-flow'],['layout-audit',{SILKLETTER_LAYOUT_ONLY_EMPTY:'1'}],['layout-audit']
+  ['browser-smoke'],['picker-ci'],['ci-copy'],['clipboard-host'],['review-flow'],['ink-scroll'],['layout-audit',{SILKLETTER_LAYOUT_ONLY_EMPTY:'1'}],['layout-audit']
 ]){
   console.log('Running',script,options||'');
   const result=spawnSync(process.execPath,[join(__dirname,script+'.cjs'),client],{env:{...env,...options},stdio:'inherit',timeout:180000});

@@ -35,8 +35,9 @@ Each script launches a separate Chromium process. Only synthetic data and isolat
 | ci-copy.cjs | Stale or unconfirmed head, partial sources, failure location across pages, job link and bilingual Markdown text via isolated clipboard, denied copy |
 | clipboard-host.cjs | Real iframe Clipboard API denial, absent API on an insecure origin, isolated legacy command, manual selection, focus recovery, expired activation and replacement of slash results |
 | review-flow.cjs | First run, sidebar and overlay slots, local filters, shortcuts and guards, fork failures, 6/12/24, saved UTC dates, storage quota, contrast samples and reduced motion |
+| ink-scroll.cjs | Real wheel scrolling, intermediate and final positions across 88 bilingual module states, 128-check receipt at the upper edge, contrast and footer separation in standalone and embedded layouts |
 | layout-audit.cjs | 40 bilingual layouts, 50 open picker states, machine-readable measurements, plus the separate zero-unread, timestamps and inline CI test |
 
-The output includes screenshots, `measurements.json` and `Silkletter-preview.html`. Open the HTML locally for a synthetic walkthrough. It uses memory-only data, blocks external navigation and provides a sample PR at `demo/ink-calendar#42`. Its buttons use simulated responses. Clipboard and downloaded Markdown require explicit actions. Run `node qa/preview.cjs` with the output directory set to recreate the preview alone.
+The output includes screenshots, `ink-scroll.json`, `measurements.json` and `Silkletter-preview.html`. Open the HTML locally for a synthetic walkthrough. It uses memory-only data, blocks external navigation and provides a sample PR at `demo/ink-calendar#42`. Its buttons use simulated responses. Clipboard and downloaded Markdown require explicit actions. Run `node qa/preview.cjs` with the output directory set to recreate the preview alone.
 
-[Clipboard verification](verification-clipboard.md) · [Review decisions](muse-review.md) · [Local verification](verification-review.md) · [Historical RC8 baseline](verification-rc8.md)
+[Scroll and ink verification](verification-ink.md) · [Clipboard verification](verification-clipboard.md) · [Review decisions](muse-review.md) · [Local verification](verification-review.md) · [Historical RC8 baseline](verification-rc8.md)
