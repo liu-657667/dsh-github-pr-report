@@ -80,6 +80,8 @@ async function verify(browser,origin){
       localStorage.setItem(storeKey,JSON.stringify(unified));
     }
     window.copies=[];
+    // Never pass a legacy copy attempt to Chromium's system clipboard.
+    Object.defineProperty(document,'execCommand',{value:()=>false});
     Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{
       if(window.rejectCopy)throw Error('fixture denied');
       window.copies.push(text);
@@ -115,6 +117,27 @@ async function verify(browser,origin){
     await page.waitForFunction(n=>window.copies.length===n+1,count);
     return page.evaluate(()=>window.copies.at(-1));
   }
+  async function manualCopy(control,expected,title,closeLabel){
+    const calls=requests.length;
+    const copies=await page.evaluate(()=>{window.rejectCopy=true;return window.copies.length;});
+    await control.click();
+    const dialog=page.locator('.prr-copy-dialog');
+    await dialog.getByText(title,{exact:true}).waitFor();
+    await dialog.getByRole('button',{name:closeLabel,exact:true}).waitFor();
+    const field=dialog.locator('textarea[readonly]');
+    assert.equal(await field.inputValue(),expected);
+    await page.waitForFunction(node=>node===document.activeElement&&node.selectionStart===0&&
+      node.selectionEnd===node.value.length,await field.elementHandle());
+    assert.doesNotMatch(await control.innerText(),/已复制|Copied/);
+    assert.doesNotMatch(await dialog.innerText(),/已复制|Copied/);
+    if(closeLabel==='Close')await page.screenshot({path:path.join(output,'copy-manual-link-en-390.png'),animations:'disabled'});
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    await page.waitForFunction(node=>node===document.activeElement,await control.elementHandle());
+    assert.doesNotMatch(await control.innerText(),/已复制|Copied/);
+    assert.equal(await page.evaluate(()=>{window.rejectCopy=false;return window.copies.length;}),copies);
+    assert.equal(requests.length,calls);
+  }
   const saved=()=>page.evaluate(({storeKey,pr})=>JSON.parse(localStorage.getItem(storeKey)).accounts['@demo'].ci[pr],{storeKey,pr});
 
   await button('CI 诊断').click();
@@ -149,10 +172,7 @@ async function verify(browser,origin){
     assert.ok(text.includes(part),part);
   }
   assert.doesNotMatch(text,/运行跨年日期测试|Suite |任务未核验/);
-  await page.evaluate(()=>{window.rejectCopy=true;});
-  await copy.click();
-  await copy.getByText('复制失败').waitFor();
-  await page.evaluate(()=>{window.rejectCopy=false;});
+  await manualCopy(copy,text,'手动复制','关闭');
   assert.equal(await page.evaluate(()=>window.copies.length),3);
   assert.equal(requests.length,3);
 
@@ -186,6 +206,9 @@ async function verify(browser,origin){
   await button('EN').click();
   const english=await clipboard(copy);
   assert.ok(english.includes(failure.url)&&english.includes('Unverified sources')&&english.includes('root cause'));
+  const englishLink=await clipboard(link);
+  assert.equal(englishLink,failure.url);
+  await manualCopy(link,englishLink,'Copy manually','Close');
   assert.equal(requests.length,4);
   await button('中').click();
   await request(refresh,'jobs',{...jobs,head:old});
@@ -209,7 +232,7 @@ async function verify(browser,origin){
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     browser=await launch();
     await verify(browser,'http://127.0.0.1:'+server.address().port);
-    console.log('PASS: CI history, unconfirmed and old heads, partial evidence, cross-page run and job location, isolated bilingual Markdown and log link, rejected clipboard, 1200/390 screenshots, five explicit loopback requests.');
+    console.log('PASS: CI history, unconfirmed and old heads, partial evidence, cross-page run and job location, isolated bilingual Markdown and log link, manual copy selection and focus recovery in both languages, 1200/390 screenshots, five explicit loopback requests.');
   }finally{
     await browser?.close();
     server.close();
