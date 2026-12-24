@@ -1,0 +1,5 @@
+# RC.2 visual verification
+- RC.1 browser actual measured account buttons: 70.02 × 34 and 76.02 × 41 CSS pixels; top edge differed by 3.5px. This reproduces the owner's cropped Mac screenshot.
+- Candidate standard actions 36px, grouped account buttons equal width and top alignment: Chinese 76.02 × 36, English 112.92 × 36 at 390, 768, 1200px. Account edit action heights equal. Language toggle buttons equal width and height; unread detail/read buttons equal height and top. Pagination and page-size inputs standardized. Responsive wrapping; no horizontal overflow. No cache or backend changes.
+- 73/73 Node tests and full real React/Chromium fixture passed. Cached 100 PR rows, paging, two actual Markdown downloads, read-mark persistence, account edit/cancel, exact fork selection, CI filter, date semantics, language, shared cooldown, reload, no runtime errors; one explicit simulated GitHub request.
+- RC.1 Mac full quit/restart acceptance already passed. RC.2 visual install check pending. No release has been published.

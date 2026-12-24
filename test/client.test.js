@@ -49,7 +49,10 @@ test('shipped DSH client opens the shell overlay only for its own command', () =
   dialog.props.onClose();
   assert.equal(render(), null);
   executed('blank', 'github-pr-report', { kind: 'error', text: 'Usage' });
-  assert.equal(walk(render()).find(n => n?.tag === 'h2').children[0], 'GitHub PR 报告未完成');
+  const mixedTitle=walk(render()).find(n => n?.tag === 'h2');
+  const textContent=n=>typeof n==='string'?n:(n?.children??[]).map(textContent).join('');
+  assert.equal(textContent(mixedTitle), 'GitHub PR 报告未完成');
+  assert.equal(walk(mixedTitle).filter(n=>n?.props?.className==='prr-heading-latin').map(textContent).join(''), 'GitHub PR');
   const parsed = runtime.parseReport(`# GitHub PR 报告：@demo
 生成时间（UTC）：2026-12-09T09:00:00.000Z
 公开 PR 搜索：开放 **2**，已合并 **0**，关闭未合并 **0**；已发现 2 条。
@@ -213,8 +216,10 @@ test('sidebar refresh keeps unread through partial/error responses and persists 
   await view.button(view.draw(),'刷新').props.onClick();
   assert.equal(stored.accounts['@demo'].unread[id].changes.ci,'CI 作业失败');
   let row = view.draw().find(n=>n?.props?.['aria-label']==='分项核验时间');
-  assert.match(JSON.stringify(row), /CI：本次未核实/);
-  assert.match(JSON.stringify(row), /合并状态：已核实/);
+  assert.equal(row.children.find(n=>n?.tag==='dt'&&n.children[0]==='CI')?.children[0],'CI');
+  assert.ok(row.children[row.children.findIndex(n=>n?.tag==='dt'&&n.children[0]==='CI')+1].children[0].startsWith('本次未核实'));
+  assert.equal(row.children.find(n=>n?.tag==='dt'&&n.children[0]==='合并状态')?.children[0],'合并状态');
+  assert.ok(row.children[row.children.findIndex(n=>n?.tag==='dt'&&n.children[0]==='合并状态')+1].children[0].startsWith('已核实'));
   await view.button(view.draw(),'刷新').props.onClick();
   assert.equal(stored.retryAt,retryAt);
   assert.equal(stored.accounts['@demo'].stale,true);
@@ -225,7 +230,8 @@ test('sidebar refresh keeps unread through partial/error responses and persists 
   await button.props.onClick();
   assert.equal(calls,2);
   row = view.draw().find(n=>n?.props?.['aria-label']==='分项核验时间');
-  assert.match(JSON.stringify(row), /合并状态：本次未核实/);
+  assert.equal(row.children.find(n=>n?.tag==='dt'&&n.children[0]==='合并状态')?.children[0],'合并状态');
+  assert.ok(row.children[row.children.findIndex(n=>n?.tag==='dt'&&n.children[0]==='合并状态')+1].children[0].startsWith('本次未核实'));
 });
 
 test('Fork pagination uses the cached list; clamps pages and filters case-insensitively', () => {

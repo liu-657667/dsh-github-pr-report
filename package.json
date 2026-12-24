@@ -1,9 +1,9 @@
 {
   "name": "dsh-github-pr-report",
-  "version": "0.4.0",
+  "version": "1.0.0-rc.8",
   "private": true,
   "type": "module",
-  "description": "Silkletter · Read-only GitHub developer workbench for DeepSeek Harness.",
+  "description": "Silkletter \u00b7 Read-only GitHub developer workbench for DeepSeek Harness.",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/client.js"
@@ -15,7 +15,23 @@
     "README.en.md",
     "docs/dsh-sidebar-macos.webp",
     "docs/dsh-inbox-v033-beta1.webp",
-    "client"
+    "client",
+    "docs/silkletter-v040-preview.png",
+    "docs/silkletter-v050-ci-preview.png",
+    "docs/silkletter-v060-weekly-preview.png",
+    "docs/silkletter-v070-unified-preview.png",
+    "docs/silkletter-v100-rc1-inbox.png",
+    "docs/silkletter-v100-rc2-buttons.png",
+    "docs/silkletter-v100-rc3-repos.png",
+    "docs/silkletter-v100-rc4-inbox.png",
+    "docs/silkletter-v100-rc5-typography.png",
+    "docs/silkletter-v100-rc6-ci-detail.png",
+    "docs/silkletter-v100-rc7-calendar.png",
+    "docs/silkletter-v100-rc7-history.png",
+    "docs/silkletter-v100-rc7-ci-guidance.png",
+    "docs/silkletter-v100-rc8-compact-calendar.png",
+    "docs/silkletter-v100-rc8-compact-history.png",
+    "docs/silkletter-v100-rc8-ci-picker.png"
   ],
   "bin": {
     "dsh-github-pr-report": "./lib/cli.js"

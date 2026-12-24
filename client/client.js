@@ -79,7 +79,7 @@ window.__ModuleLoader__.load({
 .prr-byline{font:12px/1.5 var(--prr-mono);color:var(--prr-muted);margin:9px 0 0;overflow-wrap:anywhere}
 .prr-orbit{width:100px;height:59px;color:var(--prr-muted)}
 .prr-orbit .prr-orbit-accent{stroke:var(--prr-accent)}
-.prr-button{border:1px solid var(--prr-edge);background:transparent;color:var(--prr-text);font:650 12px/1.25 system-ui,sans-serif;border-radius:3px;padding:7px 10px;cursor:pointer}
+.prr-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;border:1px solid var(--prr-edge);background:transparent;color:var(--prr-text);font:650 12px/1.25 system-ui,sans-serif;border-radius:3px;padding:4px 10px;cursor:pointer;overflow-wrap:anywhere}
 .prr-button:hover{background:var(--prr-soft);border-color:var(--prr-muted)}
 .prr-button.primary{background:var(--prr-text);color:var(--prr-bg);border-color:var(--prr-text)}
 .prr-button:focus-visible,:is(.prr-dialog,.prr-page) a:focus-visible,:is(.prr-dialog,.prr-page) summary:focus-visible{outline:2px solid var(--prr-accent);outline-offset:3px}
@@ -109,9 +109,9 @@ window.__ModuleLoader__.load({
 .prr-page .prr-byline{margin:4px 0 0}
 .prr-account,.prr-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .prr-account-name{font:700 13px/1.35 var(--prr-mono);overflow-wrap:anywhere;color:var(--prr-text)}
-.prr-account .prr-button,.prr-form .prr-button{min-height:34px}
+.prr-account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;width:max-content;max-width:100%;min-width:0}.prr-account-actions .prr-button{width:100%;min-width:0;min-height:36px}
 .prr-form label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;color:var(--prr-text);font-size:12px;font-weight:750}
-.prr-form input{min-width:0;width:clamp(7rem,26vw,13rem);max-width:100%;min-height:34px;border:1px solid var(--prr-muted);background:var(--prr-panel);color:var(--prr-text);padding:5px 8px;border-radius:4px;font:13px/1.3 var(--prr-mono)}
+.prr-form input{min-width:0;width:clamp(7rem,26vw,13rem);max-width:100%;min-height:36px;box-sizing:border-box;border:1px solid var(--prr-muted);background:var(--prr-panel);color:var(--prr-text);padding:5px 8px;border-radius:4px;font:13px/1.3 var(--prr-mono)}
 .prr-form input::placeholder{color:var(--prr-muted);opacity:1}
 .prr-form input:focus-visible{outline:2px solid var(--prr-accent);outline-offset:2px}
 .prr-page .prr-button:disabled{opacity:.65;cursor:default}
@@ -123,10 +123,10 @@ window.__ModuleLoader__.load({
 .prr-tabcount[data-positive=true]{background:var(--prr-bad-bg);color:var(--prr-bad)}
 .prr-inbox-head{padding:0 0 8px;margin:0 0 8px}
 .prr-inbox-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.prr-inbox-item p{margin:4px 0;overflow-wrap:anywhere}.prr-inbox-chips{display:flex;flex-wrap:wrap;gap:5px}
+.prr-inbox-item>div:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.prr-inbox-item p{margin:4px 0;overflow-wrap:anywhere}.prr-inbox-chips{display:flex;flex-wrap:wrap;gap:5px}
 .prr-empty{margin:10px 0 14px;padding:11px 13px;background:var(--prr-panel);border-inline-start:2px solid var(--prr-edge);overflow-wrap:anywhere}
 .prr-page .prr-group{margin-top:12px}
-.prr-report-tools{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:0 0 8px}
+.prr-report-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0 0 8px}
 @media(max-width:540px){.prr-frame{padding-top:15px}.prr-compact-head{gap:8px}.prr-form label{width:100%}.prr-form input{flex:1}.prr-inbox-tabs{gap:2px}.prr-inbox-tabs .prr-button{padding-inline:6px}}
 
 /* Chisu: one sheet, ink and negative space, scoped to this plugin. */
@@ -165,15 +165,15 @@ window.__ModuleLoader__.load({
 .prr-work-link:focus-visible{outline:2px solid #a43627;outline-offset:2px}
 .prr-work-foot{display:grid;gap:8px;margin-top:auto;padding:0 6px;color:var(--prr-muted);font:12px/1.3 var(--prr-mono);overflow-wrap:anywhere}
 .prr-work-nav .prr-ink-scene{position:relative;max-width:100%;height:112px;margin:6px 0 0;opacity:.78;pointer-events:none}
-.prr-language{display:flex;gap:4px}.prr-language .prr-button[aria-pressed=true]{background:var(--prr-text);color:var(--prr-bg)}
+.prr-language{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.prr-language .prr-button{min-width:34px;min-height:32px;padding:4px 8px}.prr-language .prr-button[aria-pressed=true]{background:var(--prr-text);color:var(--prr-bg)}
 .prr-page .prr-workbench .prr-compact-head{padding-bottom:14px;margin-bottom:13px;align-items:flex-end;border-bottom:1px solid var(--prr-edge)}
 .prr-page .prr-workbench .prr-title{letter-spacing:.035em;font-weight:700}
 .prr-art-button{display:inline-flex;align-items:center;gap:5px;flex-direction:row-reverse;justify-content:center}.prr-art-button::after{content:'';width:25px;height:25px;background:var(--prr-icon) center/contain no-repeat;display:block;flex:0 0 25px}.prr-art-button.primary{background:var(--prr-panel);color:var(--prr-text);border-color:var(--prr-edge)}
 .prr-art-button[data-drawing=true]::after{animation:prr-brush .85s ease-out both}@keyframes prr-brush{0%{clip-path:inset(0 80% 80% 0);opacity:.5}100%{clip-path:inset(0);opacity:1}}
 .prr-workbench .prr-ink-board{grid-template-columns:minmax(0,1fr);gap:0}.prr-workbench .prr-ink-board>.prr-ink-scene{display:none}.prr-workbench .prr-ink-board .prr-inbox-tabs{display:flex;flex-wrap:wrap;padding:0 0 7px;border:0;border-bottom:1px solid var(--prr-edge);gap:4px}.prr-workbench .prr-ink-board .prr-inbox-tabs::before{content:"";width:29px;height:29px;background:var(--prr-icon) center/contain no-repeat;display:inline-block;align-self:center}.prr-workbench .prr-ink-board .prr-inbox-tabs .prr-button{width:auto;text-align:center}.prr-workbench .prr-ink-board .prr-inbox-tabs .prr-button[aria-pressed=true]{box-shadow:inset 0 -2px var(--prr-accent)}
-.prr-review-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.prr-focus{padding:14px 0;border-top:1px solid var(--prr-edge);overflow-wrap:anywhere;min-width:0}.prr-focus h2{font:700 18px/1.3 var(--prr-song);margin:0 0 8px}.prr-focus dl{margin:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;border-block:1px solid var(--prr-edge);padding:10px 0}.prr-focus dt{color:var(--prr-muted);font-weight:700}.prr-focus dd{margin:0;overflow-wrap:anywhere}.prr-inbox-search{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.prr-inbox-search::before{content:'';width:28px;height:28px;flex:0 0 28px;background:var(--prr-icon) center/contain no-repeat}.prr-inbox-search input{width:min(100%,22rem);padding:7px 10px;min-width:0;border:1px solid var(--prr-edge);border-radius:3px;background:var(--prr-panel);color:var(--prr-text)}.prr-review-grid .prr-inbox-item:has(.prr-select[aria-pressed=true]),.prr-review-grid .prr-item:has(.prr-select[aria-pressed=true]){background:var(--prr-soft)}.prr-select{margin-top:6px;min-height:26px}.prr-focus .prr-note span{display:block}.prr-focus .prr-note span::first-letter{text-transform:none}@container prr-paper (min-width:1050px){.prr-review-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.prr-focus{padding:0 0 0 18px;border-top:0;border-inline-start:1px solid var(--prr-edge)}}
+.prr-review-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.prr-focus{padding:14px 0;border-top:1px solid var(--prr-edge);overflow-wrap:anywhere;min-width:0}.prr-focus h2{font:700 18px/1.3 var(--prr-song);margin:0 0 8px}.prr-focus dl{margin:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;border-block:1px solid var(--prr-edge);padding:10px 0}.prr-focus dt{color:var(--prr-muted);font-weight:700}.prr-focus dd{margin:0;overflow-wrap:anywhere}.prr-inbox-search{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.prr-inbox-search::before{content:'';width:28px;height:28px;flex:0 0 28px;background:var(--prr-icon) center/contain no-repeat}.prr-inbox-search input{box-sizing:border-box;min-height:36px;width:min(100%,22rem);padding:7px 10px;min-width:0;border:1px solid var(--prr-edge);border-radius:3px;background:var(--prr-panel);color:var(--prr-text)}.prr-review-grid .prr-inbox-item:has(.prr-select[aria-pressed=true]),.prr-review-grid .prr-item:has(.prr-select[aria-pressed=true]){background:var(--prr-soft)}.prr-select{margin-top:6px}.prr-inbox-item .prr-select{margin-top:0}.prr-focus .prr-note span{display:block}.prr-focus .prr-note span::first-letter{text-transform:none}@container prr-paper (min-width:1050px){.prr-review-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.prr-focus{padding:0 0 0 18px;border-top:0;border-inline-start:1px solid var(--prr-edge)}}
 .prr-repo-section{margin:18px 0 24px}.prr-repo-section h2{font:700 20px/1.3 var(--prr-song);margin:0 0 8px}.prr-repo-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.prr-repo-list{display:grid;gap:0}.prr-repo-record{border-top:1px solid var(--prr-edge);padding:15px 0;overflow-wrap:anywhere}.prr-repo-record h3{margin:0 0 10px;font:700 13px var(--prr-mono)}.prr-repo-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prr-repo-metric{min-width:0;padding:12px;background:var(--prr-panel);border:1px solid var(--prr-edge)}.prr-repo-metric b{display:block;margin-bottom:6px}.prr-repo-unknown{font-weight:750;color:var(--prr-warn)}.prr-repo-status{display:block;font-weight:700;margin-bottom:4px;color:var(--prr-text)}.prr-repo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--prr-edge)}.prr-repo-row>div{min-width:0;overflow-wrap:anywhere}.prr-repo-line{font-size:12px;color:var(--prr-muted);margin:4px 0}.prr-coming{padding:15px 0;border-block:1px solid var(--prr-edge);max-width:50rem}.prr-coming h2{font-family:var(--prr-song)}
-@container prr-paper (max-width:680px){.prr-workbench{display:block}.prr-work-nav{padding:10px 14px;border-inline-end:0;border-bottom:1px solid var(--prr-edge);gap:8px}.prr-work-nav .prr-title{font-size:25px;display:inline}.prr-work-nav .prr-nav-caption{display:inline;margin-left:6px}.prr-work-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}.prr-work-link{font-size:12px;flex-direction:column-reverse;justify-content:center;text-align:center;gap:0;padding:3px 2px;min-height:48px}.prr-work-link::after{width:27px;height:27px;flex:0 0 27px}.prr-work-foot{display:flex;justify-content:space-between;align-items:center}.prr-work-nav .prr-ink-scene{display:none}.prr-flow{width:66%;height:46px;opacity:.4}.prr-workbench .prr-frame{padding:15px 13px 24px}.prr-repo-metrics{grid-template-columns:1fr}}
+@container prr-paper (max-width:680px){.prr-ci-form label{flex:1 1 100%;min-width:0}.prr-ci-form .prr-button{margin-left:auto}.prr-workbench{display:block}.prr-work-nav{padding:10px 14px;border-inline-end:0;border-bottom:1px solid var(--prr-edge);gap:8px}.prr-work-nav .prr-title{font-size:25px;display:inline}.prr-work-nav .prr-nav-caption{display:inline;margin-left:6px}.prr-work-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}.prr-work-link{font-size:12px;flex-direction:column-reverse;justify-content:center;text-align:center;gap:0;padding:3px 2px;min-height:48px}.prr-work-link::after{width:27px;height:27px;flex:0 0 27px}.prr-work-foot{display:flex;justify-content:space-between;align-items:center}.prr-work-nav .prr-ink-scene{display:none}.prr-flow{width:66%;height:46px;opacity:.4}.prr-workbench .prr-frame{padding:15px 13px 24px}.prr-repo-metrics{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.prr-flow,.prr-art-button[data-drawing=true]::after{animation:none}}
 @media(prefers-color-scheme:dark){.prr-flow{filter:invert(.87);opacity:.65}.prr-work-link::after,.prr-art-button::after{filter:grayscale(1) invert(.82)}.prr-work-link[aria-current=page]{color:#262624}.prr-work-link[aria-current=page]::before{background:#d7d3c8}.prr-work-link[aria-current=page]::after{filter:grayscale(1)}}
 
@@ -181,6 +181,9 @@ window.__ModuleLoader__.load({
 .prr-page:has(.prr-workbench){height:100%;max-height:100dvh;min-height:0;overflow:hidden}
 .prr-workbench{--prr-flow-height:clamp(42px,8.5vw,112px);height:100%;min-height:0;max-height:100dvh;grid-template-rows:minmax(0,1fr);overflow:hidden}
 .prr-workbench .prr-flow{height:var(--prr-flow-height)}
+.prr-week-controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end;margin:12px 0 4px}
+.prr-week-controls .prr-picker{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:600}
+
 .prr-workbench .prr-frame{height:calc(100% - var(--prr-flow-height));min-height:0;margin-top:var(--prr-flow-height);padding-top:12px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
 .prr-workbench .prr-frame:focus-visible{outline:2px solid var(--prr-accent);outline-offset:-2px}.prr-work-nav{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex-shrink:0}
 .prr-work-nav .prr-work-links{flex-shrink:0}
@@ -190,8 +193,158 @@ window.__ModuleLoader__.load({
 .prr-work-nav .prr-work-foot>span{background:transparent;width:fit-content;max-width:100%;text-align:center;padding:2px 4px;text-shadow:0 1px 3px var(--prr-bg)}
 .prr-work-nav .prr-language{justify-content:center}.prr-work-nav .prr-language .prr-button:not([aria-pressed=true]){background:color-mix(in srgb,var(--prr-panel) 48%,transparent)}.prr-work-nav .prr-language .prr-button[aria-pressed=true]{background:color-mix(in srgb,var(--prr-text) 76%,transparent);color:var(--prr-bg)}
 .prr-fork-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.prr-fork-filter .prr-inbox-search{margin:0;flex:1;min-width:10rem}.prr-fork-filter .prr-inbox-search input{width:100%;max-width:21rem}.prr-fork-count{font-size:12px;color:var(--prr-muted);white-space:normal}
-.prr-pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--prr-edge)}.prr-pagination .prr-button{min-height:33px}.prr-page-size{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.prr-page-size select{background:var(--prr-panel);color:var(--prr-text);border:1px solid var(--prr-edge);border-radius:3px;padding:5px 8px;min-height:30px}.prr-repo-section .prr-repo-row{padding:8px 0;min-height:50px}.prr-pagination .prr-page-position{font:600 12px var(--prr-mono);color:var(--prr-muted)}
-@container prr-paper (max-width:680px){.prr-workbench{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);--prr-flow-height:0px}.prr-work-nav{height:auto;max-height:46dvh;overflow-y:auto}.prr-workbench .prr-flow{height:38px}.prr-workbench .prr-frame{height:100%;margin-top:0;padding:15px 13px 24px}.prr-work-nav .prr-work-foot{display:grid;justify-content:stretch;justify-items:center;min-height:0;padding-top:3px;gap:3px}.prr-work-nav .prr-work-foot>.prr-ink-scene{display:block;right:0;left:auto;width:min(40%,150px);height:82px;opacity:.68}.prr-fork-filter .prr-inbox-search{min-width:100%}.prr-pagination{justify-content:flex-start}}
+.prr-ci-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.prr-ci-metrics .prr-repo-metric{min-width:0;padding:10px;overflow-wrap:anywhere}.prr-ci-metrics .prr-repo-status{font-size:24px;font-weight:600;line-height:1.2}.prr-ci-metrics .prr-note{font-size:11px;margin-top:6px}.prr-ci-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.prr-ci-form label{display:grid;gap:5px;flex:1;min-width:180px}.prr-ci-form input,.prr-ci-select select{width:100%;max-width:100%;box-sizing:border-box}.prr-ci-select{display:grid;gap:5px;margin:12px 0}.prr-ci-select select{min-height:36px;padding:7px;background:transparent;color:inherit;border:1px solid var(--prr-edge);border-radius:6px}.prr-ci-record{overflow-wrap:anywhere}.prr-ci-jobs{padding:8px 12px;border-left:1px solid var(--prr-edge)}.prr-ci-job{padding:8px 0;border-bottom:1px solid var(--prr-edge)}.prr-ci-job summary{cursor:pointer}.prr-ci-step{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:4px 0}.prr-pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--prr-edge)}.prr-pagination .prr-button{min-inline-size:76px}.prr-page-size{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.prr-page-size select{background:var(--prr-panel);color:var(--prr-text);border:1px solid var(--prr-edge);border-radius:3px;padding:5px 8px;min-height:36px;box-sizing:border-box}.prr-repo-section .prr-repo-row{padding:8px 0;min-height:50px}.prr-pagination .prr-page-position{font:600 12px var(--prr-mono);color:var(--prr-muted)}
+@container prr-paper (max-width:680px){.prr-ci-form label{flex:1 1 100%;min-width:0}.prr-ci-form .prr-button{margin-left:auto}.prr-workbench{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);--prr-flow-height:0px}.prr-work-nav{height:auto;max-height:46dvh;overflow-y:auto}.prr-workbench .prr-flow{height:38px}.prr-workbench .prr-frame{height:100%;margin-top:0;padding:15px 13px 24px}.prr-work-nav .prr-work-foot{display:grid;justify-content:stretch;justify-items:center;min-height:0;padding-top:3px;gap:3px}.prr-work-nav .prr-work-foot>.prr-ink-scene{display:block;right:0;left:auto;width:min(40%,150px);height:82px;opacity:.68}.prr-fork-filter .prr-inbox-search{min-width:100%}.prr-pagination{justify-content:flex-start}}
+
+      .prr-week-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+      .prr-week-day{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #d8d1c54d}
+      .prr-week-bars{display:grid;gap:5px;min-width:0;padding-right:32px}
+      .prr-week-barline{display:flex;align-items:center;min-height:14px;gap:7px;font-size:11px;white-space:nowrap}
+      .prr-week-bar{height:9px;background:linear-gradient(90deg,#332f2a,#797167);border-radius:1px 5px 3px 1px;flex-shrink:0}
+      .prr-week-bar[data-prior=true]{background:#b7ada0}
+      @media(max-width:850px){.prr-week-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Shared alignment grid. Section and row actions occupy a common right column;
+   titles have no trailing margin inside toolbars. All input edges use one rhythm. */
+.prr-workbench{--prr-action-width:176px;--prr-control-height:36px;--prr-space:12px}
+.prr-page .prr-workbench .prr-compact-head{align-items:center}
+.prr-section-head{justify-content:space-between;align-items:center;gap:8px var(--prr-space)}
+.prr-repo-section .prr-section-head>h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.prr-section-actions>h2{flex:1 1 10rem}
+.prr-section-actions>.prr-button{width:var(--prr-action-width);flex:0 0 var(--prr-action-width);margin-inline-start:auto}
+.prr-unified .prr-section-head>.prr-button{min-width:76px;margin-inline-start:auto}
+.prr-date-head{justify-content:flex-start;gap:8px}.prr-date-head>.prr-note{margin:0}
+.prr-row-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px var(--prr-space);align-items:center}
+.prr-row-head>b{overflow-wrap:anywhere;min-width:0}
+.prr-row-head>.prr-button{min-width:120px;justify-self:end}
+.prr-repo-section .prr-repo-row{display:grid;grid-template-columns:minmax(0,1fr) var(--prr-action-width);align-items:start;gap:4px var(--prr-space);padding:12px 0;min-height:0}
+.prr-repo-row>div>b{display:flex;align-items:center;min-height:var(--prr-control-height);overflow-wrap:anywhere}
+.prr-repo-row>.prr-button{width:100%;justify-self:end}
+.prr-inbox-search{position:relative;gap:0;min-width:0}
+.prr-inbox-search::before{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:24px;height:24px;pointer-events:none}
+.prr-inbox-search input{padding-inline-start:36px}
+.prr-fork-filter{gap:8px var(--prr-space)}.prr-fork-filter .prr-inbox-search{max-width:22rem}.prr-fork-filter .prr-inbox-search input{max-width:22rem}.prr-fork-count{margin-inline-start:auto;text-align:end}
+.prr-ci-form{display:grid;grid-template-columns:minmax(0,1fr) var(--prr-action-width);align-items:end;gap:8px var(--prr-space)}
+.prr-ci-form label{min-width:0}.prr-ci-form .prr-button{width:100%;margin:0}
+.prr-ci-select{width:calc(100% - var(--prr-action-width) - var(--prr-space))}
+.prr-ci-record-head{display:grid;grid-template-columns:minmax(0,1fr) 116px 92px;gap:8px var(--prr-space);align-items:center}
+.prr-ci-record-head>b{min-width:0;overflow-wrap:anywhere}.prr-ci-record-head>.prr-chip{justify-self:start}.prr-ci-record-head>small{text-align:end}
+.prr-week-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,28rem);gap:8px var(--prr-space);align-items:end}
+.prr-trend-head>label{display:flex;align-items:center;gap:8px;min-width:0;margin-inline-start:auto}
+.prr-ci-metrics,.prr-week-metrics{gap:var(--prr-space);align-items:stretch}
+.prr-ci-metrics .prr-repo-metric,.prr-week-metrics .prr-repo-metric{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.prr-ci-metrics .prr-repo-metric>b,.prr-week-metrics .prr-repo-metric>b{line-height:1.3;min-height:2.6em;margin-bottom:4px}
+.prr-ci-metrics .prr-repo-status,.prr-week-metrics .prr-repo-status{font-variant-numeric:tabular-nums;line-height:1.2}
+.prr-week-metrics .prr-repo-status{font-size:24px}
+.prr-week-metrics .prr-repo-metric>small{margin-top:auto;padding-top:8px}
+.prr-export-actions,.prr-report-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%;gap:8px;align-items:stretch}
+.prr-report-tools{margin-inline-start:auto}
+@container prr-paper (max-width:900px){.prr-week-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container prr-paper (max-width:680px){.prr-ci-select{width:100%}.prr-ci-form{grid-template-columns:minmax(0,1fr)}.prr-ci-form .prr-button{width:var(--prr-action-width);justify-self:end}.prr-ci-record-head{grid-template-columns:minmax(0,1fr) auto}.prr-ci-record-head>b{grid-column:1/-1}.prr-fork-count{text-align:start;margin-inline-start:0}}
+@container prr-paper (max-width:520px){.prr-repo-section .prr-repo-row{grid-template-columns:minmax(0,1fr)}.prr-repo-row>div>b{min-height:0}.prr-repo-row>.prr-button{width:var(--prr-action-width)}.prr-section-actions>h2{flex-basis:8rem}.prr-section-actions>.prr-button{margin-inline-start:auto}.prr-trend-head>label{margin-inline-start:0}.prr-row-head>.prr-button{min-width:104px}.prr-ci-metrics{gap:6px}}
+
+
+/* Page-level left and right rails, shared pagination and quiet secondary controls. */
+.prr-workbench .prr-compact-head>.prr-account,.prr-compact-head>.prr-form{margin-inline-start:auto;justify-content:flex-end}
+.prr-unified .prr-section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.prr-unified .prr-section-head>.prr-button{width:76px;min-height:var(--prr-control-height);font-size:12px;font-weight:600;line-height:1.25;justify-self:end}
+.prr-unified .prr-row-head{grid-template-columns:minmax(0,1fr) var(--prr-action-width)}
+.prr-unified .prr-row-head>.prr-button{width:100%}
+.prr-inbox-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px var(--prr-space);align-items:center;margin:12px 0}
+.prr-inbox-tools>.prr-inbox-search{margin:0;justify-self:start;width:min(100%,22rem)}
+.prr-inbox-tools>.prr-inbox-search input{width:100%}
+.prr-inbox-tools>.prr-pagination{border:0;padding:0}
+.prr-pagination{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,76px);align-items:center;gap:8px}
+.prr-pagination:has(>.prr-page-size){grid-template-columns:auto minmax(0,1fr) repeat(2,76px)}
+.prr-pagination>.prr-button{width:76px;min-height:36px}
+.prr-pagination>span{min-width:0;overflow-wrap:anywhere;text-align:start;justify-self:start}
+.prr-pagination>.prr-page-size{justify-self:start}
+.prr-inbox-tools>.prr-pagination{grid-template-columns:auto repeat(2,76px)}
+.prr-week-controls{width:100%}
+.prr-week-bars{padding-right:0}
+.prr-week-barline{display:grid;grid-template-columns:minmax(0,1fr) 8ch;gap:var(--prr-space)}
+.prr-week-barline>span{justify-self:end;text-align:right;font-variant-numeric:tabular-nums}
+.prr-export-head>.prr-export-actions{margin:0 0 0 auto}
+.prr-trend-head>label{margin-inline-start:auto}
+.prr-freshness{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;align-items:baseline;margin:8px 0;color:var(--prr-muted);font:12px/1.5 system-ui,sans-serif}
+.prr-freshness dt{font-weight:600;margin:0}
+.prr-freshness dd{margin:0;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.prr-focus .prr-freshness{padding:0;border:0;margin:10px 0;gap:5px 10px}
+.prr-focus>dl.prr-focus-status{align-items:baseline}
+.prr-focus-ci-value{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.prr-focus-ci-value>span{flex:1 1 92px;min-width:0;overflow-wrap:anywhere}
+.prr-focus-ci-value>.prr-button{flex:0 0 auto;margin-inline-start:auto;width:auto;max-width:100%;min-height:32px;padding:3px 9px;font-size:12px}
+.prr-focus-ci-value>.prr-art-button::after{width:20px;height:20px;flex-basis:20px}
+.prr-focus>dl{grid-template-columns:86px minmax(0,1fr);gap:5px 10px;font:12px/1.5 system-ui,sans-serif}
+.prr-focus>dl>dt{font-weight:600}
+.prr-inbox-item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+.prr-inbox-item>div:last-child{justify-self:end;justify-content:flex-end}
+.prr-review-grid .prr-ink-content .prr-item:not(.prr-inbox-item){padding-inline-end:13px}
+.prr-item>.prr-select{display:flex;width:max-content;margin-inline-start:auto}
+.prr-itemtop{justify-content:space-between}
+.prr-ci-actions{justify-content:space-between;align-items:center}
+.prr-ci-actions>.prr-button{margin-inline-start:auto;width:var(--prr-action-width)}
+.prr-ci-record>a{display:block;width:max-content;max-width:100%;margin-inline-start:auto;text-align:end}
+
+@container prr-paper (max-width:900px){.prr-inbox-tools{grid-template-columns:minmax(0,1fr)}.prr-inbox-tools>.prr-pagination{grid-template-columns:minmax(0,1fr) repeat(2,76px)}}
+@container prr-paper (max-width:680px){.prr-fork-filter .prr-inbox-search{max-width:none;width:100%}.prr-fork-filter .prr-inbox-search input{max-width:none}.prr-fork-count{margin-inline-start:auto;text-align:end}.prr-pagination:has(>.prr-page-size){grid-template-columns:minmax(0,1fr) repeat(2,76px)}.prr-pagination>.prr-page-size{grid-column:1/-1}.prr-inbox-tools>.prr-inbox-search{width:100%}.prr-export-head>.prr-export-actions{max-width:100%}}
+@container prr-paper (max-width:520px){.prr-unified .prr-row-head{grid-template-columns:minmax(0,1fr)}.prr-unified .prr-row-head>.prr-button{width:var(--prr-action-width)}.prr-export-head>.prr-export-actions{width:100%}.prr-week-barline{grid-template-columns:minmax(0,1fr) 6ch;gap:8px}}
+
+
+/* A short UTC calendar and saved scrolls share a paper menu, not OS-native popups. */
+.prr-picker{position:relative;min-width:0}
+.prr-picker-label{font-weight:600;color:var(--prr-text);font-size:12px}
+.prr-picker-trigger{justify-content:space-between;gap:8px;width:100%;min-width:0;height:var(--prr-control-height);background:var(--prr-panel);text-align:start;padding:6px 10px;font-variant-numeric:tabular-nums}
+.prr-picker-trigger>span{pointer-events:none}.prr-picker-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prr-picker-trigger[aria-expanded=true]{border-color:var(--prr-muted);background:var(--prr-soft)}
+.prr-picker-chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 4px;flex:none}
+.prr-picker-menu{position:absolute;z-index:25;inset-block-start:calc(100% + 6px);inset-inline-start:0;width:max(100%,16rem);max-width:min(18rem,calc(100vw - 40px));max-height:min(22rem,58vh);overflow:auto;box-sizing:border-box;background:var(--prr-panel);border:1px solid var(--prr-edge);box-shadow:0 10px 26px #27241c20;border-radius:4px;padding:9px;font:12px/1.4 system-ui,sans-serif;color:var(--prr-text)}
+.prr-picker[data-popup-side=up] .prr-picker-menu{inset-block-start:auto;inset-block-end:calc(100% + 6px)}
+.prr-picker[data-kind=history] .prr-picker-menu,.prr-picker[data-kind=metric] .prr-picker-menu{inset-inline-start:auto;inset-inline-end:0}
+.prr-picker-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--prr-edge);padding-bottom:8px;margin-bottom:10px;color:var(--prr-muted)}
+.prr-picker-caption strong{font:700 15px/1.3 var(--prr-song);color:var(--prr-text)}
+.prr-calendar-month{margin:8px 0 12px}.prr-calendar-month:last-child{margin-bottom:0}
+.prr-calendar-month>strong{display:block;margin:0 0 6px;font:650 13px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.prr-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.prr-calendar-grid>span{text-align:center;align-self:center;color:var(--prr-muted);font-size:11px;padding:3px 0}
+.prr-calendar-grid>.prr-calendar-day{min-width:0;height:29px;min-height:29px;position:relative;padding:0;line-height:1;font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--prr-text);cursor:pointer}
+.prr-calendar-day:hover,.prr-history-row:hover{background:var(--prr-soft);border-color:var(--prr-edge)}
+.prr-calendar-grid>.prr-calendar-day[aria-pressed=true]{background:var(--prr-text);color:var(--prr-panel);font-weight:700}
+.prr-calendar-day[aria-current=date]::after{content:'';position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--prr-accent)}
+.prr-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;text-align:start;padding:9px 8px;border:1px solid transparent;border-bottom-color:var(--prr-edge);background:transparent;color:var(--prr-text);width:100%;font:inherit;cursor:pointer;border-radius:3px}
+.prr-history-row span:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+.prr-history-row small{grid-column:1/-1;color:var(--prr-muted);font-size:11px;font-weight:400;overflow-wrap:anywhere}
+.prr-history-row[aria-pressed=true]{background:var(--prr-soft);border-color:var(--prr-edge);box-shadow:inset 3px 0 var(--prr-text)}
+.prr-history-row .prr-history-selected{font-size:11px;color:var(--prr-text);font-weight:600}
+.prr-picker-menu button:focus-visible{outline:2px solid var(--prr-accent);outline-offset:1px}
+.prr-ci-job-unavailable{margin-inline-start:auto;color:var(--prr-muted);font-size:12px;text-align:end;max-width:100%;min-height:32px;display:flex;align-items:center;gap:5px}
+.prr-ci-job-unavailable::before{content:'';width:5px;height:5px;background:var(--prr-muted);border-radius:50%;flex:none}
+
+
+/* Compact paper selectors: the complete field is the clickable button. */
+.prr-week-controls{grid-template-columns:repeat(2,minmax(0,220px));justify-content:space-between}
+.prr-picker-inline{display:flex;align-items:center;gap:6px;min-width:0}
+.prr-picker-inline>.prr-picker-label{white-space:nowrap}
+.prr-trend-head>.prr-picker{justify-self:end;margin-inline-start:auto;max-width:100%}
+.prr-picker[data-kind=metric] .prr-picker-trigger{width:clamp(120px,14vw,178px)}
+.prr-picker[data-kind=metric] .prr-picker-menu{width:max(100%,160px);max-width:220px}
+.prr-picker[data-kind=page-size] .prr-picker-trigger{width:64px}
+.prr-picker[data-kind=page-size] .prr-picker-menu{width:100px;min-width:0}
+.prr-choice-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:1px solid transparent;border-bottom-color:var(--prr-edge);border-radius:3px;width:100%;text-align:start;padding:7px 8px;min-height:32px;color:var(--prr-text);font:inherit;cursor:pointer}
+.prr-choice-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.prr-choice-row:hover{background:var(--prr-soft)}
+.prr-choice-row[aria-pressed=true]{box-shadow:inset 3px 0 var(--prr-text);background:var(--prr-soft);border-color:var(--prr-edge);font-weight:700}
+.prr-choice-row .prr-choice-check{font-size:12px;flex:none}
+.prr-ci-form>.prr-ci-select{display:grid;gap:5px;width:100%;margin:0;min-width:0;align-self:end}
+.prr-ci-form:has(>.prr-ci-select){grid-template-columns:minmax(0,min(32%,18rem)) minmax(0,1fr) var(--prr-action-width)}
+.prr-ci-form>.prr-ci-select .prr-picker-trigger{margin:0;width:100%;justify-content:space-between;min-height:var(--prr-control-height)}
+.prr-ci-form>.prr-ci-select .prr-picker-menu{width:max(100%,16rem);max-width:min(22rem,calc(100vw - 40px))}
+.prr-ci-form>label{margin:0;font-weight:600}
+@container prr-paper (max-width:680px){.prr-ci-form:has(>.prr-ci-select){grid-template-columns:minmax(0,1fr)}}
+@container prr-paper (max-width:520px){.prr-week-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Optical baseline for mixed-script Songti display text. */
+.prr-heading-latin{position:relative;top:.075em}
+
 `;
 
     function PaperInk({ variant }) {
@@ -277,17 +430,19 @@ window.__ModuleLoader__.load({
     function chip(label) {
       return h('span', { key: label, className: 'prr-chip', 'data-tone': tone(label) }, label);
     }
-    function freshnessLine(entry, checkedAt, stale) {
+    function freshnessLine(entry, checkedAt, stale, lang = 'zh') {
       if (!entry || entry.state !== 'open') return null;
-      const labels = { ci: 'CI', conflict: '合并状态', review: '评审' };
-      return h('p', { className: 'prr-note', 'aria-label': '分项核验时间' },
-        ...Object.entries(labels).map(([field, label], i) => {
+      const t=(zh,en)=>wording(lang,zh,en);
+      const labels = { ci: 'CI', conflict: t('合并状态','Merge status'), review: t('评审','Review') };
+      return h('dl', { className: 'prr-freshness', 'aria-label': t('分项核验时间','Verification times') },
+        ...Object.entries(labels).flatMap(([field, label]) => {
           const stamp = entry.verifiedAt?.[field];
           const valid = typeof stamp === 'string' && Number.isFinite(Date.parse(stamp));
           const current = valid && !stale && stamp === checkedAt;
-          return h('span', { key: field }, (i ? '；' : '') + label + '：' +
-            (current ? '已核实 ' : '本次未核实' + (valid ? ' · 上次确认 ' : '')) +
-            (valid ? new Date(stamp).toLocaleString('zh-CN', { hour12: false }) : ''));
+          return [h('dt', { key: field + '-label' }, label),
+            h('dd', { key: field + '-value' },
+              (current ? t('已核实 ','Verified ') : t('本次未核实','Not verified this time') + (valid ? t(' · 上次确认 ',' · Last verified ') : '')) +
+              (valid ? new Date(stamp).toLocaleString(lang==='en'?'en-US':'zh-CN', { hour12: false }) : ''))];
         }));
     }
     function renderItem(item, attention, account, picker) {
@@ -300,7 +455,7 @@ window.__ModuleLoader__.load({
         tags.length > 0 && h('div', { className: 'prr-tags' }, ...tags.map(chip)),
         item.links.length > 0 && h('div', { className: 'prr-links' }, ...item.links.map(([label, href]) => anchor(label, href, { key: href }))),
         item.notes.length > 0 && h('p', { className: 'prr-note' }, item.notes.join('；')),
-        account && freshnessLine(account.seen?.[item.label.toLowerCase()], account.checkedAt, account.stale),
+        account && freshnessLine(account.seen?.[item.label.toLowerCase()], account.checkedAt, account.stale, picker?.lang),
         picker && h('button',{className:'prr-button prr-select prr-art-button',style:artStyle('expand'),type:'button','aria-pressed':picker.id===item.label.toLowerCase(),onClick:()=>picker.choose(item.label.toLowerCase())},wording(picker.lang,'查看详情','Details')));
     }
     const waitingGroups = ['等待、通过或待核实', '开放 PR（未检查详情）'];
@@ -319,7 +474,7 @@ window.__ModuleLoader__.load({
             ...(data?.groups ?? []).filter(group => view === 'all' || (view === 'attention' ? group.title === '需要处理' : waitingGroups.includes(group.title))).map((group, i) => h('section', { key: 'section:' + group.title, className: 'prr-group' },
               h('h3', { className: 'prr-section-title' },
                 h('span', null, h('span', { className: 'prr-section-id', 'aria-hidden': true }, String(i + 1).padStart(2, '0')), group.title),
-                h('span', { className: 'prr-bubble' }, group.items.length + ' 条')),
+                h('span', { className: 'prr-bubble' }, (group.totalItems??group.items.length) + ' 条')),
               group.items.length ? h('ul', { className: 'prr-block', style: { listStyle: 'none', margin: 0, padding: 0 } }, ...group.items.map(item => renderItem(item, group.title === '需要处理', account, picker)))
                 : h('div', { className: 'prr-block prr-item prr-minor' }, group.note === '无' ? '暂无记录' : group.note))),
             (!compact || view === 'all') && h('details', { className: 'prr-raw', open: data && !data.login ? true : undefined },
@@ -338,13 +493,119 @@ window.__ModuleLoader__.load({
     function loadInbox() {
       try {
         const value = JSON.parse(localStorage.getItem(inboxKey));
-        if (value && value.accounts && typeof value.accounts === 'object') return value;
+        return normalizeInbox(value);
       } catch {}
       return { login: '', accounts: {} };
+    }
+    function normalizeInbox(v){
+      if(!object(v)||!object(v.accounts))return {login:'',accounts:{}};
+      const accounts={};
+      for(const [id,a] of Object.entries(v.accounts).slice(-6)){
+        if(!id.startsWith('@')||!namePattern.test(id.slice(1))||id!==id.toLowerCase()||!object(a))continue;
+        const seen=Object.fromEntries(Object.entries(object(a.seen)?a.seen:{}).filter(([key,row])=>prKey.test(key)&&object(row)&&Object.hasOwn(stateLabels,row.state)).slice(-1050).map(([key,row])=>[key,{...row}]));
+        const unread=Object.fromEntries(Object.entries(object(a.unread)?a.unread:{}).filter(([key,row])=>prKey.test(key)&&object(row)&&typeof row.title==='string'&&object(row.changes)&&Object.values(row.changes).length>0&&Object.values(row.changes).every(x=>typeof x==='string')).slice(-100));
+        accounts[id]={...a,seen:object(a.seen)?seen:undefined,unread};
+        for(const item of Object.values(seen)){
+          if(typeof item.ci!=='string')delete item.ci;
+        }
+      }
+      return {...v,login:typeof v.login==='string'&&namePattern.test(v.login)?v.login:'',retryAt:validDeadline(v.retryAt)?v.retryAt:0,accounts};
     }
     function saveInbox(value) {
       try { localStorage.setItem(inboxKey, JSON.stringify(value)); return true; }
       catch { return false; }
+    }
+    // The original unread cache is intentionally never migrated or overwritten by this store.
+    const unifiedKey='dsh-github-pr-report:workbench:v1';
+    const emptyUnified=()=>({version:1,retryAt:0,accounts:{}});
+    const validStamp=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+    const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+    const within=(v,max)=>Array.isArray(v)&&v.length<=max;
+    const repoId=/^[a-z\d-]+\/[a-z\d_.-]+$/i;
+    const validRepoId=v=>typeof v==='string'&&repoId.test(v)&&!v.split('/').some(x=>x==='.'||x==='..');
+    const validCount=v=>v===null||(Number.isSafeInteger(v)&&v>=0);
+    const validDeadline=v=>Number.isFinite(v)&&v>=0&&v<=8.64e15;
+    function safeWeekly(v,login){
+      return object(v)&&typeof v.login==='string'&&v.login.toLowerCase()===login&&validStamp(v.checkedAt)&&within(v.days,14)&&v.days.length===14&&v.days.every(d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))&&within(v.daily,14)&&v.daily.length===14
+        &&object(v.totals)&&['commits','opened','merged','releases'].every(k=>object(v.totals[k])&&validCount(v.totals[k].current)&&validCount(v.totals[k].previous)&&typeof v.totals[k].complete==='boolean'&&v.daily.every((d,i)=>object(d)&&d.date===v.days[i]&&validCount(d[k])))
+        &&within(v.repositories,1200)&&v.repositories.every(r=>object(r)&&validRepoId(r.repo)&&['commits','opened','merged','releases'].every(k=>validCount(r[k])))&&object(v.recent)&&['merged','releases'].every(k=>within(v.recent[k],20)&&v.recent[k].every(r=>object(r)&&validRepoId(r.repo)&&typeof r.date==='string'&&(r.label===undefined||typeof r.label==='string')&&typeof r.url==='string'&&(k==='releases'?r.url==='https://github.com/'+r.repo+'/releases':r.url.startsWith('https://github.com/'+r.repo+'/pull/')&&/^\d+$/.test(r.url.split('/').at(-1)))));
+    }
+    function safeCI(v){
+      return object(v)&&validRepoId(v.repo)&&Number.isSafeInteger(v.number)&&v.number>0&&/^[a-f0-9]{40}$/i.test(v.head??'')&&validStamp(v.checkedAt)&&typeof v.headConfirmed==='boolean'&&within(v.missing,4)&&v.missing.every(x=>typeof x==='string')&&(v.title===undefined||typeof v.title==='string')
+        &&['runs','checks','statuses'].every(k=>within(v[k],300)&&v[k].every(r=>object(r)&&Number.isSafeInteger(r.id)&&typeof r.name==='string'&&typeof r.status==='string'&&(k!=='runs'||r.url==='https://github.com/'+v.repo+'/actions/runs/'+r.id)));
+    }
+    function safeForkList(v,login){return object(v)&&validStamp(v.checkedAt)&&within(v.rows,100)&&v.rows.every(r=>object(r)&&validRepoId(r.repo)&&r.repo.toLowerCase().startsWith(login+'/')&&(r.defaultBranch==null||typeof r.defaultBranch==='string'))}
+    function safeFork(v,login){return object(v)&&validRepoId(v.repo)&&v.repo.toLowerCase().startsWith(login+'/')&&validRepoId(v.upstream)&&validStamp(v.checkedAt)&&(v.branch===undefined||typeof v.branch==='string')&&(v.upstreamBranch===undefined||typeof v.upstreamBranch==='string')&&Number.isSafeInteger(v.ahead)&&v.ahead>=0&&Number.isSafeInteger(v.behind)&&v.behind>=0}
+    function normalizeUnified(v){
+      const out=emptyUnified();if(!object(v)||v.version!==1||!object(v.accounts))return out;
+      if(validDeadline(v.retryAt))out.retryAt=v.retryAt;
+      for(const [id,a] of Object.entries(v.accounts).slice(-6)){
+        if(!id.startsWith('@')||!namePattern.test(id.slice(1))||id!==id.toLowerCase()||!object(a))continue;
+        const login=id.slice(1), next={forks:null,comparisons:{},ci:{},weekly:{}};
+        if(safeForkList(a.forks,login))next.forks=a.forks;
+        for(const [key,r] of Object.entries(object(a.comparisons)?a.comparisons:{}).slice(-40))if(safeFork(r,login)&&key===r.repo.toLowerCase())next.comparisons[key]=r;
+        for(const [key,r] of Object.entries(object(a.ci)?a.ci:{}).slice(-5))if(safeCI(r)&&key===r.repo.toLowerCase()+'#'+r.number)next.ci[key]=r;
+        for(const [key,r] of Object.entries(object(a.weekly)?a.weekly:{}).slice(-6))if(safeWeekly(r,login)&&key===r.days[13])next.weekly[key]=r;
+        out.accounts[id]=next;
+      }
+      return out;
+    }
+    function loadUnified(){
+      try{const raw=localStorage.getItem(unifiedKey);return raw&&raw.length<=2_000_000?normalizeUnified(JSON.parse(raw)):emptyUnified()}catch{return emptyUnified()}
+    }
+    function mergeUnified(previous,login,kind,value){
+      const next=normalizeUnified(previous);
+      if(kind==='cooldown'){if(validDeadline(value))next.retryAt=Math.max(next.retryAt,value);return next}
+      if(!namePattern.test(login??''))return next;
+      const id=lookupKey(login), old=next.accounts[id]||{forks:null,comparisons:{},ci:{},weekly:{}};
+      const a={...old};let key;
+      if(kind==='forks'&&safeForkList(value,login.toLowerCase()))a.forks=value;
+      else if(kind==='compare'&&safeFork(value,login.toLowerCase())){key=value.repo.toLowerCase();a.comparisons={...old.comparisons};delete a.comparisons[key];a.comparisons[key]=value;}
+      else if(kind==='ci'&&safeCI(value)){key=value.repo.toLowerCase()+'#'+value.number;a.ci={...old.ci};delete a.ci[key];a.ci[key]=value;}
+      else if(kind==='weekly'&&safeWeekly(value,login.toLowerCase())){key=value.days[13];a.weekly={...old.weekly};delete a.weekly[key];a.weekly[key]=value;}
+      else return next;
+      delete next.accounts[id];next.accounts[id]=a;
+      return fitUnified(normalizeUnified(next));
+    }
+    const unifiedLimit=2_000_000;
+    function fitUnified(v){
+      if(JSON.stringify(v).length<=unifiedLimit)return v;
+      const next=normalizeUnified(v), entries=[];
+      for(const a of Object.values(next.accounts)){
+        if(a.forks)entries.push({a,kind:'forks',key:null,value:a.forks});
+        for(const kind of ['comparisons','ci','weekly'])for(const [key,value] of Object.entries(a[kind]))entries.push({a,kind,key,value});
+      }
+      entries.sort((a,b)=>Date.parse(a.value.checkedAt)-Date.parse(b.value.checkedAt));
+      // Evict only older observations from the separate store. No original inbox state is touched.
+      for(const e of entries){
+        if(e.key===null)e.a[e.kind]=null;else delete e.a[e.kind][e.key];
+        if(JSON.stringify(next).length<=unifiedLimit)break;
+      }
+      return next;
+    }
+    function saveUnified(v){
+      try{const raw=JSON.stringify(v);if(raw.length>2_000_000)return false;localStorage.setItem(unifiedKey,raw);return true}catch{return false}
+    }
+    const ciConcern=['failed','timeout','startup','action','cancelled','stale','unknown'];
+    // A single observed row per PR/repository, not a new unread notification on each render.
+    function crossModuleRows(account,cache){
+      const rows=new Map();
+      for(const [key,r] of Object.entries(cache?.ci||{})){
+        const known=account?.seen?.[key];if(known&&known.state!=='open')continue;
+        const issues=[...r.runs,...r.checks,...r.statuses].filter(x=>ciConcern.includes(x.status)).length,partial=!r.headConfirmed||r.missing.length>0;
+        if(issues||partial)rows.set('ci:'+key,{id:key,kind:'ci',count:issues,partial,checkedAt:r.checkedAt,head:r.head});
+      }
+      for(const [key,r] of Object.entries(cache?.comparisons||{}))if(r.behind>0)rows.set('fork:'+key,{id:r.repo,kind:'fork',count:r.behind,checkedAt:r.checkedAt,partial:false});
+      return [...rows.values()].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt));
+    }
+    function UnifiedBoard({account,cache,lang,chooseCI,chooseRepo}){
+      const t=(zh,en)=>wording(lang,zh,en),[expanded,setExpanded]=useState(false),[page,setPage]=useState(1);
+      const rows=crossModuleRows(account,cache),pages=Math.max(1,Math.ceil(rows.length/6)),pg=Math.min(page,pages);
+      return h('section',{className:'prr-repo-section prr-unified'},h('div',{className:'prr-repo-toolbar prr-section-head'},h('h2',null,t('一纸 · 跨模块待办','Unified · Observed attention')),h('button',{className:'prr-button',type:'button','aria-expanded':expanded,onClick:()=>setExpanded(!expanded)},expanded?t('收起','Collapse'):t('展开','Expand'))),
+        h('p',{className:'prr-note'},t('已核验快照：CI 待关注 '+rows.filter(r=>r.kind==='ci').length+' · Fork 落后 '+rows.filter(r=>r.kind==='fork').length+'；不计入 PR 未读、不自动刷新。','Observed snapshots: '+rows.filter(r=>r.kind==='ci').length+' CI · '+rows.filter(r=>r.kind==='fork').length+' behind forks; separate from PR unread, no automatic refresh.')),
+        expanded&&h('div',null,...rows.slice((pg-1)*6,pg*6).map(r=>h('article',{className:'prr-repo-record',key:r.kind+':'+r.id},h('div',{className:'prr-repo-toolbar prr-row-head'},h('b',null,r.id),h('button',{className:'prr-button',onClick:()=>r.kind==='ci'?chooseCI(r.id):chooseRepo(r.id)},r.kind==='ci'?t('前往 CI','Open CI'):t('前往仓库','Open repositories'))),h('p',{className:'prr-note'},(r.kind==='ci'?t('CI 待关注 ','CI attention '):t('落后提交 ','Behind '))+r.count+(r.partial?t(' · 不完整',' · incomplete'):'')+' · '+t('历史观测 ','Observed ')+timeText(r.checkedAt,lang)))),
+          !rows.length&&h('p',{className:'prr-note'},t('尚无已核验的跨模块待办，不意味着所有项目正常。','No observed cross-module attention; this does not establish that all projects are healthy.')),
+          rows.length>6&&h('div',{className:'prr-pagination'},h('span',null,pg+' / '+pages),h('button',{className:'prr-button',disabled:pg===1,onClick:()=>setPage(pg-1)},t('上一页','Previous')),h('button',{className:'prr-button',disabled:pg===pages,onClick:()=>setPage(pg+1)},t('下一页','Next')))));
     }
     function updateInbox(previous, observations, incomplete = false, checkedAt) {
       const seen = { ...previous?.seen };
@@ -395,11 +656,11 @@ window.__ModuleLoader__.load({
         unread: Object.fromEntries(Object.entries(unread).slice(-100)),
       };
     }
-    function InboxItems({ unread, onRead, onReadAll, account, busy, picker, filtered }) {
+    function InboxItems({ unread, onRead, onReadAll, account, busy, picker, filtered, total }) {
       const entries = Object.entries(unread ?? {}).reverse().filter(([id]) => prKey.test(id));
       return h('section', { className: 'prr-main', 'aria-label': 'PR 变化' },
         h('div', { className: 'prr-headrow prr-inbox-head' },
-          h('strong', null, entries.length ? entries.length + ' 条 PR 有未读变化' : '没有未读变化'),
+          h('strong', null, entries.length ? (total??entries.length) + ' 条 PR 有未读变化' : '没有匹配的未读变化'),
           entries.length > 0 && !filtered && h('button', { type: 'button', className: 'prr-button', onClick: onReadAll, disabled: !!busy }, '全部标为已读')),
         ...entries.map(([id, item]) => {
           const [, repo, number] = prKey.exec(id);
@@ -407,7 +668,7 @@ window.__ModuleLoader__.load({
             h('div', null, anchor(id, 'https://github.com/' + repo + '/pull/' + number),
               h('p', null, item.title),
               h('div', { className: 'prr-inbox-chips' }, ...Object.values(item.changes).map(chip)),
-              freshnessLine(account?.seen?.[id], account?.checkedAt, account?.stale)),
+              freshnessLine(account?.seen?.[id], account?.checkedAt, account?.stale, picker?.lang)),
             h('div',null,picker&&h('button',{className:'prr-button prr-select prr-art-button',style:artStyle('expand'),type:'button','aria-pressed':picker.id===id,onClick:()=>picker.choose(id)},wording(picker.lang,'查看详情','Details')),
             h('button', { type: 'button', className: 'prr-button', onClick: () => onRead(id), disabled: !!busy, 'aria-label': '标为已读 ' + id }, '标为已读')));
         }));
@@ -423,11 +684,49 @@ window.__ModuleLoader__.load({
     const workKey = 'dsh-github-pr-report:workbench:language:v1';
     function readLanguage() { try { return localStorage.getItem(workKey) === 'en' ? 'en' : 'zh'; } catch { return 'zh'; } }
     function wording(lang, zh, en) { return lang === 'en' ? en : zh; }
+    // Match the optical centers of actual Chinese and Latin glyphs, using
+    // the active system font metrics (Songti / CJK fallback differ by OS).
+    // Relative positioning leaves the measured line box and layout rails intact.
+    function alignHeadingGlyphs(node) {
+      if (!node) return;
+      try {
+        const doc=node.ownerDocument, cs=doc.defaultView.getComputedStyle(node);
+        const han=node.parentElement.textContent.match(/[\u3400-\u9fff]+/g)?.join('')||'';
+        const ctx=doc.createElement('canvas').getContext('2d');
+        if (!ctx||!han) return;
+        ctx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        const center=text=>{const m=ctx.measureText(text);return (m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2;};
+        const size=parseFloat(cs.fontSize), delta=center(han)-center(node.textContent);
+        if (Number.isFinite(delta)&&Number.isFinite(size))
+          node.style.top=Math.max(-size*.15,Math.min(size*.15,delta)).toFixed(2)+'px';
+      } catch { /* CSS fallback for hosts without canvas font metrics. */ }
+    }
+    function displayHeading(value) {
+      if (!/[\u3400-\u9fff]/.test(value) || !/[A-Za-z]/.test(value)) return value;
+      let observer, removeResize;
+      const fit=root=>{
+        observer?.disconnect();
+        removeResize?.();
+        observer=removeResize=undefined;
+        if(!root)return;
+        const sync=()=>root.querySelectorAll('.prr-heading-latin').forEach(alignHeadingGlyphs);
+        sync();
+        const view=root.ownerDocument.defaultView;
+        if(typeof view.ResizeObserver==='function'){
+          observer=new view.ResizeObserver(sync);
+          observer.observe(root.parentElement);
+        }
+        view.addEventListener('resize',sync);
+        removeResize=()=>view.removeEventListener('resize',sync);
+      };
+      return h('span',{className:'prr-mixed-heading',ref:fit},...value.split(/([A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*)/g).map((part,i)=>i%2?h('span',{key:i,className:'prr-heading-latin'},part):part));
+    }
+
     const sections = [['inbox','收件箱','Inbox'],['repos','仓库','Repositories'],['ci','CI 诊断','CI diagnostics'],['weekly','周报','Weekly report']];
     function WorkbenchNav({page, setPage, login, lang, setLang}) {
       return h('aside',{className:'prr-work-nav'},
         h('div',null,h('div',{className:'prr-title prr-brand',lang:lang==='en'?'en':'zh-CN'},wording(lang,'尺素','Silkletter'),h('span',{className:'prr-seal','aria-hidden':true},'素')),h('p',{className:'prr-nav-caption'},wording(lang,'GitHub 开发助手','GitHub developer assistant'))),
-        h('nav',{className:'prr-work-links','aria-label':wording(lang,'开发助手模块','Workbench modules')},...sections.map(([id,zh,en])=>h('button',{key:id,type:'button',className:'prr-work-link',style:artStyle(id),'aria-current':page===id?'page':undefined,onClick:()=>setPage(id)},wording(lang,zh,en)))),
+        h('nav',{className:'prr-work-links','aria-label':wording(lang,'开发助手模块','Workbench modules')},...sections.map(([id,zh,en])=>h('button',{key:id,type:'button',className:'prr-work-link',style:artStyle(id),'aria-current':page===id?'page':undefined,onClick:()=>setPage(id)},displayHeading(wording(lang,zh,en))))),
         h('div',{className:'prr-work-foot'},h('img',{className:'prr-ink-art prr-ink-scene prr-ink-footer',src:inkAssets['footer-ferry'],alt:'','aria-hidden':true}),h('span',null,login?'@'+login:wording(lang,'尚未选择 GitHub 账号','No GitHub account')),
           h('div',{className:'prr-language','aria-label':'Language'},...['zh','en'].map(id=>h('button',{key:id,type:'button',className:'prr-button','aria-pressed':lang===id,onClick:()=>{setLang(id);try{localStorage.setItem(workKey,id)}catch{}}},id==='zh'?'中':'EN')))));
     }
@@ -444,60 +743,267 @@ window.__ModuleLoader__.load({
       return {rows:filtered.slice((page-1)*size,page*size),total,pages,page,size,start,end};
     }
     const busyKey=(action,repo)=>action==='compare'?'compare:'+String(repo??'').toLowerCase():action;
-    function RepoPanel({login,lang}) {
+    function RepoPanel({login,lang,cache,cooldownAt,remember,onCooldown,gate,initialTarget,jumpSequence}) {
       const t=(zh,en)=>wording(lang,zh,en);
-      const [local,setLocal]=useState(null),[remote,setRemote]=useState(null),[comparisons,setComparisons]=useState({}),[busy,setBusy]=useState(''),[notice,setNotice]=useState(''),[retryAt,setRetryAt]=useState(0),[now,setNow]=useState(()=>Date.now()),[stale,setStale]=useState({});
-      const [forkQuery,setForkQuery]=useState(''),[forkPage,setForkPage]=useState(1),[forkSize,setForkSize]=useState(6);
+      const [local,setLocal]=useState(null),[remote,setRemote]=useState(()=>cache?.forks||null),[comparisons,setComparisons]=useState(()=>cache?.comparisons||{}),[busy,setBusy]=useState(''),[notice,setNotice]=useState(''),[retryAt,setRetryAt]=useState(0),[now,setNow]=useState(()=>Date.now()),[stale,setStale]=useState({});
+      const [forkQuery,setForkQuery]=useState(initialTarget||''),[forkPage,setForkPage]=useState(1),[forkSize,setForkSize]=useState(6);
+      useEffect(()=>{if(initialTarget){setForkQuery(initialTarget);setForkPage(1);}},[initialTarget,jumpSequence]);
       const forkView=pageForks(remote?.rows,forkQuery,forkPage,forkSize);
       const active=useRef(null);
       useEffect(()=>()=>{active.current?.abort();active.current=null},[]);
-      const cooling=retryAt>now;
-      useEffect(()=>{if(retryAt<=Date.now()){setNow(Date.now());return;}const timer=setTimeout(()=>setNow(Date.now()),Math.min(retryAt-Date.now()+5,2147483647));return()=>clearTimeout(timer)},[retryAt,cooling]);
+      const at=Math.max(retryAt,cooldownAt||0),cooling=at>now;
+      useEffect(()=>{if(at<=Date.now()){setNow(Date.now());return;}const timer=setTimeout(()=>setNow(Date.now()),Math.min(at-Date.now()+5,2147483647));return()=>clearTimeout(timer)},[at,cooling]);
       async function query(action,repo) {
-        if(active.current || (action!=='local' && (!namePattern.test(login)||retryAt>Date.now()))) return;
+        if(active.current || (action!=='local' && (!namePattern.test(login)||at>Date.now()))) return;
+        if(action!=='local'&&!gate.acquire('repos')){setNotice(t('其他模块正在核验','Another module is checking'));return;}
         const controller=new AbortController(); active.current=controller;setBusy(busyKey(action,repo));setNotice('');
         const stampKey=action==='compare'?(login+'/'+repo).toLowerCase():action;
         try {
           const r=await fetch(new URL('./api/dsh-github-pr-report/repositories',document.baseURI),{method:'POST',credentials:'same-origin',redirect:'error',headers:{'content-type':'application/json','x-dsh-pr-report':'1'},body:JSON.stringify({action,...(action==='local'?{}:{login}),...(repo?{repo}:{})}),signal:controller.signal});
           const data=await r.json().catch(()=>({})); if(controller.signal.aborted)return;
-          if(!r.ok){if(Number.isFinite(data.retryAt)&&data.retryAt>Date.now()){setRetryAt(data.retryAt);setNow(Date.now());}throw Error(data.error||t('读取未完成。','Request failed.'));}
+          if(!r.ok){if(Number.isFinite(data.retryAt)&&data.retryAt>Date.now()){setRetryAt(data.retryAt);setNow(Date.now());onCooldown(data.retryAt);}throw Error(data.error||t('读取未完成。','Request failed.'));}
           if(action==='local'&&Array.isArray(data.rows))setLocal(data);
-          else if(action==='list'&&Array.isArray(data.rows)){setRemote(data);setForkPage(1);}
-          else if(action==='compare'&&data.repo)setComparisons({...comparisons,[data.repo.toLowerCase()]:data});
+          else if(action==='list'&&safeForkList(data,login.toLowerCase())){setRemote(data);setForkPage(1);remember('forks',data);}
+          else if(action==='compare'&&safeFork(data,login.toLowerCase())&&data.repo.toLowerCase()===(login+'/'+repo).toLowerCase()){setComparisons({...comparisons,[data.repo.toLowerCase()]:data});remember('compare',data);}
           else throw Error(t('无效响应','Invalid response'));
           setStale({...stale,[stampKey]:false});
         }catch(e){if(!controller.signal.aborted){setNotice(e.message+' · '+t('保留上次核验值','Previous verified values retained'));setStale({...stale,[stampKey]:true});}}
-        finally{if(active.current===controller){active.current=null;setBusy('')}}
+        finally{if(action!=='local')gate.release('repos');if(active.current===controller){active.current=null;setBusy('')}}
       }
       const actionButton=(zh,en,action,repo)=>h('button',{type:'button',className:'prr-button prr-art-button',style:artStyle('refresh'),disabled:!!busy||(action!=='local'&&(!namePattern.test(login)||cooling)),onClick:()=>query(action,repo)},busy===busyKey(action,repo)?t('核验中…','Checking…'):t(zh,en));
       return h('main',{className:'prr-main'},
         h('p',{className:'prr-note'},t('工作区、缓存跟踪引用和 GitHub 在线 Fork 是三个独立观测，不执行 fetch、pull、push 或修改工作区。','Worktree, cached tracking refs and remote forks are independent observations. No fetch, pull, push or working-tree changes.')),
-        (notice||cooling)&&h('p',{role:'status',className:'prr-warning'},[notice,cooling&&t('限流冷却至 ','Cooldown until ')+timeText(new Date(retryAt).toISOString(),lang)].filter(Boolean).join(' · ')),
-        h('section',{className:'prr-repo-section','aria-label':t('宿主工作区','Host worktrees')},h('div',{className:'prr-repo-toolbar'},h('h2',null,t('宿主工作区','Host worktrees')),actionButton('读取本地状态','Read local status','local')),
+        (notice||cooling)&&h('p',{role:'status',className:'prr-warning'},[notice,cooling&&t('限流冷却至 ','Cooldown until ')+timeText(new Date(at).toISOString(),lang)].filter(Boolean).join(' · ')),
+        h('section',{className:'prr-repo-section','aria-label':t('宿主工作区','Host worktrees')},h('div',{className:'prr-repo-toolbar prr-section-head prr-section-actions'},h('h2',null,t('宿主工作区','Host worktrees')),actionButton('读取本地状态','Read local status','local')),
           h('p',{className:'prr-note'},t('只读取运行 DSH 的电脑上由宿主显式配置的仓库根目录；远程 Web 不代表访问者的电脑。','Only explicitly configured roots on the DSH host are read; the remote web host is not the visitor’s computer.')),
           stale.local&&h('p',{className:'prr-warning'},t('本次未核实，显示历史观测','Not verified this time; showing previous observations')),
           !local?h('p',{className:'prr-empty'},t('未核实。点击读取本地状态。','Not verified. Read local status to inspect configured worktrees.')):local.rows.length===0?h('p',{className:'prr-empty'},t('宿主尚未配置仓库。在 DSH 宿主创建 ~/.config/dsh-github-pr-report/repositories.json，内容为绝对路径 JSON 数组；也可使用环境变量 DSH_GITHUB_PR_REPORT_REPOSITORIES。','No configured roots. Create ~/.config/dsh-github-pr-report/repositories.json containing a JSON array of absolute paths on the DSH host, or set DSH_GITHUB_PR_REPORT_REPOSITORIES.')):
             h('div',{className:'prr-repo-list'},...local.rows.map((r,i)=>h('article',{key:r.name+':'+i,className:'prr-repo-record'},h('h3',null,r.origin||r.name),r.error?h('p',{className:'prr-repo-unknown'},t('未核实','Not verified')):
               h('div',{className:'prr-repo-metrics'},h('div',{className:'prr-repo-metric'},h('b',null,t('当前工作区','Current worktree')),h('span',{className:'prr-repo-status'},r.worktree.detached?t('游离 HEAD','Detached HEAD'):r.worktree.branch||t('未核实','Not verified')),h('p',{className:'prr-repo-line'},t('已跟踪改动 ','Tracked changes ')+r.worktree.uncommitted+' · '+t('未跟踪条目 ','Untracked entries ')+r.worktree.untracked),h('p',{className:'prr-repo-line'},t('观测时间 ','Observed ')+timeText(r.worktree.checkedAt,lang))),
                 h('div',{className:'prr-repo-metric'},h('b',null,t('本地 main 与缓存上游','Local main vs cached upstream')),h('span',{className:!r.localMain?'prr-repo-unknown':'prr-repo-status'},repoStatus(r.localMain,lang)),h('p',{className:'prr-repo-line'},r.upstream||t('未发现有效 upstream','No recognized upstream')),h('p',{className:'prr-repo-line'},r.localMain?t('缓存引用 · 观测时间 ','Cached ref · observed ')+timeText(r.localMain.observedAt,lang):t('未与在线上游比较','Not compared with live upstream')))))))),
-        h('section',{className:'prr-repo-section','aria-label':t('远端 Fork','Remote forks')},h('div',{className:'prr-repo-toolbar'},h('h2',null,t('远端 Fork','Remote forks')),actionButton('读取公开 Fork','List public forks','list')),
+        h('section',{className:'prr-repo-section','aria-label':t('远端 Fork','Remote forks')},h('div',{className:'prr-repo-toolbar prr-section-head prr-section-actions'},h('h2',null,displayHeading(t('远端 Fork','Remote forks'))),actionButton('读取公开 Fork','List public forks','list')),
           h('p',{className:'prr-note'},t('按当前 GitHub 账号读取公开仓库，最多最近 100 个仓库；仅按需比较选中的 Fork。','Read up to 100 recently updated public repositories for the selected account. Compare individual forks on demand.')),
           stale.list&&h('p',{className:'prr-warning'},t('本次列表未核实，显示历史结果','List not verified this time; showing previous results')),
-          !remote?h('p',{className:'prr-empty'},t('未核实。点击读取公开 Fork。','Not verified. List public forks to begin.')):h('div',null,h('p',{className:'prr-note'},t('列表核验时间 ','List verified ')+timeText(remote.checkedAt,lang)+(remote.truncated?t(' · 仅首 100 个仓库',' · first 100 repositories only'):'')),
+          !remote?h('p',{className:'prr-empty'},t('未核实。点击读取公开 Fork。','Not verified. List public forks to begin.')):h('div',null,h('p',{className:'prr-note'},t('列表历史观测 ','List observed ')+timeText(remote.checkedAt,lang)+(remote.truncated?t(' · 仅首 100 个仓库',' · first 100 repositories only'):'')),
             h('div',{className:'prr-fork-filter'},h('label',{className:'prr-inbox-search',style:artStyle('search')},h('input',{value:forkQuery,'aria-label':t('搜索 Fork','Search forks'),placeholder:t('搜索仓库名称','Search repository name'),onChange:e=>{setForkQuery(e.target.value);setForkPage(1)}})),h('span',{className:'prr-fork-count',role:'status'},t('共 '+forkView.total+' 条 / 已读取 '+remote.rows.length+' 个 Fork',forkView.total+' matches / '+remote.rows.length+' forks loaded'))),
-            forkView.total===0?h('p',{className:'prr-empty'},forkQuery?t('没有匹配的 Fork。','No matching forks.'):t('本次范围没有公开 Fork。','No public forks in this result.')):forkView.rows.map(r=>{const cmp=comparisons[r.repo.toLowerCase()];return h('article',{key:r.repo,className:'prr-repo-row'},h('div',null,h('b',null,r.repo),h('p',{className:'prr-repo-line'},r.defaultBranch||'—',' · ',repoStatus(cmp,lang)),stale[r.repo.toLowerCase()]&&h('p',{className:'prr-repo-unknown'},t('本次未核实','Not verified this time')),cmp&&h('p',{className:'prr-repo-line'},cmp.upstream+' / '+cmp.upstreamBranch+' · '+t('在线核验 ','Verified online ')+timeText(cmp.checkedAt,lang))),actionButton('核验与上游状态','Compare upstream','compare',r.repo.split('/')[1]))}),
+            forkView.total===0?h('p',{className:'prr-empty'},forkQuery?t('没有匹配的 Fork。','No matching forks.'):t('本次范围没有公开 Fork。','No public forks in this result.')):forkView.rows.map(r=>{const cmp=comparisons[r.repo.toLowerCase()];return h('article',{key:r.repo,className:'prr-repo-row'},h('div',null,h('b',null,r.repo),h('p',{className:'prr-repo-line'},r.defaultBranch||'—',' · ',repoStatus(cmp,lang)),stale[r.repo.toLowerCase()]&&h('p',{className:'prr-repo-unknown'},t('本次未核实','Not verified this time')),cmp&&h('p',{className:'prr-repo-line'},cmp.upstream+' / '+cmp.upstreamBranch+' · '+t('历史观测 ','Observed ')+timeText(cmp.checkedAt,lang))),actionButton('核验与上游状态','Compare upstream','compare',r.repo.split('/')[1]))}),
             h('div',{className:'prr-pagination','aria-label':t('Fork 分页','Fork pagination')},
-              h('label',{className:'prr-page-size'},t('每页','Per page'),h('select',{value:forkSize,'aria-label':t('每页条数','Page size'),onChange:e=>{setForkSize(Number(e.target.value));setForkPage(1)}},...[6,12,24].map(n=>h('option',{key:n,value:n},n)))),
+              h(PaperChoice,{kind:'page-size',label:t('每页','Per page'),accessibleLabel:t('每页条数','Page size'),value:forkSize,options:[6,12,24].map(n=>({value:n,label:String(n)})),onSelect:n=>{setForkSize(n);setForkPage(1)},className:'prr-page-size',inline:true}),
               h('span',{className:'prr-page-position',role:'status'},t(forkView.start+'–'+forkView.end+' / '+forkView.total+', 第 '+forkView.page+' / '+forkView.pages+' 页',forkView.start+'–'+forkView.end+' / '+forkView.total+' · page '+forkView.page+' / '+forkView.pages)),
               h('button',{type:'button',className:'prr-button',disabled:forkView.page===1,onClick:()=>setForkPage(forkView.page-1)},t('上一页','Previous')),
               h('button',{type:'button',className:'prr-button',disabled:forkView.page>=forkView.pages,onClick:()=>setForkPage(forkView.page+1)},t('下一页','Next'))))),
       );
     }
-    function ComingPage({page,lang}) {
-      const ci=page==='ci';const t=(zh,en)=>wording(lang,zh,en);
-      return h('section',{className:'prr-coming'},h('h2',null,ci?t('研墨 · CI 诊断','CI diagnostics'):t('长卷 · 开发周报','Weekly report')),h('p',null,ci?t('计划 v0.5.0：当前提交检查、失败分类、按需查看日志。','Planned for v0.5.0: current-head checks, failure classification and on-demand logs.'):t('计划 v0.6.0：提交、合并、发布、贡献趋势及中英文导出。','Planned for v0.6.0: commits, merges, releases, contribution trends, bilingual export.')),h('p',{className:'prr-note'},t('当前版本只提供工作台入口，不发送请求，不展示模拟数据。','This version provides the workbench entry only. No requests or simulated data.')));
+    const ciNames = {passed:['通过','Passed'],failed:['失败','Failed'],running:['运行或排队','Running / queued'],action:['需人工操作','Action required'],timeout:['超时','Timed out'],cancelled:['取消','Cancelled'],skipped:['跳过','Skipped'],neutral:['中性','Neutral'],stale:['过期','Stale'],startup:['启动失败','Startup failure'],unknown:['待核实','Unknown'],test:['测试步骤失败','Test step failed'],build:['构建步骤失败','Build step failed'],setup:['准备步骤失败','Setup step failed']};
+    function ciTarget(value) {
+      const str=String(value??'').trim();
+      const m=prKey.exec(str)||/^https:\/\/github\.com\/([a-z\d_.-]+\/[a-z\d_.-]+)\/pull\/([1-9]\d*)\/?$/i.exec(str);
+      if(!m||m[1].split('/').some(p=>p==='.'||p==='..')||!Number.isSafeInteger(Number(m[2])))return null;
+      return {repo:m[1],number:Number(m[2])};
     }
-    function FocusPanel({id,item,unread,account,lang}) {
+    function CIPanel({account,lang, initialTarget, jumpSequence, cooldownAt,cache,remember,onCooldown,gate}) {
+      const t=(zh,en)=>wording(lang,zh,en), label=k=>t(...(ciNames[k]||ciNames.unknown));
+      const cachedCI=id=>cache?.ci?.[String(id||'').toLowerCase()]||null;
+      const initial=initialTarget||Object.keys(cache?.ci||{}).at(-1)||'';
+      const [target,setTarget]=useState(initial),[summary,setSummary]=useState(()=>cachedCI(initial)),[jobDetails,setJobDetails]=useState({}),[notice,setNotice]=useState(''),[busy,setBusy]=useState(''),[retryAt,setRetryAt]=useState(0),[now,setNow]=useState(()=>Date.now()),[stale,setStale]=useState(()=>!!cachedCI(initial)),[filter,setFilter]=useState('all'),[page,setPage]=useState(1),[jobPages,setJobPages]=useState({});
+      const active=useRef(null), parsed=ciTarget(target), cooling=Math.max(retryAt,cooldownAt||0)>now;
+      useEffect(()=>()=>{active.current?.abort();active.current=null},[]);
+      useEffect(()=>{const at=Math.max(retryAt,cooldownAt||0);if(at<=Date.now()){setNow(Date.now());return;}const timer=setTimeout(()=>setNow(Date.now()),Math.min(at-Date.now()+10,2147483647));return()=>clearTimeout(timer)},[retryAt,cooldownAt]);
+      useEffect(()=>{if(initialTarget){active.current?.abort();active.current=null;setBusy('');setTarget(initialTarget);setSummary(cachedCI(initialTarget));setJobDetails({});setStale(!!cachedCI(initialTarget));setPage(1);setNotice('');}},[initialTarget,jumpSequence]);
+      function changeTarget(v){active.current?.abort();active.current=null;setBusy('');setTarget(v);const match=ciTarget(v),hit=match&&cachedCI(match.repo+'#'+match.number);setSummary(hit||null);setJobDetails({});setStale(!!hit);setPage(1);setNotice('');}
+      async function query(action,runId){
+        if(active.current||!parsed||Math.max(retryAt,cooldownAt||0)>Date.now()||(action==='jobs'&&(!summary?.headConfirmed||stale)))return;
+        if(!gate.acquire('ci')){setNotice(t('其他模块正在核验','Another module is checking'));return;}
+        const c=new AbortController();active.current=c;setBusy(action==='summary'?'summary':String(runId));setNotice('');
+        try{
+          const r=await fetch(new URL('./api/dsh-github-pr-report/ci',document.baseURI),{method:'POST',credentials:'same-origin',redirect:'error',headers:{'content-type':'application/json','x-dsh-pr-report':'1'},body:JSON.stringify({...parsed,action,...(action==='jobs'?{runId,head:summary.head}:{})}),signal:c.signal});
+          const data=await r.json().catch(()=>({}));if(c.signal.aborted)return;
+          if(Number.isFinite(data.retryAt)&&data.retryAt>Date.now()){setRetryAt(data.retryAt);setNow(Date.now());onCooldown(data.retryAt);}
+          if(!r.ok)throw Error(data.error||t('查询未完成','Request failed'));
+          if(action==='summary'){
+            if(!safeCI(data)||data.repo.toLowerCase()!==parsed.repo.toLowerCase()||data.number!==parsed.number)throw Error(t('无效响应','Invalid result'));
+            setSummary(data);remember('ci',data);setStale(false);setJobDetails({});setPage(1);
+          }else{
+            if(data.head!==summary.head||data.runId!==runId||!Array.isArray(data.jobs))throw Error(t('无效响应','Invalid result'));
+            setJobDetails(old=>({...old,[runId]:data}));setJobPages(old=>({...old,[runId]:1}));
+          }
+        }catch(e){if(!c.signal.aborted){setNotice(e.message+' · '+t('历史结果不代表当前状态','Previous observations are not current status'));setStale(true);}}
+        finally{gate.release('ci');if(active.current===c){active.current=null;setBusy('');}}
+      }
+      const known=Object.entries(account?.seen||{}).filter(([id,v])=>prKey.test(id)&&v.state==='open').map(([id])=>id).slice(0,100);
+      const records=summary?[...summary.runs.map(r=>({...r,source:'runs'})),...summary.checks.map(r=>({...r,source:'checks'})),...summary.statuses.map(r=>({...r,source:'statuses'}))]:[];
+      const concerning=ciConcern;
+      const filtered=records.filter(r=>filter==='all'||(filter==='attention'?concerning.includes(r.status):r.status===filter));
+      const pages=Math.max(1,Math.ceil(filtered.length/10)),pg=Math.min(page,pages), disabled=!!busy||cooling;
+      const jobsUnavailable=cooling?t('限流冷却中','Rate-limit cooldown'):busy==='summary'?t('正在核验 CI','Checking CI'):stale||!summary?.headConfirmed?t('请先核验 CI','Check CI first'):busy?t('正在读取其他任务','Reading other jobs'):'';
+
+      const badge=k=>h('span',{className:'prr-chip','data-tone':k==='passed'?'good':['failed','timeout','startup','test','build','setup'].includes(k)?'bad':concerning.includes(k)?'warn':'neutral'},label(k));
+      const sourceName=s=>s==='runs'?t('工作流','Workflow'):s==='checks'?t('检查','Check'):t('提交状态','Commit status');
+      return h('main',{className:'prr-main'},
+        h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head'},h('h2',null,t('研墨 · 核验当前提交','CI diagnostics · Current head'))),
+          h('p',{className:'prr-note'},t('仅按需读取公开 GitHub PR；提交状态、检查和工作流分开显示，不能据此断定所有必需检查已通过。','Read public PRs on demand. Workflows, checks and statuses are separate observations, not a guarantee that every required check passed.')),
+          h('form',{className:'prr-form prr-ci-form',onSubmit:e=>{e.preventDefault();void query('summary')}},
+            known.length>0&&h(PaperChoice,{kind:'ci-pr',label:t('从收件箱选择开放 PR','Choose an open PR from Inbox'),accessibleLabel:t('选择 PR','Choose PR'),value:known.includes(target)?target:'',options:[{value:'',label:t('选择 PR…','Choose PR…')},...known.map(id=>({value:id,label:id}))],onSelect:changeTarget,className:'prr-ci-select'}),
+            h('label',null,t('公开 PR 地址或仓库#编号','Public PR URL or repo#number'),h('input',{value:target,placeholder:'owner/repo#123',maxLength:256,spellCheck:false,autoComplete:'off',onChange:e=>changeTarget(e.target.value)})),
+            h('button',{type:'submit',className:'prr-button primary prr-art-button',style:artStyle('refresh'),disabled:!parsed||disabled},busy==='summary'?t('核验中…','Checking…'):t('核验 CI','Check CI'))),
+          (notice||cooling)&&h('p',{role:'status',className:'prr-warning'},[notice,cooling&&t('限流冷却至 ','Cooldown until ')+timeText(new Date(Math.max(retryAt,cooldownAt||0)).toISOString(),lang)].filter(Boolean).join(' · '))),
+        summary&&h('section',{className:'prr-repo-section'},
+          h('h2',null,anchor(summary.repo+'#'+summary.number,'https://github.com/'+summary.repo+'/pull/'+summary.number)),
+          h('p',{className:'prr-itemtitle'},summary.title),h('p',{className:'prr-note'},t('核验时提交 ','Observed head ')+summary.head+' · '+timeText(summary.checkedAt,lang)),
+          (stale||!summary.headConfirmed||summary.missing.length>0)&&h('p',{className:'prr-warning',role:'status'},(stale?t('历史快照，查看任务前请先核验 CI。','Saved snapshot. Check CI before viewing jobs.'):!summary.headConfirmed?t('尚未确认当前提交，请重新核验 CI 后查看任务。','Current head unconfirmed. Check CI again before viewing jobs.'):t('部分记录未核实，不能判定为全部通过。','Some records are unverified; do not interpret as all passed.'))+(summary.missing.length?' · '+summary.missing.join(', '):'')),
+          h('div',{className:'prr-ci-metrics'},...[[summary.runs,t('工作流','Workflows')],[summary.checks,t('检查','Checks')],[summary.statuses,t('提交状态','Statuses')]].map(([rows,s])=>h('div',{key:s,className:'prr-repo-metric'},h('b',null,s),h('span',{className:'prr-repo-status'},rows.length),h('p',{className:'prr-note'},t('通过 ','Pass ')+rows.filter(r=>r.status==='passed').length+' · '+t('待处理 ','Attention ')+rows.filter(r=>concerning.includes(r.status)).length)))),
+          h('div',{className:'prr-repo-toolbar'},...['all','attention','running','passed'].map(k=>h('button',{key:k,type:'button',className:'prr-button','aria-pressed':filter===k,onClick:()=>{setFilter(k);setPage(1)}},k==='all'?t('全部','All'):k==='attention'?t('待处理','Attention'):label(k)))),
+          filtered.length===0&&h('p',{className:'prr-empty'},t('此范围无记录；无记录不代表检查通过。','No records in this view; absence does not mean checks passed.')),
+          ...filtered.slice((pg-1)*10,pg*10).map(r=>{const data=jobDetails[r.id],jpage=Math.min(jobPages[r.id]||1,Math.max(1,Math.ceil((data?.jobs.length||0)/8)));return h('article',{key:r.source+':'+r.id,className:'prr-repo-record prr-ci-record'},
+            h('div',{className:'prr-repo-toolbar prr-ci-record-head'},h('b',null,r.name),badge(r.status),h('small',null,sourceName(r.source))),
+            r.source==='runs'&&h('div',null,h('div',{className:'prr-repo-toolbar prr-ci-actions'},anchor(t('打开工作流日志','Open workflow logs'),r.url),busy===String(r.id)?h('span',{className:'prr-ci-job-unavailable',role:'status'},t('正在读取任务…','Reading jobs…')):jobsUnavailable?h('span',{className:'prr-ci-job-unavailable'},jobsUnavailable):h('button',{type:'button',className:'prr-button',onClick:()=>query('jobs',r.id)},data?t('重新核验任务','Refresh jobs'):t('查看任务','View jobs'))),
+              data&&h('div',{className:'prr-ci-jobs'},h('p',{className:'prr-note'},t('任务核验时间 ','Jobs verified ')+timeText(data.checkedAt,lang)),!data.complete&&h('p',{className:'prr-warning'},t('任务列表不完整','Incomplete job list')),
+                !data.jobs.length&&h('p',{className:'prr-note'},data.complete&&data.runStatus==='action'?t('没有执行任务，需人工操作；通常是等待审批，未确认原因。','No executed jobs; action required, often approval, exact cause unverified.'):t('未见任务；不能判定失败原因。','No jobs observed; cause unverified.')),
+                ...data.jobs.slice((jpage-1)*8,jpage*8).map(j=>h('details',{key:j.id,className:'prr-ci-job'},h('summary',null,j.name,' ',badge(j.category)),h('p',{className:'prr-note'},t('分类依据为步骤名称，不等同于根因。','Category is inferred from step names, not a root cause.'), ' ',anchor(t('在 GitHub 查看日志','View logs on GitHub'),j.url)),...j.steps.map((step,i)=>h('div',{key:i,className:'prr-ci-step'},h('span',null,step.name),badge(step.status))))),data.jobs.length>8&&h('div',{className:'prr-pagination'},h('span',null,jpage+' / '+Math.ceil(data.jobs.length/8)),h('button',{type:'button',className:'prr-button',disabled:jpage===1,onClick:()=>setJobPages(old=>({...old,[r.id]:jpage-1}))},t('上一页','Previous')),h('button',{type:'button',className:'prr-button',disabled:jpage>=Math.ceil(data.jobs.length/8),onClick:()=>setJobPages(old=>({...old,[r.id]:jpage+1}))},t('下一页','Next'))))),
+            r.source!=='runs'&&anchor(t('在 GitHub 查看检查','View PR checks on GitHub'),'https://github.com/'+summary.repo+'/pull/'+summary.number+'/checks'));}),
+          h('div',{className:'prr-pagination'},h('span',null,pg+' / '+pages+' · '+filtered.length),h('button',{type:'button',className:'prr-button',disabled:pg===1,onClick:()=>setPage(pg-1)},t('上一页','Previous')),h('button',{type:'button',className:'prr-button',disabled:pg===pages,onClick:()=>setPage(pg+1)},t('下一页','Next')))),
+        h('p',{className:'prr-note'},t('查看日志会打开 GitHub 原页面；插件不下载、执行或保存日志，不读取 token，不自动重跑。','Logs open in GitHub. The plugin does not download, execute or save logs, read tokens or rerun jobs.')));
+    }
+    const weeklyKinds=['commits','opened','merged','releases'];
+    const weeklyLabels={commits:['默认分支提交','Default-branch commits'],opened:['新建 PR','PRs opened'],merged:['合并 PR','PRs merged'],releases:['发布事件','Release events']};
+    function weeklyPeriodNote(data,lang){
+      const observedDay=new Date(data.checkedAt).toISOString().slice(0,10);
+      return data.days[13]===observedDay
+        ? wording(lang,'核验时截止日 UTC 尚未结束。','The final UTC day was incomplete when observed.')
+        : '';
+    }
+    function weeklyMarkdown(data,lang,stale=false){
+      const t=(zh,en)=>wording(lang,zh,en),label=k=>t(...weeklyLabels[k]);
+      const cell=(k,v)=>v===null?'—':(data.totals[k].complete?'':'≥')+v;
+      const lines=['# '+t('尺素 · 开发周报','Silkletter · Developer weekly report')+' @'+data.login,
+        '',data.days[7]+' — '+data.days[13]+' (UTC)',t('核验时间：','Observed: ')+data.checkedAt,
+        ...(stale?['⚠ '+t('以下为历史快照，未重新核验。','Saved snapshot; not refreshed.')]:[]),
+        '',t('仅公开数据。提交仅 GitHub 搜索索引中的默认分支，发布仅公开事件（可能延迟或遗漏）。≥ 表示只观测到部分数据；— 表示未核实。不等于 GitHub 贡献图。','Public data only. Commits are indexed default-branch results; releases are public events (may be delayed or missing). ≥ means partial observations; — means unverified. Not the GitHub contribution graph.'),...(weeklyPeriodNote(data,lang)?[weeklyPeriodNote(data,lang)]:[]),
+        '', '| '+t('类别 | 本期 | 前期','Metric | Current | Previous')+' |','| --- | ---: | ---: |',
+        ...weeklyKinds.map(k=>'| '+label(k)+' | '+cell(k,data.totals[k].current)+' | '+cell(k,data.totals[k].previous)+' |'),
+        '', '## '+t('每日趋势（UTC）','Daily trend (UTC)'), '| '+t('日期','Date')+' | '+weeklyKinds.map(label).join(' | ')+' |','| --- | ---: | ---: | ---: | ---: |',
+        ...data.daily.slice(7).map(d=>'| '+d.date+' | '+weeklyKinds.map(k=>cell(k,d[k])).join(' | ')+' |'),
+        '', '## '+t('前期每日（UTC）','Prior daily trend (UTC)'), '| '+t('日期','Date')+' | '+weeklyKinds.map(label).join(' | ')+' |','| --- | ---: | ---: | ---: | ---: |',
+        ...data.daily.slice(0,7).map(d=>'| '+d.date+' | '+weeklyKinds.map(k=>cell(k,d[k])).join(' | ')+' |'),
+        '', '## '+t('本期活跃仓库','Repositories this period'),'| '+t('仓库','Repository')+' | '+weeklyKinds.map(label).join(' | ')+' |','| --- | ---: | ---: | ---: | ---: |',
+        ...data.repositories.map(r=>'| '+r.repo+' | '+weeklyKinds.map(k=>cell(k,r[k])).join(' | ')+' |')];
+      for(const k of ['merged','releases']){lines.push('', '## '+label(k),...data.recent[k].map(r=>'- '+r.date+' · '+r.repo+' · '+r.url));}
+      return lines.join('\n')+'\n';
+    }
+    function PaperPicker({kind,label,value,open,onOpen,onClose,disabled,children,className='',inline=false,accessibleLabel=label}){
+      const root=useRef(null),trigger=useRef(null);
+      function close(){onClose();trigger.current?.focus({preventScroll:true});}
+      useEffect(()=>{
+        if(!open)return;
+        const el=root.current,panel=el?.querySelector('.prr-picker-menu');
+        if(!el||!panel)return;
+        function place(){
+          delete el.dataset.popupSide;panel.style.maxHeight='';
+          const box=el.getBoundingClientRect(),frame=el.closest('.prr-frame')?.getBoundingClientRect(),height=panel.getBoundingClientRect().height;
+          const above=box.top-Math.max(0,frame?.top??0)-8,below=Math.min(window.innerHeight,frame?.bottom??window.innerHeight)-box.bottom-8;
+          const up=height>below&&above>below;
+          if(up)el.dataset.popupSide='up';
+          const space=up?above:below;if(space<height)panel.style.maxHeight=Math.max(72,space)+'px';
+        }
+        place();
+        const selected=panel.querySelector('[aria-pressed=true]:not(:disabled)')||panel.querySelector('button:not(:disabled)');
+        if(selected){
+          selected.focus({preventScroll:true});
+          const a=selected.getBoundingClientRect(),b=panel.getBoundingClientRect();
+          if(a.bottom>b.bottom)panel.scrollTop+=a.bottom-b.bottom+8;
+          if(a.top<b.top)panel.scrollTop+=a.top-b.top-8;
+        }
+        function outside(e){if(!el.contains(e.target))onClose();}
+        document.addEventListener('pointerdown',outside);
+        window.addEventListener('resize',place);
+        return()=>{document.removeEventListener('pointerdown',outside);window.removeEventListener('resize',place);delete el.dataset.popupSide;};
+      },[open]);
+      return h('div',{className:'prr-picker'+(inline?' prr-picker-inline':'')+(className?' '+className:''),'data-kind':kind,ref:root,onKeyDown:e=>{if(open&&e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}},onBlur:e=>{if(open&&e.relatedTarget&&!root.current?.contains(e.relatedTarget))onClose();}},
+        h('span',{className:'prr-picker-label'},label),
+        h('button',{type:'button',ref:trigger,className:'prr-button prr-picker-trigger','aria-label':accessibleLabel+': '+value,title:value,'data-value':value,'aria-expanded':open,'aria-controls':open?'prr-picker-'+kind:undefined,disabled,onClick:()=>open?onClose():onOpen()},
+          h('span',null,value),h('span',{className:'prr-picker-chevron','aria-hidden':true})),
+        open&&h('div',{id:'prr-picker-'+kind,className:'prr-picker-menu',role:'group','aria-label':label},children(close)));
+    }
+    function PaperChoice({kind,label,accessibleLabel,value,options,onSelect,className,inline=false,disabled=false}){
+      const [open,setOpen]=useState(false),selected=options.find(item=>item.value===value);
+      return h(PaperPicker,{kind,label,accessibleLabel,value:selected?.label??'',open,onOpen:()=>setOpen(true),onClose:()=>setOpen(false),className,inline,disabled},
+        close=>h('div',null,...options.map(item=>h('button',{type:'button',key:item.value,className:'prr-choice-row','data-choice':String(item.value),'aria-pressed':item.value===value,onClick:()=>{onSelect(item.value);close();}},
+          h('span',null,item.label),item.value===value&&h('span',{className:'prr-choice-check','aria-hidden':true},'✓')))));
+    }
+    function CalendarDays({min,max,value,lang,onSelect}){
+      const t=(zh,en)=>wording(lang,zh,en),months={};
+      for(let ms=Date.parse(min);ms<=Date.parse(max);ms+=86400000){
+        const date=new Date(ms).toISOString().slice(0,10),month=date.slice(0,7);
+        (months[month]??=[]).push(date);
+      }
+      const weekdays=lang==='en'?['Su','Mo','Tu','We','Th','Fr','Sa']:['日','一','二','三','四','五','六'];
+      return h('div',null,h('div',{className:'prr-picker-caption'},h('strong',null,t('历笺','Calendar')),h('span',null,t('最近 16 日 · UTC','Last 16 days · UTC'))),
+        ...Object.entries(months).map(([month,dates])=>h('div',{key:month,className:'prr-calendar-month'},
+          h('strong',null,new Intl.DateTimeFormat(lang==='en'?'en-US':'zh-CN',{year:'numeric',month:'long',timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z'))),
+          h('div',{className:'prr-calendar-grid'},...weekdays.map((d,i)=>h('span',{key:'w'+i},d)),
+            ...Array.from({length:new Date(dates[0]+'T00:00:00Z').getUTCDay()},(_,i)=>h('span',{key:'gap'+i,'aria-hidden':true})),
+            ...dates.map(date=>h('button',{key:date,type:'button',className:'prr-calendar-day','data-date':date,'aria-label':date+(date===max?' · '+t('今天（UTC）','Today (UTC)'):''),'aria-pressed':date===value,'aria-current':date===max?'date':undefined,onClick:()=>onSelect(date)},Number(date.slice(8))))))));
+    }
+    function WeeklyPanel({login,lang,cooldownAt,cache,remember,onCooldown,gate}){
+      const t=(zh,en)=>wording(lang,zh,en),label=k=>t(...weeklyLabels[k]);
+      const history=cache?.weekly||{},last=Object.keys(history).at(-1);
+      const utcToday=new Date().toISOString().slice(0,10),minDay=new Date(Date.parse(utcToday)-15*86400000).toISOString().slice(0,10);
+      const [end,setEnd]=useState(()=>last&&last>=minDay&&last<=utcToday?last:utcToday);
+      const [data,setData]=useState(()=>history[last]||null),[busy,setBusy]=useState(false),[stale,setStale]=useState(()=>!!last),[notice,setNotice]=useState(''),[retryAt,setRetryAt]=useState(0),[now,setNow]=useState(()=>Date.now()),[page,setPage]=useState(1),[metric,setMetric]=useState('commits'),[exportLang,setExportLang]=useState(''),[picker,setPicker]=useState('');
+      const active=useRef(null),at=Math.max(retryAt,cooldownAt||0),cooling=at>now;
+      useEffect(()=>()=>{active.current?.abort();active.current=null},[]);
+      useEffect(()=>{if(at<=Date.now()){setNow(Date.now());return;}const timer=setTimeout(()=>setNow(Date.now()),Math.min(at-Date.now()+10,2147483647));return()=>clearTimeout(timer)},[at,cooling]);
+      async function query(){
+        if(active.current||!namePattern.test(login)||at>Date.now()||end<minDay||end>utcToday||!/^\d{4}-\d\d-\d\d$/.test(end))return;
+        if(!gate.acquire('weekly')){setNotice(t('其他模块正在核验','Another module is checking'));return;}
+        const controller=new AbortController();active.current=controller;setBusy(true);setNotice('');
+        try{
+          const r=await fetch(new URL('./api/dsh-github-pr-report/weekly',document.baseURI),{method:'POST',credentials:'same-origin',redirect:'error',headers:{'content-type':'application/json','x-dsh-pr-report':'1'},body:JSON.stringify({login,end}),signal:controller.signal});
+          const d=await r.json().catch(()=>({}));if(controller.signal.aborted)return;
+          if(Number.isFinite(d.retryAt)&&d.retryAt>Date.now()){setRetryAt(d.retryAt);setNow(Date.now());onCooldown(d.retryAt);}
+          if(!r.ok||!safeWeekly(d,login.toLowerCase())||d.days[13]!==end)throw Error(t('周报未能更新。','Weekly report could not be refreshed.'));
+          setData(d);remember('weekly',d);setStale(false);setPage(1);
+        }catch(e){if(!controller.signal.aborted){setStale(true);setNotice(e.message);}}
+        finally{gate.release('weekly');if(active.current===controller){active.current=null;setBusy(false);}}
+      }
+      function exportWeekly(language){
+        if(!data)return;
+        const url=URL.createObjectURL(new Blob([weeklyMarkdown(data,language,stale)],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='silkletter-weekly-'+login+'-'+data.days[13]+'-'+language+'.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setExportLang(language);
+      }
+      const count=(k,n)=>n===null?'—':(data?.totals[k]?.complete?'':'≥')+n;
+      const max=data?Math.max(1,...data.daily.map(r=>r[metric]??0)):1;
+      const pages=data?Math.max(1,Math.ceil(data.repositories.length/8)):1,pg=Math.min(page,pages);
+      return h('main',{className:'prr-main'},
+        h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head prr-section-actions'},h('h2',null,t('长卷 · 开发周报','Long scroll · Developer weekly report')),h('button',{type:'button',className:'prr-button primary prr-art-button',style:artStyle('refresh'),disabled:busy||cooling||!namePattern.test(login)||end<minDay||end>utcToday||!end,onClick:query},busy?t('读取中…','Reading…'):t('生成周报','Generate report'))),
+          h('p',{className:'prr-note'},(login?'@'+login+' · ':'')+t('截止所选 UTC 日期的 7 日与此前 7 日对照；仅按需读取公开数据。','Seven UTC days ending on the selected date vs prior seven; public data on demand.')),
+          h('div',{className:'prr-week-controls'},
+            h(PaperPicker,{kind:'date',label:t('截止日期（UTC）','End date (UTC)'),value:end,open:picker==='date',onOpen:()=>setPicker('date'),onClose:()=>setPicker(p=>p==='date'?'':p),disabled:busy},
+              close=>h(CalendarDays,{min:minDay,max:utcToday,value:end,lang,onSelect:day=>{setEnd(day);close();}})),
+            Object.keys(history).length>0&&h(PaperPicker,{kind:'history',label:t('历史周报','Saved weekly reports'),value:data?.days?.[13]||t('选择快照','Choose snapshot'),open:picker==='history',onOpen:()=>setPicker('history'),onClose:()=>setPicker(p=>p==='history'?'':p),disabled:busy},
+              close=>h('div',null,h('div',{className:'prr-picker-caption'},h('strong',null,t('卷宗 · 历史快照','Saved reports')),h('span',null,Object.keys(history).length+t(' 份',' saved'))),
+                ...Object.keys(history).reverse().map(day=>h('button',{key:day,type:'button',className:'prr-history-row','data-date':day,'aria-label':day,'aria-pressed':data?.days?.[13]===day,onClick:()=>{if(!busy&&history[day]){setData(history[day]);if(day>=minDay&&day<=utcToday)setEnd(day);setStale(true);setPage(1);}close();}},
+                  h('span',null,day),data?.days?.[13]===day&&h('span',{className:'prr-history-selected'},t('当前','Selected')),h('small',null,history[day].days[7]+' — '+day+' · UTC')))))),
+          !login&&h('p',{className:'prr-warning'},t('请先在收件箱选择 GitHub 用户名。','Choose a GitHub account in Inbox first.')),
+          (notice||cooling)&&h('p',{role:'status',className:'prr-warning'},[notice,stale&&data&&t('保留上次快照','Previous snapshot retained'),cooling&&t('限流冷却至 ','Cooldown until ')+timeText(new Date(at).toISOString(),lang)].filter(Boolean).join(' · '))),
+        data&&h('div',null,
+          h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head prr-date-head'},h('h2',null,data.days[7]+' — '+data.days[13]),h('span',{className:'prr-note'},'UTC')),
+            h('p',{className:'prr-note'},t('核验时间 ','Observed ')+timeText(data.checkedAt,lang)),
+            stale&&h('p',{className:'prr-note'},t('历史快照，未重新核验。','Saved snapshot; not refreshed.')),
+            data.days[13]!==end&&h('p',{className:'prr-note'},t('当前显示 '+data.days[13]+' 的快照；所选日期尚未生成。','Showing the '+data.days[13]+' snapshot; selected date has not been generated.')),
+            weeklyKinds.some(k=>!data.totals[k].complete)&&h('p',{className:'prr-warning',role:'status'},t('数据可能不完整：≥ 为已观测下限，— 为未核实。不可将缺失视为零。','Incomplete data: ≥ denotes observed lower bound, — unverified. Missing is not zero.')),
+            h('div',{className:'prr-week-metrics'},...weeklyKinds.map(k=>{const v=data.totals[k],delta=v.complete&&v.current!==null&&v.previous!==null?v.current-v.previous:null;return h('div',{className:'prr-repo-metric',key:k},h('b',null,label(k)),h('span',{className:'prr-repo-status'},count(k,v.current)),h('p',{className:'prr-note'},t('前期 ','Prior ')+count(k,v.previous)+(delta===null?'':' · '+(delta>=0?'+':'')+delta)),h('small',null,v.available?(v.complete?t('已读取所查范围','Queried range read'):t('部分观测','Partial')):t('未核实','Unverified')))})),
+            h('p',{className:'prr-note'},t('提交仅统计 GitHub 搜索索引中的默认分支；PR 按作者创建/合并日期统计；发布来自公开事件（可能延迟、最多 300 个事件）。不等同于贡献图。','Commits are indexed default-branch results; PRs are authored PRs by creation/merge date; releases are public events (delayed, up to 300 events). Not the contribution graph.')+' '+weeklyPeriodNote(data,lang))),
+          h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head prr-trend-head'},h('h2',null,t('七日墨迹','Seven days of activity')),h(PaperChoice,{kind:'metric',label:t('指标','Metric'),accessibleLabel:t('趋势指标','Trend metric'),value:metric,options:weeklyKinds.map(k=>({value:k,label:label(k)})),onSelect:setMetric,inline:true})),
+            h('p',{className:'prr-note'},t('深墨：本期；浅墨：前期（同一尺度）','Dark ink: current; light ink: prior (same scale)')),
+            ...data.daily.slice(7).map((row,i)=>h('div',{key:row.date,className:'prr-week-day'},h('span',null,row.date.slice(5)),h('div',{className:'prr-week-bars'},...[row,data.daily[i]].map((r,j)=>h('div',{key:j,className:'prr-week-barline','aria-label':(j===0?t('本期 ','Current '):t('前期 ','Prior '))+r.date+' '+count(metric,r[metric])},h('div',{className:'prr-week-bar','data-prior':j===1,style:{width:((r[metric]??0)/max*100)+'%'}}),h('span',null,count(metric,r[metric])))))))),
+          h('section',{className:'prr-repo-section'},h('h2',null,t('本期活跃仓库','Active repositories')),h('p',{className:'prr-note'},t('各指标独立，不能相加为唯一贡献量。','Metrics overlap; do not sum them as unique contributions.')),
+            ...data.repositories.slice((pg-1)*8,pg*8).map(r=>h('article',{key:r.repo,className:'prr-repo-record'},h('b',null,r.repo),h('p',{className:'prr-note'},weeklyKinds.map(k=>label(k)+' '+count(k,r[k])).join(' · ')))),
+            !data.repositories.length&&h('p',{className:'prr-empty'},t('本期未观测到仓库活动。','No repository activity observed this period.')),
+            data.repositories.length>8&&h('div',{className:'prr-pagination'},h('span',null,pg+' / '+pages),h('button',{className:'prr-button',disabled:pg===1,onClick:()=>setPage(pg-1)},t('上一页','Previous')),h('button',{className:'prr-button',disabled:pg===pages,onClick:()=>setPage(pg+1)},t('下一页','Next')))),
+          ...['merged','releases'].map(k=>h('section',{key:k,className:'prr-repo-section'},h('h2',null,displayHeading(label(k)+' · '+t('最近 20 条','Latest 20'))), ...data.recent[k].map(r=>h('article',{key:r.id,className:'prr-repo-record'},h('b',null,r.repo),h('p',{className:'prr-note'},r.date+' · ',anchor(r.label||r.repo,r.url)))),!data.recent[k].length&&h('p',{className:'prr-empty'},t('未观测到记录。','No records observed.')))),
+          h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head prr-export-head'},h('h2',null,t('展卷 · 导出','Unroll · Export')),h('div',{className:'prr-export-actions'},...['zh','en'].map(l=>h('button',{key:l,type:'button',className:'prr-button prr-art-button',style:artStyle('export'),onClick:()=>exportWeekly(l)},l==='zh'?'导出中文 Markdown':'Export English Markdown')))),exportLang&&h('p',{role:'status',className:'prr-note'},t('已触发 Markdown 下载','Markdown download requested')))));
+    }
+    function FocusPanel({id,item,unread,account,lang,onCI}) {
       const t=(zh,en)=>wording(lang,zh,en);
       if(!id||!prKey.test(id))return h('aside',{className:'prr-focus'},h('h2',null,t('详情','Details')),h('p',{className:'prr-note'},t('选择一条 PR 查看已知状态。','Select a PR to view its known state.')));
       const [,repo,number]=prKey.exec(id);const entry=account?.seen?.[id];
@@ -505,11 +1011,31 @@ window.__ModuleLoader__.load({
       const known=entry?.state?t('上次已知状态：','Last known state: ')+({open:t('开放','Open'),closed:t('关闭','Closed'),merged:t('已合并','Merged')}[entry.state]||'—'):t('状态未核实','State unverified');
       return h('aside',{className:'prr-focus','aria-label':t('PR 详情','PR details')},h('h2',null,anchor(item?.label||id,'https://github.com/'+repo+'/pull/'+number)),h('p',{className:'prr-itemtitle'},item?.title||unread?.title||''),h('p',{className:'prr-note'},known),
         chips.length>0&&h('div',{className:'prr-tags'},...chips.map(chip)),
-        h('dl',null,h('dt',null,'CI'),h('dd',null,entry?.ci?(ciLabels[entry.ci]||entry.ci):t('未核实','Not verified')),h('dt',null,t('合并状态','Merge status')),h('dd',null,typeof entry?.conflict==='boolean'?(entry.conflict?t('有冲突','Conflicts'):t('无冲突','No conflicts')):t('未核实','Not verified')),h('dt',null,t('评审','Review')),h('dd',null,entry?.review?t('已有评审记录','Review recorded'):entry?.verifiedAt?.review?t('上次核实无人工评审记录','No human review at last verification'):t('未核实','Not verified'))),
-        freshnessLine(entry,account?.checkedAt,account?.stale),item?.notes?.length>0&&h('p',{className:'prr-note'},item.notes.join('；')),h('p',{className:'prr-note'},t('仅显示已扫描数据，PR 正文和最新讨论请打开 GitHub。','Only scanned information. Open GitHub for the PR body and latest discussion.')));
+        h('dl',{className:'prr-focus-status'},h('dt',null,'CI'),h('dd',{className:'prr-focus-ci-value'},h('span',null,entry?.ci?(ciLabels[entry.ci]||entry.ci):t('未核实','Not verified')),onCI&&h('button',{type:'button',className:'prr-button prr-art-button',style:artStyle('ci'),onClick:()=>onCI(id)},t('CI 诊断','CI diagnostics'))),h('dt',null,t('合并状态','Merge status')),h('dd',null,typeof entry?.conflict==='boolean'?(entry.conflict?t('有冲突','Conflicts'):t('无冲突','No conflicts')):t('未核实','Not verified')),h('dt',null,t('评审','Review')),h('dd',null,entry?.review?t('已有评审记录','Review recorded'):entry?.verifiedAt?.review?t('上次核实无人工评审记录','No human review at last verification'):t('未核实','Not verified'))),
+        freshnessLine(entry,account?.checkedAt,account?.stale,lang),item?.notes?.length>0&&h('p',{className:'prr-note'},item.notes.join('；')),h('p',{className:'prr-note'},t('仅显示已扫描数据，PR 正文和最新讨论请打开 GitHub。','Only scanned information. Open GitHub for the PR body and latest discussion.')));
+    }
+    function pageInbox(groups,unreadRows,tab,showActionPreview,requestedPage,size=12){
+      const included=groups.filter(group=>tab==='all'||(tab==='attention'||showActionPreview?group.title==='需要处理':tab==='waiting'?waitingGroups.includes(group.title):false));
+      const unreadMode=tab==='inbox'&&!showActionPreview;
+      const all=unreadMode?Object.entries(unreadRows).reverse().map(([id])=>id):included.flatMap(g=>g.items.map(i=>i.label.toLowerCase()));
+      const pages=Math.max(1,Math.ceil(all.length/size)),page=Math.min(pages,Math.max(1,requestedPage));
+      const start=(page-1)*size,ids=all.slice(start,start+size),selected=new Set(ids);
+      let offset=0;
+      const visible=included.map(g=>{
+        const items=g.items.slice(Math.max(0,start-offset),Math.max(0,start+size-offset));
+        offset+=g.items.length;
+        return {...g,totalItems:g.items.length,items};
+      }).filter(g=>!g.totalItems||g.items.length);
+      return {ids,total:all.length,pages,page,unread:Object.fromEntries(Object.entries(unreadRows).filter(([id])=>selected.has(id))),groups:visible};
     }
     function ReportPanel() {
       const [saved, setSaved] = useState(loadInbox);
+      const [unified,setUnified]=useState(loadUnified),unifiedRef=useRef(null),gateRef=useRef(null);
+      const [storageNotice,setStorageNotice]=useState(false);
+      if(!unifiedRef.current)unifiedRef.current=unified;
+      const gate={acquire:m=>{if(gateRef.current)return false;gateRef.current=m;return true},release:m=>{if(gateRef.current===m)gateRef.current=null}};
+      function storeObservation(login,kind,v){const next=mergeUnified(unifiedRef.current,login,kind,v);unifiedRef.current=next;setUnified(next);setStorageNotice(!saveUnified(next));}
+      const onCooldown=v=>storeObservation('', 'cooldown',v);
       const [login, setLogin] = useState(() => namePattern.test(saved.login ?? '') ? saved.login : '');
       const [editing, setEditing] = useState(() => !namePattern.test(saved.login ?? ''));
       const [current, setCurrent] = useState(null);
@@ -521,7 +1047,12 @@ window.__ModuleLoader__.load({
       const [page, setPage] = useState('inbox');
       const [lang, setLang] = useState(readLanguage);
       const [search,setSearch]=useState('');
+      const [inboxPage,setInboxPage]=useState(1),parsedReportRef=useRef(null);
       const [selected,setSelected]=useState(null);
+      const [ciJump,setCIJump]=useState({id:null,seq:0});
+      const [repoJump,setRepoJump]=useState({id:null,seq:0});
+      const jumpRepo=id=>{setRepoJump(old=>({id,seq:old.seq+1,login:value.toLowerCase()}));choosePage('repos')};
+      const jumpCI=id=>{setCIJump(old=>({id,seq:old.seq+1,login:value.toLowerCase()}));choosePage('ci')};
       const frameRef=useRef(null);
       const scrollByPage=useRef({});
       function choosePage(next){if(next===page)return; if(frameRef.current)scrollByPage.current[page]=frameRef.current.scrollTop;setPage(next)}
@@ -536,7 +1067,9 @@ window.__ModuleLoader__.load({
       const account = saved.accounts?.[lookupKey(value)];
       const unread = account?.unread ?? {};
       const unreadCount = Object.keys(unread).length;
-      const retryAt = Number.isFinite(saved.retryAt) && saved.retryAt <= 8.64e15 ? saved.retryAt : 0;
+      const retryAt = Math.max(validDeadline(saved.retryAt)?saved.retryAt:0,unified.retryAt||0);
+      const cache=editing?null:unified.accounts?.[lookupKey(value)];
+      const remember=(kind,v)=>{if(!editing)storeObservation(value,kind,v);};
       const cooling = retryAt > tick;
       useEffect(() => {
         if (retryAt <= Date.now()) { setTick(Date.now()); return; }
@@ -546,7 +1079,8 @@ window.__ModuleLoader__.load({
       const fresh = current?.login?.toLowerCase() === value.toLowerCase() ? current : null;
       const report = fresh || (typeof account?.report === 'string' && account.report.length <= 64_000
         ? { kind: 'success', text: account.report, login: value } : null);
-      const data = report ? parseReport(report.text) : null;
+      if(report&&parsedReportRef.current?.text!==report.text)parsedReportRef.current={text:report.text,data:parseReport(report.text)};
+      const data = report ? parsedReportRef.current.data : null;
       const needsAction = data ? data.groups.find(group => group.title === '需要处理')?.items.length ?? 0 : null;
       const waiting = data ? data.groups.filter(group => waitingGroups.includes(group.title))
         .reduce((total, group) => total + group.items.length, 0) : null;
@@ -554,8 +1088,9 @@ window.__ModuleLoader__.load({
       const term=search.trim().toLowerCase(), matches=(title,id)=>!term||(String(id)+' '+String(title)).toLowerCase().includes(term);
       const visibleUnread=Object.fromEntries(Object.entries(unread).filter(([id,row])=>matches(row.title,id)));
       const filteredData=data?{...data,groups:data.groups.map(group=>({...group,items:group.items.filter(item=>matches(item.title,item.label))}))}:null;
-      const visibleItems=filteredData?.groups.filter(group=>tab==='all'||(tab==='attention'||showActionPreview?group.title==='需要处理':tab==='waiting'?waitingGroups.includes(group.title):false)).flatMap(group=>group.items)||[];
-      const ids=tab==='inbox'&&unreadCount?Object.keys(visibleUnread).reverse():visibleItems.map(item=>item.label.toLowerCase());
+      const paged=pageInbox(filteredData?.groups||[],visibleUnread,tab,showActionPreview,inboxPage);
+      const pagedData=filteredData?{...filteredData,groups:paged.groups}:null;
+      const ids=paged.ids;
       const focusId=ids.includes(selected)?selected:ids[0];
       const focusItem=filteredData?.groups.flatMap(group=>group.items).find(item=>item.label.toLowerCase()===focusId);
       const picker={id:focusId,choose:setSelected,lang};
@@ -589,6 +1124,7 @@ window.__ModuleLoader__.load({
       async function request(action) {
         if (active.current || (action === 'scan' && retryAt > Date.now())) return;
         if (action === 'scan' && !namePattern.test(value)) { setNotice('请输入有效的 GitHub 用户名。'); return; }
+        if(action==='scan'&&!gate.acquire('inbox')){setNotice(t('其他模块正在核验','Another module is checking'));return;}
         const controller = new AbortController();
         active.current = controller;
         setBusy(action);
@@ -603,6 +1139,7 @@ window.__ModuleLoader__.load({
           });
           const data = await outcome.json().catch(() => ({}));
           if (controller.signal.aborted) return;
+          if(Number.isFinite(data.retryAt)&&data.retryAt>Date.now())onCooldown(data.retryAt);
           if (!outcome.ok) {
             if (action === 'scan') {
               const retry = Number.isFinite(data.retryAt) && data.retryAt > Date.now() ? data.retryAt : saved.retryAt;
@@ -612,7 +1149,7 @@ window.__ModuleLoader__.load({
           }
           if (action === 'account') {
             if (!namePattern.test(data.login ?? '')) throw Error('gh 未返回有效的 GitHub 用户名。');
-            setLogin(data.login);
+            setLogin(data.login);setInboxPage(1);setSearch('');setSelected(null);
             finishEditing();
             setTab('inbox');
             setNotice(persist(data.login) ? '已识别 @' + data.login + '。点击刷新读取公开 PR。' : '已识别账号，但浏览器无法保存。');
@@ -643,6 +1180,7 @@ window.__ModuleLoader__.load({
             if (action === 'scan' && account && !failureSaved) persist(value, { ...account, stale: true });
           }
         } finally {
+          if(action==='scan')gate.release('inbox');
           if (active.current === controller) { active.current = null; setBusy(''); }
         }
       }
@@ -669,8 +1207,11 @@ window.__ModuleLoader__.load({
         h('img',{key:page,className:'prr-flow',src:inkAssets['ink-header'],alt:'','aria-hidden':true}),
         WorkbenchNav({page,setPage:choosePage,login:editing?saved.login:value,lang,setLang}),
         h('div', { className: 'prr-frame', ref:frameRef, tabIndex:0, role:'region', 'aria-label':t('模块内容','Module content') },
-          page !== 'inbox' && h('div',null,h('header',{className:'prr-compact-head'},h('div',null,h('h1',{className:'prr-title'},t(sections.find(r=>r[0]===page)[1],sections.find(r=>r[0]===page)[2])),h('p',{className:'prr-byline'},t('公开数据 · 只读','Public data · read only')))),page!=='repos'&&h(ComingPage,{page,lang})),
-          h('div',{hidden:page!=='repos'},h(RepoPanel,{key:editing?'':value,login:editing?'':value,lang})),
+          page !== 'inbox' && h('div',null,h('header',{className:'prr-compact-head'},h('div',null,h('h1',{className:'prr-title'},displayHeading(t(sections.find(r=>r[0]===page)[1],sections.find(r=>r[0]===page)[2]))),h('p',{className:'prr-byline'},t('公开数据 · 只读','Public data · read only'))))),
+          storageNotice&&h('p',{className:'prr-warning',role:'status'},t('缓存未能写入，本次页面仍可用。','Cache could not be saved; current view remains usable.')),
+          h('div',{hidden:page!=='weekly'},h(WeeklyPanel,{key:editing?'':value,login:editing?'':value,lang,cooldownAt:retryAt,cache,remember,onCooldown,gate})),
+          h('div',{hidden:page!=='repos'},h(RepoPanel,{key:editing?'':value,login:editing?'':value,lang,cache,remember,onCooldown,gate,cooldownAt:retryAt,initialTarget:repoJump.login===value.toLowerCase()?repoJump.id:null,jumpSequence:repoJump.seq})),
+          h('div',{hidden:page!=='ci'},h(CIPanel,{key:editing?'':value,account,lang,initialTarget:ciJump.login===value.toLowerCase()?ciJump.id:null,jumpSequence:ciJump.seq,cooldownAt:retryAt,cache,remember,onCooldown,gate})),
           page==='inbox'&&h('div',null,
           h('header', { className: 'prr-compact-head' },
             h('div', { className: 'prr-head-brand' },
@@ -681,7 +1222,7 @@ window.__ModuleLoader__.load({
                 h('label', null, t('GitHub 用户名','GitHub username'), h('input', {
                   ref: editField, value: login, disabled: !!busy, autoComplete: 'off', spellCheck: false, maxLength: 39,
                   placeholder: '例如 octocat',
-                  onChange: (event) => { setLogin(event.target.value); setNotice(''); setTab('inbox'); setSelected(null);setSearch(''); },
+                  onChange: (event) => { setLogin(event.target.value); setNotice(''); setTab('inbox'); setSelected(null);setSearch('');setInboxPage(1); },
                 })),
                 h('button', { className: 'prr-button primary prr-art-button', style:artStyle('refresh'), 'data-drawing':busy==='scan', type: 'submit', disabled: !!busy || !value || cooling }, busy === 'scan' ? t('扫描中…','Refreshing…') : t('刷新','Refresh')),
                 h('button', { className: 'prr-button', type: 'button', disabled: !!busy, onClick: () => request('account') }, busy === 'account' ? t('识别中…','Detecting…') : t('从 gh 识别','Detect via gh')),
@@ -689,21 +1230,26 @@ window.__ModuleLoader__.load({
                   onClick: () => { setLogin(saved.login); setNotice(''); finishEditing(); } }, t('取消','Cancel')))
               : h('div', { className: 'prr-account', 'aria-label': '当前 GitHub 账号' },
                 h('span', { className: 'prr-account-name' }, '@' + value),
-                h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
+                h('div',{className:'prr-account-actions'},h('button', { className: 'prr-button', type: 'button', disabled: !!busy,
                   ref: editButton, onClick: () => { focusAfter.current = 'field'; setEditing(true); } }, t('切换账号','Switch account')),
                 h('button', { className: 'prr-button primary prr-art-button', style:artStyle('refresh'), 'data-drawing':busy==='scan', type: 'button', disabled: !!busy || cooling,
-                  onClick: () => request('scan') }, busy === 'scan' ? t('扫描中…','Refreshing…') : t('刷新','Refresh')))),
+                  onClick: () => request('scan') }, busy === 'scan' ? t('扫描中…','Refreshing…') : t('刷新','Refresh'))))),
           h('p', { role: 'status', className: 'prr-minor prr-toolbar-status', hidden: !status && !scannedAt && !cooling && !account?.stale },
             [status, account?.stale && t('本次未核实，显示上次缓存','Not verified; showing saved data'), cooling && t('限流冷却至 ','Cooldown until ') + new Date(retryAt).toLocaleString(lang==='en'?'en-US':'zh-CN', { hour12: false }), scannedAt && t('上次刷新：','Last refresh: ') + scannedAt].filter(Boolean).join(' · ')),
+          !editing&&h(UnifiedBoard,{key:value,account,cache,lang,chooseCI:jumpCI,chooseRepo:jumpRepo}),
           h('div', { className: 'prr-ink-board' },
           h('nav', { className: 'prr-inbox-tabs', style:artStyle('filter'), 'aria-label': '报告视图' },
             ...[['inbox', t('未读','Unread'), unreadCount], ['attention', t('待处理','Action needed'), needsAction], ['waiting', t('等待 / 待核实','Waiting / unverified'), waiting], ['all', t('完整报告','Full report'), null]]
               .map(([id, label, count]) => h('button', { key: id, type: 'button', className: 'prr-button',
-                'aria-pressed': tab === id, onClick: () => setTab(id) }, label,
+                'aria-pressed': tab === id, onClick: () => {setTab(id);setInboxPage(1);} }, label,
               id !== 'all' && h('span', { className: 'prr-tabcount', 'data-positive': id !== 'waiting' && count > 0 }, count ?? '—')))),
-          h('label',{className:'prr-inbox-search',style:artStyle('search')},h('input',{value:search,'aria-label':t('搜索已缓存 PR','Search cached PRs'),placeholder:t('搜索仓库或 PR 标题','Search repository or PR title'),onChange:e=>{setSearch(e.target.value);setSelected(null)}})),
+          h('div',{className:'prr-inbox-tools'},h('label',{className:'prr-inbox-search',style:artStyle('search')},h('input',{value:search,'aria-label':t('搜索已缓存 PR','Search cached PRs'),placeholder:t('搜索仓库或 PR 标题','Search repository or PR title'),onChange:e=>{setSearch(e.target.value);setSelected(null);setInboxPage(1)}})),
+          paged.pages>1&&h('div',{className:'prr-pagination','aria-label':t('PR 分页','PR pagination')},
+            h('span',{role:'status'},(paged.page-1)*12+1+'–'+Math.min(paged.page*12,paged.total)+' / '+paged.total+' · '+paged.page+' / '+paged.pages),
+            h('button',{type:'button',className:'prr-button',disabled:paged.page===1,onClick:()=>{setInboxPage(paged.page-1);setSelected(null);}},t('上一页','Previous')),
+            h('button',{type:'button',className:'prr-button',disabled:paged.page===paged.pages,onClick:()=>{setInboxPage(paged.page+1);setSelected(null);}},t('下一页','Next')))),
           h('div',{className:'prr-review-grid'},h('section', { className: 'prr-ink-content', 'aria-label': '收件箱内容' },
-          tab === 'inbox' && unreadCount > 0 && InboxItems({ unread:visibleUnread, onRead: markRead, onReadAll: () => markRead(), account, busy, picker, filtered:!!term }),
+          tab === 'inbox' && unreadCount > 0 && InboxItems({ unread:paged.unread, onRead: markRead, onReadAll: () => markRead(), account, busy, picker, filtered:!!term,total:paged.total }),
           tab === 'inbox' && unreadCount === 0 && h('p', { className: 'prr-minor prr-empty' }, showActionPreview
             ? t('没有未读变化。下面是上次扫描发现的待处理项。','No unread changes. The last scan’s action items are below.')
             : report ? t('没有未读变化，可以切到「等待 / 待核实」或「完整报告」查看进度。','No unread changes. See Waiting / unverified or Full report.') : t('还没有扫描记录。选择账号并点击「刷新」开始。','No scan yet. Choose an account and click Refresh.')),
@@ -711,9 +1257,10 @@ window.__ModuleLoader__.load({
           tab === 'all' && report && h('div', { className: 'prr-report-tools' },
             h('button', { className: 'prr-button prr-art-button', style:artStyle('copy'), type: 'button', onClick: copyReport }, t('复制 Markdown','Copy Markdown')),h('button',{className:'prr-button prr-art-button',style:artStyle('export'),type:'button',onClick:exportReport},t('导出 Markdown','Export Markdown'))),
           report && (tab !== 'inbox' || showActionPreview)
-            ? ReportBody(report, copied, showActionPreview ? 'attention' : tab, filteredData, true, account, picker)
+            ? ReportBody(report, copied, showActionPreview ? 'attention' : tab, pagedData, true, account, picker)
             : tab !== 'inbox' && h('p', { className: 'prr-minor prr-empty' }, t('点刷新获取当前账号的报告。','Refresh to retrieve a report for this account.'))),
-          FocusPanel({id:focusId,item:focusItem,unread:visibleUnread[focusId],account,lang})),
+          FocusPanel({id:focusId,item:focusItem,unread:visibleUnread[focusId],account,lang,onCI:jumpCI})),
+          term&&paged.total===0&&h('p',{className:'prr-note',role:'status'},t('没有匹配的 PR。','No matching PRs.')),
           h(PaperInk, { variant: 'scene' }))))));
 
     }
@@ -753,7 +1300,7 @@ window.__ModuleLoader__.load({
                 h('button', { className: 'prr-button', type: 'button', onClick: () => ref.current?.close() }, '关闭'))),
             h('div', { className: 'prr-intro' },
               h('div', null,
-                h('h2', { id: titleId, className: 'prr-title' }, data ? 'GitHub PR 报告' : 'GitHub PR 报告未完成'),
+                h('h2', { id: titleId, className: 'prr-title' }, displayHeading(data ? 'GitHub PR 报告' : 'GitHub PR 报告未完成')),
                 h('p', { className: 'prr-byline' }, [data?.login && '@' + data.login, '公开数据 · 只读', localTime && '更新于 ' + localTime].filter(Boolean).join('　|　'))),
               h(PaperInk, { variant: 'wash' }))),
           ReportBody(current, copied));
@@ -771,6 +1318,6 @@ window.__ModuleLoader__.load({
         }
       });
     }
-    return { name, inject: ['slots'], apply, parseReport, updateInbox, pageForks, busyKey };
+    return { ciTarget, normalizeInbox, normalizeUnified, mergeUnified, crossModuleRows, loadUnified, saveUnified, unifiedKey, weeklyPeriodNote, weeklyMarkdown, pageInbox, ciConcern, name, inject: ['slots'], apply, parseReport, updateInbox, pageForks, busyKey };
   },
 });

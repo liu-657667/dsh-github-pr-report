@@ -1,0 +1,7 @@
+# RC.3 visual alignment
+Owner's screenshot showed two repository heading actions at different horizontal positions and vertically offset titles (h2 trailing margin in toolbar), and separate search icon/input alignment. RC.3 uses a single 176px action column, same right edge, 36px consistent height, heading centers and title rail, row title/action center when one line, natural wrapping when multiple lines, input border aligned to rail. Also CI selector/input same field width; status and source columns; metric baselines; weekly date controls and exports equal sizes; inbox search edge and account alignment; narrow stacked rows; no changes to cache or request handlers.
+- 73/73 Node tests passed.
+- Real React/Chromium layout audit 24 states (zh/en, 1200/768/390, four modules), with long and observed repository rows; all measurements pass (within 1.1 CSS px tolerance). No horizontal overflow at frame/body, no unexpected errors or requests. First iteration caught English action wrapping at 160px; changed to 176px and repeated all cases successfully.
+- Full functional browser smoke passed all existing checks, 1 simulated 429 request, no real GitHub traffic.
+- Eight actual fixture screenshots in qa/layout-evidence, not real user data or Mac screenshot.
+- RC.1 full Mac restart already passed; RC.2 Mac installation/cache validation passed. RC.3 pending Mac visual confirmation; stable remains v0.4.0.
