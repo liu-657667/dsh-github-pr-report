@@ -1,6 +1,22 @@
 # CI 列表与任务排版验证
 
-## 任务状态和失败分类
+## 多任务展开对齐
+
+评审包 `silkletter-v1-ci-aligned.tgz` 保留前两轮修订和包内版本 `1.0.0-rc.8`。与 `cf2405906e011a25c1ae92844a2c5bcccbe86862` 比对，46 个打包文件中仅客户端的任务布局 CSS 改动。SHA-256 为 `15c4ab11a90532c6a7407ac05eaca67f628b7fe2397eb0102ad5bb994659b20e`。
+
+1. 打开本地预览，在「CI 诊断」点击「核验 CI」和「查看任务」。同时展开同一工作流中的 `build` 和 `check-plan`。通过任务没有操作按钮，失败任务可以复制日志链接。
+2. 使用已解包的新旧客户端和相同的模拟数据，在 Chromium 156.0.8078.4 中以设备像素比 2 运行。1200 px 中文布局下，旧包相邻步骤徽章和分隔线右缘各相差 134 CSS 像素，折合 268 设备像素。复制成功后差距缩至 98 CSS 像素。新包两种状态下的差距均为 0。
+3. 中英文各测试 360、390、680、681、768、1024、1200、1440、1728 px，覆盖常规按钮、已复制反馈、240 字符任务与步骤。新包 54 组任务的步骤文字左缘、徽章右缘及分隔线左右端点最大误差均为 0 CSS 像素。18 次复制使用隔离剪贴板。额外通过模拟旧引擎 CSS 分支核对 16 个布局。窄屏旧引擎保留按钮在详情下方的堆叠布局。
+4. Node 22.23.4 和 24.24.0 各通过原有 109 项。解包后的完整浏览器回归通过，含 40 个双语布局、50 个浮层、88 个滚动场景和复制兼容回归。尚未安装到真实 DSH 宿主。
+
+按 [QA 说明](README.md) 准备隔离浏览器。以下命令输出两份 `ci-job-alignment.json` 和对应的中英文对照截图。
+
+```sh
+SILKLETTER_ALIGNMENT_BEFORE=1 SILKLETTER_QA_LAYOUT_DIR="$before" node qa/ci-job-alignment.cjs "$old/package/client/client.js"
+SILKLETTER_QA_LAYOUT_DIR="$after" node qa/run.cjs "$new/package/client/client.js"
+```
+
+## 前次任务状态和失败分类
 
 本次评审包 `silkletter-v1-ci-review.tgz` 已合入两轮排版修订，沿用包内版本 `1.0.0-rc.8`。SHA-256 为 `3e9f893e6e3a265d5a553d14e0d08ca5f2b9063d429533bde668bfbc0569bd03`。
 

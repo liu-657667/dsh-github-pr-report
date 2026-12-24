@@ -440,8 +440,29 @@ window.__ModuleLoader__.load({
 .prr-ci-form{margin-top:12px}
 .prr-ci-job summary .prr-chip{display:inline-block;max-width:100%;vertical-align:middle}
 .prr-ci-job summary .prr-ci-classification{display:block}
-.prr-ci-job-row{align-items:flex-start}.prr-ci-job-row>.prr-ci-job{flex:1 1 12rem;min-width:0}
-.prr-ci-copy-log{margin-inline-start:auto}
+.prr-ci-job-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.prr-ci-copy-log{justify-self:end}
+.prr-ci-step{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+/* Share only the summary row with the action. The native disclosure spans the full width. */
+@supports selector(details::details-content) and (grid-template-columns:subgrid){
+ .prr-ci-job-row:has(>.prr-ci-copy-log){grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+ .prr-ci-job-row:has(>.prr-ci-copy-log)>.prr-ci-job{display:grid;grid-area:1/1/3/-1;grid-template-columns:subgrid;grid-template-rows:subgrid;align-self:stretch}
+ .prr-ci-job::details-content{grid-area:2/1/3/-1}
+ .prr-ci-copy-log{grid-area:1/2}
+ @container prr-paper (max-width:680px){
+  .prr-ci-job-row:has(>.prr-ci-copy-log){grid-template-columns:minmax(0,1fr)}
+  .prr-ci-job-row:has(>.prr-ci-copy-log)>.prr-ci-job{grid-row:1/4}
+  .prr-ci-job::details-content{grid-row:3}
+  .prr-ci-copy-log{grid-area:2/1;margin-top:10px}
+ }
+}
+@supports not (selector(details::details-content) and (grid-template-columns:subgrid)){
+ @container prr-paper (min-width:681px){
+  .prr-ci-job-row>.prr-ci-job,.prr-ci-copy-log{grid-area:1/1}
+  .prr-ci-copy-log{max-width:var(--prr-action-width)}
+  .prr-ci-job-row:has(>.prr-ci-copy-log) summary{margin-inline-end:calc(var(--prr-action-width) + 10px);min-height:var(--prr-control-height)}
+ }
+}
 .prr-copy-dialog{box-sizing:border-box;margin:auto;width:min(34rem,92vw);max-height:90vh;overflow:auto;padding:18px;border:1px solid var(--prr-edge);border-radius:4px;background:var(--prr-bg);color:var(--prr-text);font:14px/1.55 system-ui,sans-serif;text-align:start}
 .prr-copy-dialog::backdrop{background:#17161266}
 .prr-copy-dialog>strong{font-size:17px}
@@ -458,7 +479,7 @@ window.__ModuleLoader__.load({
  .prr-work-link[aria-current=page]::before{inset:-7px 0 -10px}
  .prr-inbox-filters,.prr-inbox-order{gap:2px}
  .prr-inbox-refine .prr-button{padding-inline:7px}
- .prr-section-actions:has(.prr-ci-copy-summary)>h2,.prr-ci-job-row>.prr-ci-job{flex-basis:100%}
+ .prr-section-actions:has(.prr-ci-copy-summary)>h2{flex-basis:100%}
  .prr-ci-job-row>.prr-ci-copy-log{width:var(--prr-action-width)}
 }
 @media(max-height:420px){

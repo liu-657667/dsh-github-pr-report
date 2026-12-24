@@ -35,11 +35,13 @@ function fixture(){
   const compare=(row,behind)=>({repo:row.repo,upstream:row.repo.replace('demo/','studio/'),branch:'main',upstreamBranch:'main',ahead:0,behind,checkedAt:at});
   const comparisons=Object.fromEntries([12,0].map((behind,i)=>[rows[i].repo,compare(rows[i],behind)]));
   const ci={repo,number:42,head,headConfirmed:true,missing:[],title:metadata[0][1],checkedAt:at,
-    runs:[{id:871,name:'Calendar · 浏览器回归',status:'failed',url:run}],
+    runs:[{id:871,name:'CI',status:'failed',url:run}],
     checks:[{id:18,name:'Build',status:'passed'},{id:19,name:'Lint',status:'passed'}],statuses:[]};
   const jobs={head,runId:871,checkedAt:at,runStatus:'failed',complete:true,jobs:[
-    {id:39,name:'跨年日历 · Chromium',status:'failed',category:'test',url:run+'/job/39',
-      steps:[{name:'安装依赖',status:'passed'},{name:'跨年日期测试',status:'failed'}]}]};
+    {id:38,name:'build',status:'passed',category:'passed',url:run+'/job/38',
+      steps:[{name:'Checkout',status:'passed'},{name:'Install dependencies',status:'passed'},{name:'Build',status:'passed'}]},
+    {id:39,name:'check-plan',status:'failed',category:'test',url:run+'/job/39',
+      steps:[{name:'Checkout',status:'passed'},{name:'Install dependencies',status:'passed'},{name:'Run tests · 跨年日期测试',status:'failed'}]}]};
   function week(end){
     const days=Array.from({length:14},(_,i)=>new Date(Date.parse(end)+(i-13)*86400000).toISOString().slice(0,10));
     const daily=days.map((date,i)=>({date,commits:[2,4,0,3,2,2,1,4,7,3,6,2,0,3][i],opened:i%3===1?1:0,merged:i%4===0?1:0,releases:i===11?1:0}));

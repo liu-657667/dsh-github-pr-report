@@ -11,9 +11,7 @@ function seed(){
     if(!response.ok||!url.pathname.endsWith('/ci'))throw Error('Unexpected fixture request');
     const data=await response.json();
     if(data.jobs){
-      data.jobs[0].name='check-plan';
-      data.jobs[0].steps[1].name='Run tests · 跨年日期测试';
-      if(window.jobCases)data.jobs=window.jobCases;
+      data.jobs=window.jobCases||data.jobs.filter(j=>j.id===39);
     }else{
       data.runs[0].name='CI';
       data.checks=[
@@ -82,7 +80,7 @@ async function verifyPlan(job,lang,open){
   });
   assert.deepEqual(info,{open,status:failure,category:categoryText(lang,zh?'测试步骤失败':'Test step failed'),
     separate:true,notices:1,url:'https://github.com/demo/ink-calendar/actions/runs/871/job/39',
-    linkVisible:open,steps:[zh?'通过':'Passed',failure]});
+    linkVisible:open,steps:[zh?'通过':'Passed',zh?'通过':'Passed',failure]});
 }
 async function verifyCases(page,workflow){
   const cases=[

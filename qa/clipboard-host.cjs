@@ -101,14 +101,15 @@ async function diagnosis(browser){
   assert.ok(await focus(link));
   assert.deepEqual(await f.evaluate(()=>[sink.text,sink.denials,sink.valid,document.querySelectorAll('textarea[tabindex="-1"]').length]),
     ['https://github.com/demo/ink-calendar/actions/runs/871/job/39',2,true,0]);
-  await f.locator('.prr-ci-job summary').click();
+  const failedJob=f.locator('[data-ci-job="871:39"] .prr-ci-job');
+  await failedJob.locator('summary').click();
   await btn(f,'收件箱').click();await btn(f,'完整报告').click();
   const report=f.locator('.prr-report-tools button').first();
   await f.evaluate(()=>{sink.legacy='throw';});
   await report.click();
   await selected(f,await f.evaluate(()=>demoReport));
   await dismiss(page,f,report);
-  assert.ok(await f.locator('.prr-ci-job').evaluate(n=>n.open));
+  assert.ok(await failedJob.evaluate(n=>n.open));
   assert.equal(await f.evaluate(()=>sink.denials),3);
   assert.equal(await f.evaluate(()=>JSON.stringify(localStorage)),saved);
   assert.deepEqual(await f.evaluate(()=>receipts.map(r=>r.action)),['summary','jobs']);
