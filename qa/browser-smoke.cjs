@@ -1,7 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http');
-const {chromium}=require('playwright');
-const sp=require('@sparticuz/chromium').default;
-const react=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react')),'umd/react.development.js')),dom=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react-dom')),'umd/react-dom.development.js')),client=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../client/client.js'));
+const launch=require('./chromium.cjs');
+const {react,dom,client}=require('./fixture-runtime.cjs');
 const stamp=new Date().toISOString(),head='a'.repeat(40),login='demo',day=new Date(Date.parse(stamp)-86400000).toISOString().slice(0,10);
 const keys=['commits','opened','merged','releases'];const days=Array.from({length:14},(_,i)=>new Date(Date.parse(day)-(13-i)*86400000).toISOString().slice(0,10));
 const weekly={login,checkedAt:stamp,days,daily:days.map(date=>({date,...Object.fromEntries(keys.map(k=>[k,0]))})),totals:Object.fromEntries(keys.map(k=>[k,{current:0,previous:0,complete:true,available:true}])),repositories:[],recent:{merged:[],releases:[]}};
@@ -15,11 +14,16 @@ const html='<!doctype html><html><head><meta charset="utf-8"><style>html,body,#r
 let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api/')){requests.push(q.url);r.writeHead(429,{'content-type':'application/json'});r.end(JSON.stringify({error:'limited',retryAt:Date.now()+60000}));return;}if(q.url==='/react.js')r.end(react);else if(q.url==='/dom.js')r.end(dom);else if(q.url==='/client.js')r.end(client);else{r.setHeader('content-type','text/html; charset=utf-8');r.end(html);}});
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({executablePath:await sp.executablePath(),args:sp.args,headless:true});
+ const browser=await launch();
  try{
  const page=await browser.newPage({viewport:{width:1200,height:850}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('429'))errors.push(m.text())});
  await page.addInitScript(({inbox,unified})=>{if(!localStorage.getItem('fixture')){localStorage.setItem('fixture','yes');localStorage.setItem('dsh-github-pr-report:inbox:v1',JSON.stringify(inbox));localStorage.setItem('dsh-github-pr-report:workbench:v1',JSON.stringify(unified));}},{inbox,unified});
- await page.goto('http://127.0.0.1:'+server.address().port);
+ const origin='http://127.0.0.1:'+server.address().port;
+ await page.route('**/*',route=>{
+   if(new URL(route.request().url()).origin===origin)return route.continue();
+   errors.push('External request blocked');return route.abort();
+ });
+ await page.goto(origin);
  const button=(name)=>page.getByRole('button',{name,exact:true});
  await page.getByText('100 条 PR 有未读变化').waitFor();
  const measure=selector=>page.locator(selector).evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {text:n.textContent,width:r.width,height:r.height,top:r.top}}));
@@ -44,7 +48,7 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
  await button('EN').click();
  for(const width of [390,768,1200])await inspectButtons('en',width);
  await button('中').click();
- await page.screenshot({path:process.env.SILKLETTER_QA_BUTTONS||'/tmp/silkletter-buttons.png'});
+ await page.screenshot({animations:'disabled',path:process.env.SILKLETTER_QA_BUTTONS||'/tmp/silkletter-buttons.png'});
  await button('切换账号').click();const edit=await measure('.prr-form button:visible');same(edit,'height','edit controls');
  await page.getByRole('textbox',{name:'GitHub 用户名'}).fill('another');
  assert.equal(await page.locator('.prr-inbox-item').count(),0);
@@ -81,7 +85,7 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
  await page.reload();await page.getByText('100 条 PR 有未读变化').waitFor();assert.equal(await button('刷新').isDisabled(),true);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dsh-github-pr-report:inbox:v1')).accounts['@demo'].report),inbox.accounts['@demo'].report);
  await button('周报').click();assert.equal(await page.locator('[data-kind=date] > button').getAttribute('data-value'),day);assert.equal(requests.length,1);
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(200);const dims=await page.evaluate(()=>({viewport:innerWidth,body:document.body.scrollWidth,paper:document.querySelector('.prr-workbench').scrollWidth}));assert.ok(dims.body<=dims.viewport+1,JSON.stringify(dims));assert.ok(dims.paper<=dims.viewport+1,JSON.stringify(dims));
- await page.screenshot({path:process.env.SILKLETTER_QA_NARROW||'/tmp/silkletter-narrow.png'});await page.setViewportSize({width:1200,height:850});await button('收件箱').click();await button('展开').click();await page.screenshot({path:process.env.SILKLETTER_QA_DESKTOP||'/tmp/silkletter-desktop.png'});
+ await page.screenshot({animations:'disabled',path:process.env.SILKLETTER_QA_NARROW||'/tmp/silkletter-narrow.png'});await page.setViewportSize({width:1200,height:850});await button('收件箱').click();await button('展开').click();await page.screenshot({animations:'disabled',path:process.env.SILKLETTER_QA_DESKTOP||'/tmp/silkletter-desktop.png'});
  await page.getByRole('button',{name:'标为已读 demo/project#100',exact:true}).click();
  await page.getByText('99 条 PR 有未读变化').waitFor();assert.equal(await page.locator('.prr-inbox-item').count(),12);
  await page.reload();await page.getByText('99 条 PR 有未读变化').waitFor();assert.equal(requests.length,1);

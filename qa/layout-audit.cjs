@@ -1,7 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http');
-const {chromium}=require('playwright');
-const sp=require('@sparticuz/chromium').default;
-const react=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react')),'umd/react.development.js')),dom=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react-dom')),'umd/react-dom.development.js')),client=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../client/client.js'));
+const launch=require('./chromium.cjs');
+const {react,dom,client}=require('./fixture-runtime.cjs');
 const stamp=new Date().toISOString(),head='a'.repeat(40),login='demo',day=new Date(Date.parse(stamp)-86400000).toISOString().slice(0,10);
 const keys=['commits','opened','merged','releases'];const days=Array.from({length:14},(_,i)=>new Date(Date.parse(day)-(13-i)*86400000).toISOString().slice(0,10));
 const weekly={login,checkedAt:stamp,days,daily:days.map((date,i)=>({date,...Object.fromEntries(keys.map((k,j)=>[k,(i+j)%7===0?0:(i+1)*(j+1)]))})),totals:Object.fromEntries(keys.map(k=>[k,{current:0,previous:0,complete:true,available:true}])),repositories:[],recent:{merged:[],releases:[]}};
@@ -18,11 +17,16 @@ const html='<!doctype html><html><head><meta charset="utf-8"><style>html,body,#r
 let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api/')){requests.push(q.url);r.writeHead(429,{'content-type':'application/json'});r.end(JSON.stringify({error:'limited',retryAt:Date.now()+60000}));return;}if(q.url==='/react.js')r.end(react);else if(q.url==='/dom.js')r.end(dom);else if(q.url==='/client.js')r.end(client);else{r.setHeader('content-type','text/html; charset=utf-8');r.end(html);}});
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({executablePath:await sp.executablePath(),args:sp.args,headless:true});
+ const browser=await launch();
  try{
  const page=await browser.newPage({viewport:{width:1200,height:850}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('429'))errors.push(m.text())});
  await page.addInitScript(({inbox,unified})=>{if(!localStorage.getItem('fixture')){localStorage.setItem('fixture','yes');localStorage.setItem('dsh-github-pr-report:inbox:v1',JSON.stringify(inbox));localStorage.setItem('dsh-github-pr-report:workbench:v1',JSON.stringify(unified));}},{inbox,unified});
- await page.goto('http://127.0.0.1:'+server.address().port);
+ const origin='http://127.0.0.1:'+server.address().port;
+ await page.route('**/*',route=>{
+   if(new URL(route.request().url()).origin===origin)return route.continue();
+   errors.push('External request blocked');return route.abort();
+ });
+ await page.goto(origin);
  const button=(name)=>page.getByRole('button',{name,exact:true});
  await page.getByText('100 条 PR 有未读变化').waitFor();
 
@@ -71,8 +75,25 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
 
  const nav=page.locator('.prr-work-links .prr-work-link');
  await page.getByText('100 条 PR 有未读变化').waitFor();
+ const layouts=[],popovers=[];
+ async function recordPopup(kind,lang,width){
+   const value=await page.locator('.prr-picker-menu').evaluate(n=>{
+     const rect=n.getBoundingClientRect(),frame=n.closest('.prr-frame').getBoundingClientRect();
+     const covered=[.15,.5,.85].some(k=>!n.contains(document.elementFromPoint(rect.left+rect.width*k,rect.top+rect.height*.5)));
+     return {width:rect.width,height:rect.height,left:rect.left,top:rect.top,roomAbove:rect.top-frame.top,roomBelow:frame.bottom-rect.bottom,
+       covered,horizontalOverflow:n.scrollWidth-n.clientWidth,background:getComputedStyle(n).backgroundColor};
+   });
+   assert.ok(value.horizontalOverflow<=1&&!value.covered&&value.background.startsWith('rgb('),JSON.stringify({kind,lang,width,value}));
+   popovers.push({kind,lang,width,popup:value});
+ }
  const mod=['inbox','repos','ci','weekly'];
- function near(a,b,label,tolerance=1.1){assert.ok(Math.abs(a-b)<=tolerance,label+' '+a+' vs '+b);}
+ // Retain the largest observed deviation for each assertion in each layout.
+ let alignment;
+ function near(a,b,label,tolerance=1.1){
+   const error=Math.abs(a-b);
+   alignment[label]=Math.max(error,alignment[label]||0);
+   assert.ok(error<=tolerance,label+' '+a+' vs '+b);
+ }
  const boxes=selector=>page.locator(selector+':visible').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {text:n.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,cy:r.top+r.height/2}}));
  const group=async(selector,prop,label)=>{const r=await boxes(selector);assert.ok(r.length>=2,label+' missing');r.forEach(v=>near(v[prop],r[0][prop],label));return r};
  for(const lang of ['zh','en']){
@@ -81,6 +102,7 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
    await page.setViewportSize({width,height:850});
    let titleX, rightX;
    for(let i=0;i<4;i++){
+    alignment={};
     await nav.nth(i).click();await page.locator('.prr-frame').evaluate(el=>el.scrollTop=0);
     const headline=(await boxes('.prr-frame h1'))[0];
     const header=(await boxes('.prr-compact-head'))[0]; const left=header.left,right=header.right;
@@ -102,10 +124,20 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
       if(i===2)assert.equal(mixed.filter(n=>n.label==='CI 诊断').length,2,'CI nav and headline');
       for(const n of mixed){assert.ok(Math.abs(n.px-n.expected)<=.08,'optical offset '+JSON.stringify(n));}
     }
-assert.ok(headline,mod[i]+' headline');
+    assert.ok(headline,mod[i]+' headline');
     if(titleX===undefined)titleX=headline.left;else near(titleX,headline.left,lang+' '+width+' page rail');
     const dims=await page.evaluate(()=>{const f=document.querySelector('.prr-frame'),p=document.querySelector('.prr-workbench');return {viewport:innerWidth,body:document.body.scrollWidth,paper:p.scrollWidth,frame:f.scrollWidth,client:f.clientWidth}});
     assert.ok(dims.body<=dims.viewport+1&&dims.paper<=dims.viewport+1&&dims.frame<=dims.client+1.1,lang+' '+width+' '+mod[i]+' overflow '+JSON.stringify(dims));
+    const type=await page.evaluate(()=>Object.fromEntries(['.prr-compact-head h1','.prr-compact-head .prr-byline','.prr-compact-head .prr-button','.prr-unified .prr-section-head button','.prr-focus dt','.prr-focus dd','.prr-freshness dd','.prr-picker-trigger','.prr-chip'].flatMap(sel=>{
+      const n=Array.from(document.querySelectorAll(sel)).find(e=>e.getClientRects().length);
+      if(!n)return [];
+      const cs=getComputedStyle(n);return [[sel,{font:cs.fontSize,lineHeight:cs.lineHeight,weight:cs.fontWeight,height:n.getBoundingClientRect().height}]];
+    })));
+    for(const [selector,style] of Object.entries(type)){
+      if(selector==='.prr-compact-head h1')near(parseFloat(style.font),Math.max(27,Math.min(41,width*.04)),'heading font',.05);
+      else assert.equal(style.font,'12px',selector+' typography');
+    }
+    layouts.push({lang,width,module:mod[i],left,right,dims,type,mixed,alignment});
     if(i===0){
       const account=await group('.prr-account button','height','account height');await group('.prr-account button','width','account width');await group('.prr-account button','top','account top');near(account[0].height,36,'account height token');
       near((await boxes('.prr-inbox-search input'))[0].left,headline.left,'inbox search left');
@@ -152,7 +184,7 @@ assert.ok(headline,mod[i]+' headline');
       near((await boxes('.prr-fork-count'))[0].right,right,'fork count right rail');
       const repoPg=await boxes('.prr-pagination >button');near(repoPg.at(-1).right,right,'repository pagination right rail');
       near((await boxes('.prr-pagination >.prr-page-size'))[0].left,left,'repository pagination left rail');
-      const sizePick=page.locator('[data-kind=page-size] > button');await sizePick.click();const sizePop=page.locator('.prr-picker-menu');await sizePop.waitFor();
+      const sizePick=page.locator('[data-kind=page-size] > button');await sizePick.click();const sizePop=page.locator('.prr-picker-menu');await sizePop.waitFor();await recordPopup('page-size',lang,width);
       const sr=await sizePop.boundingBox(),sf=await page.locator('.prr-frame').boundingBox();assert.ok(sr.x>=0&&sr.x+sr.width<=width+1&&sr.y>=sf.y-1&&sr.y+sr.height<=sf.y+sf.height+1,'page size popover within frame '+JSON.stringify(sr));assert.equal(await sizePop.locator('.prr-choice-row').count(),3);
       await page.keyboard.press('Escape');await page.locator('.prr-frame').evaluate(el=>el.scrollTop=0);
 
@@ -162,7 +194,7 @@ assert.ok(headline,mod[i]+' headline');
       near(sel.left,left,'CI select left rail');near(inp.height,36,'CI field height');near(sel.height,36,'CI select height');
       if(inp.left>sel.left+1){near(inp.bottom,action.bottom,'CI form bottom');near(sel.bottom,inp.bottom,'CI select and input aligned');assert.ok(sel.width<=288.1,'CI select compact');}
       else{near(inp.left,sel.left,'CI stacked input edge');near(inp.width,sel.width,'CI stacked width');assert.ok(inp.top>sel.bottom,'CI stacked order');}
-      const ciPick=page.locator('[data-kind=ci-pr] > button');await ciPick.click();const ciPop=page.locator('.prr-picker-menu');await ciPop.waitFor();assert.equal(await ciPop.locator('[aria-pressed=true]').count(),1);
+      const ciPick=page.locator('[data-kind=ci-pr] > button');await ciPick.click();const ciPop=page.locator('.prr-picker-menu');await ciPop.waitFor();await recordPopup('ci-pr',lang,width);assert.equal(await ciPop.locator('[aria-pressed=true]').count(),1);
       const cr=await ciPop.boundingBox(),cf=await page.locator('.prr-frame').boundingBox();assert.ok(cr.x>=0&&cr.x+cr.width<=width+1&&cr.y>=cf.y-1&&cr.y+cr.height<=cf.y+cf.height+1,'CI picker overflow '+JSON.stringify(cr));if(lang==='zh'&&(width===1200||width===390))await page.screenshot({path:out+'/ci-picker-'+width+'.png',animations:'disabled'});
       await page.keyboard.press('Escape');assert.equal(await ciPop.count(),0);
       const badges=await group('.prr-ci-record-head > .prr-chip','left','CI status column');
@@ -182,7 +214,7 @@ assert.ok(headline,mod[i]+' headline');
       await group('.prr-week-controls .prr-picker-trigger','top','weekly date align');
       near(date[0].left,left,'week date left rail');near(date[1].right,right,'week history right rail');assert.ok(date[0].width<=220.1,'date field compact');
       for(const kind of ['date','history']){
-        const trigger=page.locator('[data-kind='+kind+'] > button');await trigger.click();const pop=page.locator('.prr-picker-menu');await pop.waitFor();
+        const trigger=page.locator('[data-kind='+kind+'] > button');await trigger.click();const pop=page.locator('.prr-picker-menu');await pop.waitFor();await recordPopup(kind,lang,width);
         const rect=await pop.boundingBox(),wf=await page.locator('.prr-frame').boundingBox();assert.ok(rect.x>=0&&rect.x+rect.width<=width+1&&rect.width<=288.1&&rect.y>=wf.y-1&&rect.y+rect.height<=wf.y+wf.height+1,'popup compact/overflow '+kind+' '+JSON.stringify(rect));
         assert.equal(await pop.locator('[aria-pressed=true]').count(),1);assert.equal(await pop.locator(kind==='date'?'.prr-calendar-day':'.prr-history-row').count(),kind==='date'?16:1);
         const overflow=await pop.evaluate(el=>el.scrollWidth>el.clientWidth+1);assert.equal(overflow,false,'picker horizontal overflow '+kind);
@@ -192,7 +224,7 @@ assert.ok(headline,mod[i]+' headline');
 
       near((await boxes('.prr-section-actions >button'))[0].right,right,'week generate right rail');
       near((await boxes('.prr-trend-head .prr-picker-trigger'))[0].right,right,'week trend right rail');
-      const metricPick=page.locator('[data-kind=metric] > button');await metricPick.click();const metricPop=page.locator('.prr-picker-menu');await metricPop.waitFor();
+      const metricPick=page.locator('[data-kind=metric] > button');await metricPick.click();const metricPop=page.locator('.prr-picker-menu');await metricPop.waitFor();await recordPopup('metric',lang,width);
       const mr=await metricPop.boundingBox(),mf=await page.locator('.prr-frame').boundingBox();assert.ok(mr.x>=0&&mr.x+mr.width<=width+1&&mr.y>=mf.y-1&&mr.y+mr.height<=mf.y+mf.height+1,'trend popover within frame '+JSON.stringify(mr));assert.equal(await metricPop.locator('.prr-choice-row').count(),4);
       await page.keyboard.press('Escape');await page.locator('.prr-frame').evaluate(el=>el.scrollTop=0);
       await group('.prr-week-barline >span','right','week chart numbers right');
@@ -206,6 +238,8 @@ assert.ok(headline,mod[i]+' headline');
    }
   }
  }
- assert.equal(requests.length,0);assert.deepEqual(errors,[]);console.log('PASS: 40 layout states, no horizontal overflow or unexpected requests/errors');
+ assert.equal(layouts.length,40);assert.equal(popovers.length,50);
+ fs.writeFileSync(out+'/measurements.json',JSON.stringify({layouts,popovers},null,2)+'\n');
+ assert.equal(requests.length,0);assert.deepEqual(errors,[]);console.log('PASS: 40 layout states, 50 opaque unobstructed picker states, no horizontal overflow or unexpected requests/errors');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exit(1)});

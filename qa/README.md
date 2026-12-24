@@ -1,7 +1,41 @@
-# Browser regression fixture (optional; Linux)
-This fixture runs the shipped client with real React and Chromium, a local HTTP server and synthetic data. It makes no real GitHub requests or writes. The normal test suite has no dependencies: `npm test`.
-For optional browser verification, install React 18.3.1, React DOM 18.3.1, Playwright and @sparticuz/chromium in a separate temporary directory, then make that directory's node_modules available with NODE_PATH (Node 22+). Run `node qa/browser-smoke.cjs`. The fixture writes screenshots to /tmp (or SILKLETTER_QA_DESKTOP / SILKLETTER_QA_NARROW).
+# Isolated regression tests
 
-For the four-module geometric layout test run `node qa/layout-audit.cjs`. The test measures 40 combinations, writes screenshots to /tmp/silkletter-layout (or SILKLETTER_QA_LAYOUT_DIR), and requires no live network calls.
+Use Node 22+ in the repository. No DSH installation, login, working GitHub CLI, live account or token is needed. The source checkout and a packed client use the same entry.
 
-Set `SILKLETTER_LAYOUT_ONLY_EMPTY=1` to check the saved zero-unread attention view with mixed current/unverified timestamps and symmetric card inset.
+```sh
+npm test
+npm run test:package
+```
+
+The packaging check creates a temporary tarball, compares every packaged file to its source, checks embedded art, imports the server plugin, and exercises registration of the command, five routes and three client slots. Set `SILKLETTER_PACKAGE_DIR` to keep a review copy. This tests a simulated ModuleLoader contract, not a live DSH host.
+
+## Browser setup
+
+Use an existing compatible runtime or prepare one in a disposable directory, outside the package. On Linux ensure Chinese fonts are installed. The workflow uses React 18 UMD. For React 19, also provide esbuild to bundle the React fixture in memory. The plugin client itself is read unchanged.
+
+```sh
+fixture=$(mktemp -d)
+npm install --prefix "$fixture" --ignore-scripts --no-audit --no-fund react@18.3.1 react-dom@18.3.1 playwright@1.57.0
+"$fixture/node_modules/.bin/playwright" install chromium
+export NODE_PATH="$fixture/node_modules"
+export SILKLETTER_QA_LAYOUT_DIR="$(mktemp -d)"
+npm run test:browser
+```
+
+To reuse a Chromium binary, set `SILKLETTER_CHROMIUM` to its path. Linux installations with @sparticuz/chromium can select it with `SILKLETTER_SPARTICUZ=1`. To test an extracted package, use `node qa/run.cjs /path/to/package/client/client.js`.
+
+## Evidence and boundaries
+
+Each script launches a separate Chromium process. Only synthetic data and isolated browser storage are used. The local servers bind to loopback. The browser blocks off-origin requests. No profile from a running application is used. The test runner prints the output directory and returns failure if any fixture fails.
+
+| Script | Coverage |
+| --- | --- |
+| browser-smoke.cjs | 100 unread rows, account edit/cancel, paging, raw Markdown, cross-module jumps, both export languages, cooldown, reopening |
+| picker-ci.cjs | 15 trigger clicks, keyboard, outside click, 16 dates across New Year, saved reports, unavailable CI jobs, simulated cooldown |
+| ci-copy.cjs | Stale or unconfirmed head, partial sources, failure location across pages, job link and bilingual Markdown text via isolated clipboard, denied copy |
+| review-flow.cjs | First run, sidebar and overlay slots, local filters, shortcuts and guards, fork failures, 6/12/24, saved UTC dates, storage quota, contrast samples and reduced motion |
+| layout-audit.cjs | 40 bilingual layouts, 50 open picker states, machine-readable measurements, plus the separate zero-unread, timestamps and inline CI test |
+
+The output includes screenshots, `measurements.json` and `Silkletter-preview.html`. Open the HTML locally for a synthetic walkthrough. It uses memory-only data, blocks external navigation and provides a sample PR at `demo/ink-calendar#42`. Its buttons use simulated responses. Clipboard and downloaded Markdown require explicit actions. Run `node qa/preview.cjs` with the output directory set to recreate the preview alone.
+
+[Review decisions](muse-review.md) · [Local verification](verification-review.md) · [Historical RC8 baseline](verification-rc8.md)

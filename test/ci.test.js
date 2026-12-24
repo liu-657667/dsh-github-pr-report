@@ -88,6 +88,58 @@ test('later page failure retains first page and marks incomplete',async()=>{
  const {options}=fixtures({[base+'/commits/'+head+'/check-runs']:u=>Number(u.searchParams.get('page'))===1?{total_count:150,check_runs:Array.from({length:100},(_,i)=>({id:i+1,head_sha:head,name:'Check '+i,status:'completed',conclusion:'success'}))}:new Response('',{status:502})});
  const r=await inspectCI(input,options);assert.equal(r.checks.length,100);assert.deepEqual(r.missing,['checks']);
 });
+
+test('CI uses public PRs on both reads, including job lookups',async()=>{
+ for(const action of ['summary','jobs']){
+  let reads=0;
+  const priv={...pr,base:{repo:{private:true}}};
+  const {options}=fixtures({[base+'/pulls/9']:()=>++reads===1?pr:priv});
+  await assert.rejects(inspectCI({...input,action,head,runId:4},options),/Public PR/);
+  assert.equal(reads,2);
+ }
+ for(const invalid of [{sha:[head]},{sha:head,repo:{private:true}}]){
+  const {options,calls}=fixtures({[base+'/pulls/9']:{...pr,head:invalid}});
+  await assert.rejects(inspectCI(input,options),/Public PR/);
+  assert.equal(calls.length,1);
+ }
+});
+
+test('explicitly different commit statuses are dropped and unknown conclusions stay unknown',async()=>{
+ const {options}=fixtures({[base+'/commits/'+head+'/statuses']:[
+  {id:1,context:'Build',sha:old,state:'failure'},
+  {id:2,context:'Deploy',sha:head,state:'constructor'}
+ ]});
+ const summary=await inspectCI(input,options);
+ assert.deepEqual(summary.statuses,[{id:2,name:'Deploy',status:'unknown'}]);
+ assert.deepEqual(summary.missing,['statuses']);
+ for(const status of ['toString','__proto__',['success']])assert.equal(classify('completed',status),'unknown');
+});
+
+test('rate limit during the summary cannot confirm the head or trigger another request',async()=>{
+ const {options,calls}=fixtures({[base+'/commits/'+head+'/statuses']:new Response('',{status:429,headers:{'retry-after':'60'}})});
+ const summary=await inspectCI(input,options);
+ assert.equal(summary.headConfirmed,false);
+ assert.deepEqual(summary.missing,['statuses','head']);
+ assert.equal(summary.retryAt,160000);
+ assert.equal(calls.length,4);
+ await assert.rejects(inspectCI(input,options),/GitHub API/);
+ assert.equal(calls.length,4);
+});
+
+test('jobs are bound to the requested run and head, links are constructed locally',async()=>{
+ const current={id:19,run_id:4,head_sha:head,name:'Test',status:'completed',conclusion:'failure',
+  html_url:'https://example.invalid',steps:[null,{status:'completed',conclusion:'failure',name:'Build'}]};
+ const {options,calls}=fixtures({[base+'/actions/runs/4/jobs']:{total_count:3,jobs:[current,
+  {...current,id:20,head_sha:old},{...current,id:21,run_id:9}]}});
+ const result=await inspectCI({...input,action:'jobs',runId:4,head},options);
+ assert.equal(result.complete,false);
+ assert.equal(result.jobs.length,1);
+ assert.equal(result.jobs[0].steps[0].status,'unknown');
+ assert.equal(result.jobs[0].url,'https://github.com/demo/project/actions/runs/4/job/19');
+ assert.equal(result.jobs[0].category,'build');
+ assert.equal(calls.length,4);
+ assert.equal(calls.some(path=>path.includes('/logs')),false);
+});
 test('duplicate IDs across pages are not counted twice',async()=>{
  const {options}=fixtures({[base+'/commits/'+head+'/check-runs']:u=>({total_count:101,check_runs:Array.from({length:Number(u.searchParams.get('page'))===1?100:1},(_,i)=>({id:i+1,head_sha:head,name:'Check '+i,status:'completed',conclusion:'success'}))})});
  const r=await inspectCI(input,options);assert.equal(r.checks.length,100);assert.deepEqual(r.missing,['checks']);

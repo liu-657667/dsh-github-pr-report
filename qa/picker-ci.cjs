@@ -1,7 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http');
-const {chromium}=require('playwright');
-const sp=require('@sparticuz/chromium').default;
-const react=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react')),'umd/react.development.js')),dom=fs.readFileSync(require('node:path').join(require('node:path').dirname(require.resolve('react-dom')),'umd/react-dom.development.js')),client=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../client/client.js'));
+const launch=require('./chromium.cjs');
+const {react,dom,client}=require('./fixture-runtime.cjs');
 const stamp="2026-01-05T12:00:00.000Z",head='a'.repeat(40),login='demo',day=new Date(Date.parse(stamp)-86400000).toISOString().slice(0,10);
 const keys=['commits','opened','merged','releases'];const days=Array.from({length:14},(_,i)=>new Date(Date.parse(day)-(13-i)*86400000).toISOString().slice(0,10));
 const weekly={login,checkedAt:stamp,days,daily:days.map(date=>({date,...Object.fromEntries(keys.map(k=>[k,0]))})),totals:Object.fromEntries(keys.map(k=>[k,{current:0,previous:0,complete:true,available:true}])),repositories:[],recent:{merged:[],releases:[]}};
@@ -28,13 +27,18 @@ const server=http.createServer(async(q,r)=>{
  if(q.url==='/react.js')r.end(react);else if(q.url==='/dom.js')r.end(dom);else if(q.url==='/client.js')r.end(client);else{r.setHeader('content-type','text/html; charset=utf-8');r.end(html);}
 });
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:await sp.executablePath(),args:sp.args,headless:true});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await launch();
  try{
   const page=await browser.newPage({viewport:{width:1200,height:850}}),errors=[];
   await page.clock.setFixedTime(new Date(stamp));
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('429'))errors.push(m.text())});
   await page.addInitScript(({inbox,unified})=>{localStorage.setItem('dsh-github-pr-report:inbox:v1',JSON.stringify(inbox));localStorage.setItem('dsh-github-pr-report:workbench:v1',JSON.stringify(unified));},{inbox,unified});
-  await page.goto('http://127.0.0.1:'+server.address().port);page.setDefaultTimeout(12000);
+  const origin='http://127.0.0.1:'+server.address().port;
+ await page.route('**/*',route=>{
+   if(new URL(route.request().url()).origin===origin)return route.continue();
+   errors.push('External request blocked');return route.abort();
+ });
+ await page.goto(origin);page.setDefaultTimeout(12000);
   const btn=name=>page.getByRole('button',{name,exact:true}),date=page.locator('[data-kind=date] > button'),history=page.locator('[data-kind=history] > button'),menu=page.locator('.prr-picker-menu');
   async function wholeField(trigger,kind){
    for(const pos of ['text','middle','chevron']){
@@ -42,14 +46,14 @@ const server=http.createServer(async(q,r)=>{
       await trigger.click({position:{x,y:box.height/2}});assert.equal(await trigger.getAttribute('aria-expanded'),'true');assert.equal(await page.locator('[data-kind='+kind+'] .prr-picker-menu').count(),1);await page.keyboard.press('Escape');assert.equal(await menu.count(),0);
    }
   }
-  await btn('周报').click();await wholeField(date,'date');await wholeField(history,'history');await date.click();await page.screenshot({path:'/tmp/rc8-calendar-crossyear.png',animations:'disabled'});
+  await btn('周报').click();await wholeField(date,'date');await wholeField(history,'history');await date.click();await page.screenshot({path:(process.env.SILKLETTER_QA_LAYOUT_DIR||'/tmp')+'/rc8-calendar-crossyear.png',animations:'disabled'});
   assert.equal(await menu.locator('.prr-calendar-month').count(),2);
   const valid=await menu.locator('.prr-calendar-day').evaluateAll(nodes=>nodes.map(n=>n.dataset.date));
   assert.equal(valid.length,16);assert.equal(valid[0],'2025-12-21');assert.equal(valid.at(-1),'2026-01-05');
   assert.equal(await menu.locator('button[aria-current=date]').count(),1);
   assert.equal(await menu.locator('[aria-pressed=true]').count(),1);
   await menu.locator('[data-date="2025-12-21"]').click();assert.equal(await date.getAttribute('data-value'),'2025-12-21');assert.equal(await menu.count(),0);
-  await history.click();await page.screenshot({path:'/tmp/rc8-history.png',animations:'disabled'});assert.equal(await menu.locator('.prr-history-row').count(),2);
+  await history.click();await page.screenshot({path:(process.env.SILKLETTER_QA_LAYOUT_DIR||'/tmp')+'/rc8-history.png',animations:'disabled'});assert.equal(await menu.locator('.prr-history-row').count(),2);
   await menu.locator('[data-date="2026-01-02"]').click();assert.equal(await date.getAttribute('data-value'),'2026-01-02');assert.equal(await history.getAttribute('data-value'),'2026-01-02');
   await history.click();await menu.locator('[data-date="2026-01-04"]').click();assert.equal(await date.getAttribute('data-value'),'2026-01-04');
   await date.click();await history.click();assert.equal(await menu.count(),1);assert.equal(await menu.locator('.prr-history-row').count(),2);

@@ -3,7 +3,23 @@
   "version": "1.0.0-rc.8",
   "private": true,
   "type": "module",
-  "description": "Silkletter \u00b7 Read-only GitHub developer workbench for DeepSeek Harness.",
+  "description": "Silkletter · Read-only GitHub developer workbench for DeepSeek Harness.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liu-657667/dsh-github-pr-report.git"
+  },
+  "homepage": "https://liu-657667.github.io/dsh-github-pr-report/",
+  "bugs": {
+    "url": "https://github.com/liu-657667/dsh-github-pr-report/issues"
+  },
+  "keywords": [
+    "dsh",
+    "github",
+    "pull-request",
+    "github-actions",
+    "silkletter"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/client.js"
@@ -31,13 +47,17 @@
     "docs/silkletter-v100-rc7-ci-guidance.png",
     "docs/silkletter-v100-rc8-compact-calendar.png",
     "docs/silkletter-v100-rc8-compact-history.png",
-    "docs/silkletter-v100-rc8-ci-picker.png"
+    "docs/silkletter-v100-rc8-ci-picker.png",
+    "docs/silkletter-review-inbox.png",
+    "docs/silkletter-review-ci.png"
   ],
   "bin": {
     "dsh-github-pr-report": "./lib/cli.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:browser": "node qa/run.cjs",
+    "test:package": "node qa/check-package.cjs"
   },
   "engines": {
     "node": ">=22"

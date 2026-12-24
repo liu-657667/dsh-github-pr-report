@@ -9,11 +9,11 @@ const fixture = ({items=[row(1)], state='open', mergeable=true, run='action_requ
   assert.match(path, /^\//);
   if(errors.some(s=>path.includes(s))) throw Error('HTTP 403');
   if(path.startsWith('/search/issues')) return {total_count:items.length,items};
-  if(path.includes('/actions/runs?')) return {total_count:1, workflow_runs:[{ id:123, name:'CI', head_sha:head, status:'completed', conclusion:run }]};
-  if(path.includes('/jobs?')) return {total_count:jobs.length,jobs};
+  if(path.includes('/actions/runs?')) return {total_count:1, workflow_runs:[{ id:123, name:'CI', event:'pull_request', head_sha:head, status:'completed', conclusion:run }]};
+  if(path.includes('/jobs?')) return {total_count:jobs.length,jobs:jobs.map((job,i)=>({id:i+1,run_id:123,head_sha:head,status:'completed',...job}))};
   if(path.includes('/comments?')) return comments;
   if(path.includes('/reviews?')) return reviews;
-  if(path.endsWith('/pulls/1')) return {head:{sha:head},state,mergeable,mergeable_state:mergeable?'blocked':'dirty',draft:false};
+  if(path.endsWith('/pulls/1')) return {base:{repo:{private:false}},head:{sha:head},state,mergeable,mergeable_state:mergeable?'blocked':'dirty',draft:false};
   throw Error('Unexpected request: '+path);
 };
 const bot = (h, name='clawsweeper[bot]') => ({id:3, user:{login:name},body:'**Reviewed head:** '+String.fromCharCode(96)+h+String.fromCharCode(96),updated_at:'2026-12-09T02:00:00Z'});
