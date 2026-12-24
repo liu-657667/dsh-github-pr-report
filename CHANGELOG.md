@@ -2,23 +2,30 @@
 
 ## Unreleased
 
-v1.0.0 候选基于 `1.0.0-rc.8`（`32c5ccf`）。当前正式版为 [v0.4.0](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0)。以下内容为开发范围，尚未发布。
+暂无待发布变更。 No pending changes.
 
-The v1.0.0 candidate builds on `1.0.0-rc.8` (`32c5ccf`). The current stable release is v0.4.0. The following work is under review.
+## [v1.0.0](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v1.0.0) · 2026-12-24
+
+[最新正式版 · Latest release](https://github.com/liu-657667/dsh-github-pr-report/releases/latest) · [与 v0.4.0 比较 · Compare with v0.4.0](https://github.com/liu-657667/dsh-github-pr-report/compare/v0.4.0...v1.0.0)
+
+四个模块均支持中英文界面。CI 诊断和开发周报由预留入口变为可用功能。公开数据只在用户操作后读取，保留跨模块冷却、历史快照和未核实状态。
+
+All four modules support Simplified Chinese and English. CI diagnostics and weekly reports are now available. Public queries require a user action. Shared cooldowns, saved observations and unknown states are preserved.
 
 | 模块 | 本轮范围 | Scope |
 | --- | --- | --- |
 | 收件箱 · Inbox | 按 CI 失败、评审请求、冲突和待办筛选，按最近更新或 CI 严重度排序 | Filter by failed CI, requested reviews, conflicts and action items. Sort by update time or CI severity. |
 | 仓库 · Repositories | 分开筛选落后与未核实的 Fork，保留每页 6、12、24 条 | Distinguish behind forks from unverified forks. Keep 6, 12 and 24 rows per page. |
-| CI | 按当前提交定位失败，复制带核验时间的 Markdown 摘要和 GitHub 任务链接 | Locate failures at the observed head. Copy timestamped Markdown and GitHub job links. |
+| CI | 按当前提交定位失败，区分任务状态与基于步骤名的分类，多任务同时展开时步骤对齐 | Locate failures at the observed head. Job statuses and inferred categories appear separately. Expanded jobs share the same step alignment. |
 | 周报 · Weekly | 保留历史选择，区分完整 UTC 自然周与自选截止日的滚动七天 | Preserve prior choices and distinguish a full UTC calendar week from a rolling seven-day period. |
 | 工作台 · Workbench | 明确空状态和手动核验，完善键盘操作、状态文字、有限动效和缓存兼容性 | Clarify empty states and explicit checks. Improve keyboard controls, status labels, motion and cache compatibility. |
+| 复制 · Clipboard | 复制带核验时间的 Markdown 诊断摘要和 GitHub 任务链接。宿主阻止自动复制时可手动选择文本 | Copy timestamped Markdown diagnostics and GitHub job links. Copy manually if the host blocks automatic copying. |
 
-### 候选基线 · Candidate history
+### 验收与开发历程 · Verification and milestones
 
-以下是开发里程碑。对应记录描述各自构建，当前改动需另行验证。
+正式版沿用在 macOS DSH 实机通过验收的 [`d6b8831`](https://github.com/liu-657667/dsh-github-pr-report/commit/d6b88319fd9042f2c0b638be8c6f9c31074d3db3) 的运行代码。验收覆盖多任务展开、语言切换、日志链接复制与粘贴以及历史记录保留。下列记录描述各自的开发构建。
 
-These development milestones are untagged. Each linked verification record covers its own build only.
+The release uses the same runtime as `d6b8831`, verified in DSH on macOS. Checks covered simultaneous job expansion, language switching, copying and pasting a job link, and retention of historical data. The records below describe their respective development builds.
 
 | 构建 · Build | 主要变化 | Highlights |
 | --- | --- | --- |
@@ -40,7 +47,7 @@ These development milestones are untagged. Each linked verification record cover
 
 | 标签 · Tag | 日期 · Date | 主要变化 | Highlights |
 | --- | --- | --- | --- |
-| v0.4.0 | 2026-12-23 | 四页工作台、只读仓库核验、分页与本地搜索。CI 和周报为预留入口 | Four-page workbench, read-only repository checks, paging and cached search. CI and weekly views were placeholders. |
+| [v0.4.0](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0) | 2026-12-23 | 四页工作台、只读仓库核验、分页与本地搜索。CI 和周报为预留入口 | Four-page workbench, read-only repository checks, paging and cached search. CI and weekly views were placeholders. |
 | v0.3.4 | 2026-12-21 | 部分失败保留历史值，分项核验时间和限流冷却 | Retained observations on partial failure, field-level timestamps and rate-limit cooldown |
 | v0.3.3 | 2026-12-17 | 尺素水墨界面 | Ink-on-paper dashboard |
 | v0.3.2 | 2026-12-15 | 修复刷新提示叠加 | Fixed overlapping refresh notices |

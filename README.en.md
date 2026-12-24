@@ -4,18 +4,21 @@
 
 Silkletter is a read-only GitHub assistant for DeepSeek Harness (DSH). Find PRs authored by a GitHub user across public repositories, inspect forks and CI, and export weekly reports. Public queries need no GitHub token. The plugin does not access private GitHub repositories, invoke models or write to GitHub.
 
-**Release status**　[v0.4.0 is the stable release](https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0). This development branch contains the unreleased v1.0.0 candidate built on the desktop-accepted `1.0.0-rc.8`. The manifest retains the baseline version pending owner review. See the [changelog](CHANGELOG.md).
+**Stable release v1.0.0** · [Download the latest release](https://github.com/liu-657667/dsh-github-pr-report/releases/latest) · [Changelog](CHANGELOG.md)
+
+The workbench supports Simplified Chinese and English. The two screenshots below show development builds with synthetic data. The release refines job status labels, failure categories and step alignment.
 
 ![Inbox filters and per-field timestamps with synthetic data](docs/silkletter-review-inbox.png)
 
 ## Getting started
 
-- Download a stable package from [Releases](https://github.com/liu-657667/dsh-github-pr-report/releases). In DSH Desktop, add the local package through Plugins → Installed. For Web, run `dsh plugin --profile web add /absolute/path/package.tgz` in the intended profile. CI and weekly reports were placeholders in v0.4.0.
+- Download the plugin archive and `SHA256SUMS` from [GitHub Releases](https://github.com/liu-657667/dsh-github-pr-report/releases/latest). For v1.0.0, choose `dsh-github-pr-report-1.0.0.tgz`. Run `shasum -a 256 -c SHA256SUMS` in the folder containing both files.
+- In DSH Desktop, open Plugins → Installed → Add plugin and select the local archive. For Web, run `dsh plugin --profile web add /absolute/path/dsh-github-pr-report-1.0.0.tgz` in the intended profile.
 - Open the GitHub PR panel in the sidebar. Enter a username and choose Refresh. The first scan establishes a baseline. Optional gh detection uses the signed-in CLI on the DSH host only when requested, to obtain the username. The plugin does not read gh credentials or use them for scans.
 - Run `/github-pr-report octocat` in a DSH workspace for a copyable Markdown report in a local dialog. The standalone command `node lib/cli.js octocat` also queries public GitHub data.
 - Opening a panel, typing, switching views or languages, navigating saved reports and exporting do not initiate GitHub requests. Public checks in a panel are mutually exclusive. Modules share explicit server cooldowns and persist them where storage permits. There is no polling or automatic retry.
 
-## Candidate features
+## Workbench
 
 **Inbox.** Search unread changes, action items, waiting or unverified records and the full report. Filter and sort before paging, 12 rows per page. The original report and some details remain in Chinese. Exports and copies include the full report. Unread changes and each field’s last verified value survive incomplete scans. Missing PRs are never presumed closed.
 
@@ -23,7 +26,9 @@ CI failure requires an actual failed job on the verified head. Review requested 
 
 **Repositories.** Read up to 100 recently updated public repositories, then compare individual forks to their public upstream on demand. Filter by observed lag or unverified status. A failed retry or changed branch leaves previous values marked historical. Only a verified zero means no lag. Choose 6, 12 or 24 rows per page, with 6 as the default.
 
-**CI diagnostics.** Choose an open PR, paste a public GitHub PR URL or enter `owner/repo#number`. Check CI verifies the current head and locates an observed failure. Workflows, checks and commit statuses are separate. View jobs reads job and step metadata on demand. Copy a failed job’s GitHub link or a Markdown summary with PR, head SHA, timestamps, observed failures, links and coverage gaps. Inferred step categories cannot prove a root cause. Saved results, unconfirmed heads and changed workflow outcomes require another check. Empty or partial results cannot establish that all required checks passed. The plugin never downloads, executes or stores logs, approves runs or reruns jobs.
+**CI diagnostics.** Choose an open PR, paste a public GitHub PR URL or enter `owner/repo#number`. Check CI verifies the current head and locates an observed failure. Workflows, checks and commit statuses are separate. View jobs reads job and step metadata on demand. Copy a failed job’s GitHub link or a Markdown summary with PR, head SHA, timestamps, observed failures, links and coverage gaps. The job heading shows its reported status. When supported by failed step names, a separate category remains visible even when collapsed. It cannot establish the root cause. Saved results, unconfirmed heads and changed workflow outcomes require another check. Empty or partial results cannot establish that all required checks passed. The plugin never downloads, executes or stores logs, approves runs or reruns jobs.
+
+If the host blocks automatic copying, Silkletter opens a read-only text box. Press `⌘C` or `Ctrl+C` to copy the selection and `Esc` to return.
 
 ![CI diagnostics and job links with synthetic data](docs/silkletter-review-ci.png)
 

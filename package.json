@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-pr-report",
-  "version": "1.0.0-rc.8",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Silkletter · Read-only GitHub developer workbench for DeepSeek Harness.",

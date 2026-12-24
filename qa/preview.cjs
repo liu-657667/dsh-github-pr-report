@@ -110,7 +110,7 @@ function fixture(){
 const script=src=>'<script>'+Buffer.from(src).toString('utf8').replace(/<\/script/gi,'<\\/script')+'</script>';
 const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'">'+
-  '<title>尺素 · v1.0.0 候选预览</title><style>body{margin:0;font:13px system-ui;background:#f7f3ea;color:#333}#hint{box-sizing:border-box;text-align:center;line-height:32px;height:32px;overflow:hidden;border-bottom:1px solid #c9c2b4;font-size:12px}#root{height:calc(100dvh - 32px)}</style>'+
+  '<title>尺素 · Silkletter v1.0.0 · 离线示例</title><style>body{margin:0;font:13px system-ui;background:#f7f3ea;color:#333}#hint{box-sizing:border-box;text-align:center;line-height:32px;height:32px;overflow:hidden;border-bottom:1px solid #c9c2b4;font-size:12px}#root{height:calc(100dvh - 32px)}</style>'+
   '<div id="hint">本地预览 · 模拟数据 · 核验与外链均离线</div><div id="root"></div>'+
   script(react)+script(dom)+script('('+fixture.toString()+')()')+script(client)+
   script("ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(React.Fragment,null,React.createElement(Panel),React.createElement(Overlay)))")+
