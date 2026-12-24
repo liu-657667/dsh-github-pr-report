@@ -197,8 +197,41 @@ let requests=[];const server=http.createServer((q,r)=>{if(q.url.startsWith('/api
       const ciPick=page.locator('[data-kind=ci-pr] > button');await ciPick.click();const ciPop=page.locator('.prr-picker-menu');await ciPop.waitFor();await recordPopup('ci-pr',lang,width);assert.equal(await ciPop.locator('[aria-pressed=true]').count(),1);
       const cr=await ciPop.boundingBox(),cf=await page.locator('.prr-frame').boundingBox();assert.ok(cr.x>=0&&cr.x+cr.width<=width+1&&cr.y>=cf.y-1&&cr.y+cr.height<=cf.y+cf.height+1,'CI picker overflow '+JSON.stringify(cr));if(lang==='zh'&&(width===1200||width===390))await page.screenshot({path:out+'/ci-picker-'+width+'.png',animations:'disabled'});
       await page.keyboard.press('Escape');assert.equal(await ciPop.count(),0);
-      const badges=await group('.prr-ci-record-head > .prr-chip','left','CI status column');
-      await group('.prr-ci-record-head > small','right','CI source column');
+      const heads=await page.locator('.prr-ci-record-head:visible').evaluateAll(nodes=>nodes.map(head=>{
+        const bounds=head.getBoundingClientRect();
+        const items=Array.from(head.children,n=>{
+          const r=n.getBoundingClientRect(),style=getComputedStyle(n),text=document.createRange();
+          text.selectNodeContents(n);
+          const inset=['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum,k)=>sum+parseFloat(style[k]),0);
+          return {kind:n.matches('.prr-chip')?'status':n.localName,left:r.left,right:r.right,top:r.top,bottom:r.bottom,
+            cy:r.top+r.height/2,width:r.width,textWidth:text.getBoundingClientRect().width,inset,
+            clipped:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1};
+        });
+        return {left:bounds.left,right:bounds.right,items};
+      }));
+      assert.equal(heads.length,ci.runs.length,'CI record headers');
+      for(const head of heads){
+        assert.deepEqual(head.items.map(item=>item.kind),['b','status','small']);
+        near(head.left,left,'CI record left rail');
+        let previous,lineBottom;
+        for(const item of head.items){
+          assert.ok(item.textWidth>0&&!item.clipped&&item.right<=head.right+1.1,'CI heading content visible '+JSON.stringify(item));
+          // A growing title or a full-width, right-aligned label would hide a large gap between the actual words.
+          near(item.width-item.inset,item.textWidth,'CI compact '+item.kind);
+          if(previous&&item.top<previous.bottom&&item.bottom>previous.top){
+            near(item.left-previous.right,6,'CI inline '+item.kind+' gap',.25);
+            near(item.cy,previous.cy,'CI inline vertical center');
+          }else{
+            near(item.left,head.left,'CI group line start');
+            if(previous){
+              assert.ok(previous.right+6+item.width>head.right-1.1,'CI item wrapped despite available space');
+              near(item.top-lineBottom,4,'CI wrapped line gap');
+            }
+          }
+          lineBottom=Math.max(lineBottom??item.bottom,item.bottom);
+          previous=item;
+        }
+      }
       const cardNumbers=await group('.prr-ci-metrics .prr-repo-status','top','CI metric value baseline');
       near(action.right,right,'CI query right rail');
       const metrics=await boxes('.prr-ci-metrics .prr-repo-metric');near(metrics[0].left,left,'CI card left');near(metrics.at(-1).right,right,'CI card right');
