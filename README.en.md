@@ -6,9 +6,39 @@ Silkletter is a read-only GitHub assistant for DeepSeek Harness (DSH). Find PRs 
 
 **Stable release v1.0.0** · [Download the latest release](https://github.com/liu-657667/dsh-github-pr-report/releases/latest) · [Changelog](CHANGELOG.md)
 
-The workbench supports Simplified Chinese and English. The two screenshots below show development builds with synthetic data. The release refines job status labels, failure categories and step alignment.
+The workbench supports Simplified Chinese and English. Open the GitHub PR panel in the DSH sidebar to see which pull requests need your attention.
 
-![Inbox filters and per-field timestamps with synthetic data](docs/silkletter-review-inbox.png)
+![DSH on macOS with the GitHub PR panel selected in the sidebar and the Silkletter inbox showing PRs that need attention](docs/silkletter-v100-dsh-inbox.webp)
+
+*These five screenshots show the candidate tested in DSH on macOS on December 24, 2026. Its runtime code matches v1.0.0. The images show results from public GitHub checks and saved snapshots. They do not update live.*
+
+<details>
+<summary>Inbox · Review action items from the last scan even when there are no unread changes</summary>
+
+![Inbox showing two action items, four waiting or unverified PRs, filters, sorting and per-field verification times](docs/silkletter-v100-inbox.webp)
+
+</details>
+
+<details>
+<summary>Repositories · Filter forks that are behind upstream or still unverified</summary>
+
+![Local worktrees and public forks shown separately, with one branch recorded as 25 commits behind and another unverified](docs/silkletter-v100-repositories.webp)
+
+</details>
+
+<details>
+<summary>CI diagnostics · Inspect a failed workflow for the current PR head</summary>
+
+![CI results for a public PR showing six workflows, 128 checks and three commit statuses, followed by a failed workflow and its jobs](docs/silkletter-v100-ci.webp)
+
+</details>
+
+<details>
+<summary>Weekly report · Compare a saved seven-day snapshot with the preceding week</summary>
+
+![Saved report for December 16–22, 2026 UTC with default-branch commits, opened and merged PRs, release events and a daily trend chart](docs/silkletter-v100-weekly.webp)
+
+</details>
 
 ## Getting started
 
@@ -29,8 +59,6 @@ CI failure requires an actual failed job on the verified head. Review requested 
 **CI diagnostics.** Choose an open PR, paste a public GitHub PR URL or enter `owner/repo#number`. Check CI verifies the current head and locates an observed failure. Workflows, checks and commit statuses are separate. View jobs reads job and step metadata on demand. Copy a failed job’s GitHub link or a Markdown summary with PR, head SHA, timestamps, observed failures, links and coverage gaps. The job heading shows its reported status. When supported by failed step names, a separate category remains visible even when collapsed. It cannot establish the root cause. Saved results, unconfirmed heads and changed workflow outcomes require another check. Empty or partial results cannot establish that all required checks passed. The plugin never downloads, executes or stores logs, approves runs or reruns jobs.
 
 If the host blocks automatic copying, Silkletter opens a read-only text box. Press `⌘C` or `Ctrl+C` to copy the selection and `Esc` to return.
-
-![CI diagnostics and job links with synthetic data](docs/silkletter-review-ci.png)
 
 **Weekly report.** The default is the last valid choice, otherwise the last completed Monday–Sunday week in UTC. On Sunday the current day is still incomplete. Choose today or one of the previous 15 UTC dates to compare the seven days ending on that date with the preceding seven. Reports flag an incomplete final day, use ≥ for observed lower bounds and — for unavailable counts. Commits use the default-branch search index. Authored PRs use creation and merge dates. Public release events may be delayed. Browse saved reports offline and export Chinese or English Markdown. Failed generation retains the previous snapshot.
 
