@@ -33,7 +33,7 @@ Each script launches a separate Chromium process. Only synthetic data and isolat
 | browser-smoke.cjs | 100 unread rows, account edit/cancel, paging, raw Markdown, cross-module jumps, both export languages, cooldown, reopening |
 | picker-ci.cjs | 15 trigger clicks, keyboard, outside click, 16 dates across New Year, saved reports, unavailable CI jobs, simulated cooldown |
 | ci-copy.cjs | Stale or unconfirmed head, partial sources, failure location across pages, job link and bilingual Markdown text via isolated clipboard, denied copy |
-| ci-rows.cjs | Workflow, check and commit-status headings, inline spacing, wrapping of 240-character names, action alignment and expanded job details in 14 bilingual layouts |
+| ci-rows.cjs | Workflow, check and commit-status headings, inline spacing, wrapping of 240-character names, action alignment and collapsed/expanded jobs in 14 bilingual layouts. Verifies job status, step-based categories, missing evidence and links |
 | clipboard-host.cjs | Real iframe Clipboard API denial, absent API on an insecure origin, isolated legacy command, manual selection, focus recovery, expired activation and replacement of slash results |
 | review-flow.cjs | First run, sidebar and overlay slots, local filters, shortcuts and guards, fork failures, 6/12/24, saved UTC dates, storage quota, contrast samples and reduced motion |
 | ink-scroll.cjs | Real wheel scrolling, intermediate and final positions across 88 bilingual module states, 128-check receipt at the upper edge, contrast and footer separation in standalone and embedded layouts |

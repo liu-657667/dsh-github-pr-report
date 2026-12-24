@@ -439,6 +439,7 @@ window.__ModuleLoader__.load({
 .prr-ci-metrics>.prr-repo-metric:nth-child(3)::before{mask-position:right bottom}
 .prr-ci-form{margin-top:12px}
 .prr-ci-job summary .prr-chip{display:inline-block;max-width:100%;vertical-align:middle}
+.prr-ci-job summary .prr-ci-classification{display:block}
 .prr-ci-job-row{align-items:flex-start}.prr-ci-job-row>.prr-ci-job{flex:1 1 12rem;min-width:0}
 .prr-ci-copy-log{margin-inline-start:auto}
 .prr-copy-dialog{box-sizing:border-box;margin:auto;width:min(34rem,92vw);max-height:90vh;overflow:auto;padding:18px;border:1px solid var(--prr-edge);border-radius:4px;background:var(--prr-bg);color:var(--prr-text);font:14px/1.55 system-ui,sans-serif;text-align:start}
@@ -1280,7 +1281,7 @@ window.__ModuleLoader__.load({
       const pages=Math.max(1,Math.ceil(filtered.length/10)),pg=Math.min(page,pages), disabled=!!busy||cooling;
       const jobsUnavailable=cooling?t('限流冷却中','Rate-limit cooldown'):busy==='summary'?t('正在核验 CI','Checking CI'):stale||!ciCanVerify(summary)?t('请先核验 CI','Check CI first'):busy?t('正在读取其他任务','Reading other jobs'):'';
 
-      const badge=k=>h('span',{className:'prr-chip','data-tone':k==='passed'?'good':['failed','timeout','startup','test','build','setup'].includes(k)?'bad':concerning.includes(k)?'warn':'neutral'},label(k));
+      const badge=k=>h('span',{className:'prr-chip','data-tone':k==='passed'?'good':['failed','timeout','startup'].includes(k)?'bad':concerning.includes(k)?'warn':'neutral'},label(k));
       const sourceName=s=>s==='runs'?t('工作流','Workflow'):s==='checks'?t('检查','Check'):t('提交状态','Commit status');
       return h('main',{className:'prr-main'},
         h('section',{className:'prr-repo-section'},h('div',{className:'prr-repo-toolbar prr-section-head'},h('h2',null,t('研墨 · 核验当前提交','CI diagnostics · Current head'))),
@@ -1312,8 +1313,10 @@ window.__ModuleLoader__.load({
               data&&h('div',{className:'prr-ci-jobs'},h('p',{className:'prr-note'},t('任务核验时间 ','Jobs verified ')+timeText(data.checkedAt,lang)),!data.complete&&h('p',{className:'prr-warning'},t('任务列表不完整','Incomplete job list')),
                 !data.jobs.length&&h('p',{className:'prr-note'},data.complete&&data.runStatus==='action'?t('没有执行任务，需人工操作；通常是等待审批，未确认原因。','No executed jobs; action required, often approval, exact cause unverified.'):t('未见任务；不能判定失败原因。','No jobs observed; cause unverified.')),
                 ...data.jobs.slice((jpage-1)*8,jpage*8).map(j=>h('div',{key:j.id,'data-ci-job':r.id+':'+j.id,className:'prr-repo-toolbar prr-ci-job-row'},
-                  h('details',{className:'prr-ci-job'},h('summary',null,j.name,' ',badge(j.category)),
-                    h('p',{className:'prr-note'},t('分类依据为步骤名称，不等同于根因。','Category is inferred from step names, not a root cause.'), ' ',anchor(t('在 GitHub 查看日志','View logs on GitHub'),j.url)),
+                  h('details',{className:'prr-ci-job'},h('summary',null,j.name,' ',badge(j.status),
+                    j.category!==j.status&&j.steps.some(s=>s.status==='failed'&&s.name.trim())&&h('span',{className:'prr-note prr-ci-classification'},
+                      t('失败分类：'+label(j.category)+'（依据步骤名称，不等同于根因）','Failure category: '+label(j.category)+' (based on step names, not a root cause).'))),
+                    h('p',{className:'prr-note'},anchor(t('在 GitHub 查看日志','View logs on GitHub'),j.url)),
                     ...j.steps.map((step,i)=>h('div',{key:i,className:'prr-ci-step'},h('span',null,step.name),badge(step.status)))),
                   canCopy&&ciFailure(j)&&h(CopyButton,{lang,kind:'log',read:()=>j.url}))),
                 data.jobs.length>8&&h('div',{className:'prr-pagination'},h('span',null,jpage+' / '+Math.ceil(data.jobs.length/8)),h('button',{type:'button',className:'prr-button',disabled:jpage===1,onClick:()=>setJobPages(old=>({...old,[r.id]:jpage-1}))},t('上一页','Previous')),h('button',{type:'button',className:'prr-button',disabled:jpage>=Math.ceil(data.jobs.length/8),onClick:()=>setJobPages(old=>({...old,[r.id]:jpage+1}))},t('下一页','Next'))))),
